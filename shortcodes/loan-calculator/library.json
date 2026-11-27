@@ -1,0 +1,9 @@
+{
+  "title": "Loan Calculator",
+  "description": "Sliders for the amount and the term, with the repayment worked out as the visitor moves them: reducing balance, flat rate, or with a final payment. Optional deposit, a rate you set, a range, the visitor's own, or a labelled representative example, and a button that carries the figures into your application form. Shows real figures before any script runs.",
+  "category": "Finance",
+  "version": "1.0.0",
+  "min_core": "2.15.0",
+  "requires": [],
+  "author": "UnysonPlus"
+}
