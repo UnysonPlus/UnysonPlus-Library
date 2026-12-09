@@ -1,24 +1,34 @@
 {
-    "header_mode": {
-        "mode": "top",
-        "top": {
-            "header_design": {
-                "design": "centered",
-                "centered": {
-                    "centered_gap": "normal"
-                }
-            }
+  "header_mode": {
+    "mode": "top",
+    "top": {
+      "header_design": {
+        "design": "centered",
+        "centered": {
+          "centered_gap": "normal"
         }
-    },
-    "container": "container",
-    "header_behavior": "static",
-    "header_border": "yes",
-    "header_shadow": "no",
-    "header_glass": "no",
-    "header_uppercase_nav": "yes",
-    "bg_color": {
-        "predefined": "",
-        "custom": ""
-    },
-    "mobile_breakpoint": "lg"
+      }
+    }
+  },
+  "container": "container",
+  "header_position": "static",
+  "header_hide_on_scroll": "no",
+  "header_border": "yes",
+  "header_shadow": "no",
+  "header_glass": "no",
+  "header_uppercase_nav": "yes",
+  "bg_color": {
+    "predefined": "",
+    "custom": ""
+  },
+  "mobile_breakpoint": "lg",
+  "header_scroll_change": "no",
+  "scroll_bg_color": {
+    "predefined": "",
+    "custom": ""
+  },
+  "scroll_glass": "no",
+  "scroll_border": "no",
+  "scroll_shadow": "no",
+  "scroll_shrink": "no"
 }

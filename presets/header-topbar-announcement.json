@@ -1,20 +1,21 @@
 {
-    "topbar_left": [],
-    "topbar_center": [
-        {
-            "element_type": {
-                "element": "icon_text",
-                "icon_text": {
-                    "icontext_icon": {
-                        "type": "icon-font",
-                        "icon-class": "fas fa-bullhorn"
-                    },
-                    "icontext_text": "Free shipping on orders over $50",
-                    "icontext_link_type": "url",
-                    "icontext_link": "/shop/"
-                }
-            }
+  "topbar_left": [],
+  "topbar_center": [
+    {
+      "element_type": {
+        "element": "list_item",
+        "list_item": {
+          "li_icon": {
+            "type": "icon-font",
+            "icon-class": "fas fa-bullhorn"
+          },
+          "li_text": "Free shipping on orders over $50",
+          "li_link_type": "url",
+          "li_link": "/shop/",
+          "li_target": "_self"
         }
-    ],
-    "topbar_right": []
+      }
+    }
+  ],
+  "topbar_right": []
 }

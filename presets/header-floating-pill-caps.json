@@ -4,16 +4,33 @@
     "top": {
       "header_design": {
         "design": "pill",
-        "pill": { "pill_radius": "full", "pill_inset": "none", "pill_shadow": "medium" }
+        "pill": {
+          "pill_radius": "full",
+          "pill_inset": "none",
+          "pill_shadow": "medium"
+        }
       }
     }
   },
   "container": "container",
-  "header_behavior": "sticky",
+  "header_position": "sticky",
+  "header_hide_on_scroll": "no",
   "header_border": "no",
   "header_shadow": "yes",
   "header_glass": "no",
   "header_uppercase_nav": "yes",
-  "bg_color": { "predefined": "", "custom": "" },
-  "mobile_breakpoint": "lg"
+  "bg_color": {
+    "predefined": "",
+    "custom": ""
+  },
+  "mobile_breakpoint": "lg",
+  "header_scroll_change": "no",
+  "scroll_bg_color": {
+    "predefined": "",
+    "custom": ""
+  },
+  "scroll_glass": "no",
+  "scroll_border": "no",
+  "scroll_shadow": "no",
+  "scroll_shrink": "no"
 }

@@ -1,40 +1,40 @@
 {
-    "topbar_left": [
-        {
-            "element_type": {
-                "element": "icon_text",
-                "icon_text": {
-                    "icontext_icon": {
-                        "type": "icon-font",
-                        "icon-class": "fas fa-phone"
-                    },
-                    "icontext_text": "+1 (555) 123-4567",
-                    "icontext_link_type": "phone",
-                    "icontext_link": ""
-                }
-            }
-        },
-        {
-            "element_type": {
-                "element": "icon_text",
-                "icon_text": {
-                    "icontext_icon": {
-                        "type": "icon-font",
-                        "icon-class": "fas fa-envelope"
-                    },
-                    "icontext_text": "info@example.com",
-                    "icontext_link_type": "email",
-                    "icontext_link": ""
-                }
-            }
+  "topbar_left": [
+    {
+      "element_type": {
+        "element": "list_item",
+        "list_item": {
+          "li_icon": {
+            "type": "icon-font",
+            "icon-class": "fas fa-phone"
+          },
+          "li_text": "+1 (555) 123-4567",
+          "li_link_type": "phone",
+          "li_link": ""
         }
-    ],
-    "topbar_center": [],
-    "topbar_right": [
-        {
-            "element_type": {
-                "element": "social_icons"
-            }
+      }
+    },
+    {
+      "element_type": {
+        "element": "list_item",
+        "list_item": {
+          "li_icon": {
+            "type": "icon-font",
+            "icon-class": "fas fa-envelope"
+          },
+          "li_text": "info@example.com",
+          "li_link_type": "email",
+          "li_link": ""
         }
-    ]
+      }
+    }
+  ],
+  "topbar_center": [],
+  "topbar_right": [
+    {
+      "element_type": {
+        "element": "social_icons"
+      }
+    }
+  ]
 }
