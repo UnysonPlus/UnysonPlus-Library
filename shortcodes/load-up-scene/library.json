@@ -2,7 +2,7 @@
   "title": "Load-up Scene",
   "description": "A 3D driveway behind the page. Visitors pick things up, throw them in the trailer and watch the price add up; scrolling loads the rest, drives past your towns and ends on an empty driveway. For removals, moving, storage and hire.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

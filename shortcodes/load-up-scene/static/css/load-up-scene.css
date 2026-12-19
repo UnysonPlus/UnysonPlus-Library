@@ -91,10 +91,18 @@
 	visibility: hidden;
 }
 
-/* Parts of a page that only make sense once something is picked, or before. Both show while editing. */
+/* Parts of a page that only make sense once something is picked, or before. While editing, the first
+   kind is faint until the pointer is on it, so the page looks as it first does and both can still be reached. */
 html:not(.upw-loadup-picked):not(.upw-loadup-edit) .upw-when-picked,
 html.upw-loadup-picked .upw-when-empty {
 	display: none !important;
+}
+.upw-loadup-edit .upw-when-picked:not(:hover):not(:focus-within) {
+	opacity: 0.3 !important;
+}
+/* Nothing can be loaded in the editor, and there these buttons would lie over the page's own. */
+.upw-loadup-edit .sc-loadup--foot .sc-loadup__keys {
+	display: none;
 }
 .sc-loadup [hidden] {
 	display: none;
