@@ -1,0 +1,148 @@
+/* Animation Engine — Load-up Scene. The scene is one fixed layer behind the page's content; the element itself takes
+   no room. The view prints the length of each followed section (it depends on the settings). */
+.sc-loadup__layer {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100vh;
+	height: 100lvh;
+	overflow: hidden;
+	background: var(--loadup-wall, #2a7377);
+}
+.upw-depth {
+	isolation: isolate;
+}
+.sc-loadup__layer canvas {
+	position: relative; /* above the still picture */
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	touch-action: pan-y;
+	opacity: 0;
+	transition: opacity 0.5s;
+}
+.upw-loadup-live .sc-loadup__layer canvas {
+	opacity: 1;
+}
+.sc-loadup__layer canvas.grab {
+	cursor: grabbing !important;
+}
+.sc-loadup__still,
+.sc-loadup__still img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: 50% 100%;
+}
+.upw-loadup-on .sc-loadup__layer:not(.is-still) .sc-loadup__still {
+	display: none;
+}
+/* framed like the scene's own camera, so the change from picture to 3D does not show */
+@media (max-aspect-ratio: 9/10) {
+	.sc-loadup__still img {
+		object-position: 50% 63.5%;
+	}
+}
+.sc-loadup__tag {
+	position: absolute;
+	left: 0;
+	top: 0;
+	padding: 0.6rem 0.75rem;
+	border-radius: 5px;
+	background: #fff;
+	color: #0b2a2e;
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.15s;
+}
+.sc-loadup__tag.is-on {
+	opacity: 1;
+}
+.sc-loadup__tag span {
+	margin-left: 0.5rem;
+	color: var(--loadup-price, #cf3a0f);
+}
+
+/* The followed sections: the pointer reaches the scene, except over what can be used. */
+.upw-loadup-through,
+.upw-loadup-part {
+	pointer-events: none;
+}
+.upw-loadup-through > :not(.upw-loadup-through):not(.upw-loadup-part),
+.upw-loadup-part :is(a, button, input, select, textarea, label, summary, iframe, video, [tabindex]) {
+	pointer-events: auto;
+}
+.upw-loadup-part :is(h1, h2, h3, h4, h5, h6, p, blockquote, ul, ol) {
+	opacity: var(--loadup-words, 1);
+}
+.upw-loadup-part :is(.btn, button) {
+	opacity: var(--loadup-buttons, 1);
+}
+.upw-loadup-wait :is(a, button) {
+	visibility: hidden;
+}
+
+/* Parts of a page that only make sense once something is picked, or before. Both show while editing. */
+html:not(.upw-loadup-picked):not(.upw-loadup-edit) .upw-when-picked,
+html.upw-loadup-picked .upw-when-empty {
+	display: none !important;
+}
+.sc-loadup [hidden] {
+	display: none;
+}
+
+/* The things as buttons: for the keyboard and screen readers, and in view when there is no 3D. */
+.sc-loadup__sr,
+.upw-loadup-on .sc-loadup__keys {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	list-style: none;
+}
+.upw-loadup-on .sc-loadup,
+.sc-loadup--foot,
+.upw-loadup-on .fw-flexbox:has(> .sc-loadup:only-child),
+.fw-flexbox:has(> .sc-loadup--foot:only-child) {
+	/* on its own in a container, its container takes no room either */
+	position: absolute;
+	left: 0;
+	width: 100%;
+	max-width: none;
+	height: 0;
+	min-height: 0;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+.sc-loadup__keys {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.sc-loadup__keys button {
+	padding: 0.65rem 0.85rem;
+	border: 0;
+	border-radius: 5px;
+	background: #fff;
+	color: #0b2a2e;
+	font: inherit;
+	font-weight: 700;
+	line-height: 1.1;
+	cursor: pointer;
+}
+.sc-loadup__keys button[aria-pressed="true"] {
+	background: #0b2a2e;
+	color: #fff;
+}

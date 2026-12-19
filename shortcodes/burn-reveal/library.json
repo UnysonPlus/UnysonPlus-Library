@@ -1,0 +1,14 @@
+{
+  "title": "Burn Reveal",
+  "description": "Full-screen photos that catch fire and burn away into the next one as visitors scroll. Moving the pointer burns a hole to the photo underneath.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "sample": "https://templates.unysonplus.com/ember-rye/",
+  "author": "UnysonPlus"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Loose Pieces",
+  "description": "Beans, petals, crisps: pieces that burst outwards when the page opens, then drift slowly and keep clear of the words.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "sample": "https://templates.unysonplus.com/same-again/",
+  "author": "UnysonPlus"
+}

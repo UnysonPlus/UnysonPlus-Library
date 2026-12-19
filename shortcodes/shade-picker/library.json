@@ -1,0 +1,14 @@
+{
+  "title": "Shade Picker",
+  "description": "Show one product photo in every colour it comes in. Visitors pick a shade and the new colour spreads across the photo, with an optional second picture (a close-up, the product in use).",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "sample": "https://templates.unysonplus.com/odalyne/",
+  "author": "UnysonPlus"
+}

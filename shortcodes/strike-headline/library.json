@@ -1,0 +1,14 @@
+{
+  "title": "Strike to Headline",
+  "description": "A dense passage is struck out word by word as visitors scroll. The few words you keep stay, then grow into the heading.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "sample": "https://templates.unysonplus.com/pennick-vale/",
+  "author": "UnysonPlus"
+}

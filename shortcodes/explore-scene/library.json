@@ -1,0 +1,13 @@
+{
+  "title": "Explorable Scene",
+  "description": "A room or place modelled in Blender that visitors move through: the camera flies between its named cameras, clicking an object shows its view, a card or a link, and a video can play on a screen in it. Lighting baked in Blender keeps it smooth on phones.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Product Builder",
+  "description": "Visitors build a product by clicking its parts: each one drops into place and stacks up, a list keeps the total, and a last button closes the box and adds it to the cart or a form.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

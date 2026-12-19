@@ -11,8 +11,11 @@
       "version": "2.0.2",
       "min_core": "2.15.0",
       "requires": [],
+      "tab": "Media Elements",
       "author": "UnysonPlus",
       "thumb": "instagram/thumb.svg",
+      "icon": "instagram/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M4 1h8v1h1v1h1v1h1v8h-1v1h-1v1h-1v1H4v-1H3v-1H2v-1H1V4h1V3h1V2h1V1Zm0 2v1H3v8h1v1h8v-1h1V4h-1V3H4Zm2 2h4v1h1v4h-1v1H6v-1H5V6h1V5Zm0 2v2h1v1h2V9h1V7H9V6H7v1H6Zm5-2h1v1h-1V5Z\"/></svg>",
       "payload": "instagram/instagram.zip",
       "sha256": "a0bebfb27719608574e021fd046b60817929543f7dbd09ffef3801655051f4ff",
       "bytes": 22695
@@ -25,8 +28,11 @@
       "version": "1.0.0",
       "min_core": "2.15.0",
       "requires": [],
+      "tab": "Content Elements",
       "author": "UnysonPlus",
       "thumb": "loan-calculator/thumb.svg",
+      "icon": "loan-calculator/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M3 1h10v14H3V1Zm1 1v12h8V2H4Zm1 1h6v3H5V3Zm0 4h2v2H5V7Zm0 3h2v2H5v-2Zm3-3h1v2H8V7Zm0 3h1v2H8v-2Zm2-3h1v5h-1V7Z\"/></svg>",
       "payload": "loan-calculator/loan-calculator.zip",
       "sha256": "e44baccf1e59769c4a202e37049feb534d3d209b32977900a2a0e33b97510d45",
       "bytes": 16251

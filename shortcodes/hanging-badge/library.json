@@ -1,0 +1,14 @@
+{
+  "title": "Hanging Badge",
+  "description": "A two-sided pass on a printed strap. It drops in, swings as visitors scroll, can be pulled and thrown, and turns over to show its back.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "sample": "https://templates.unysonplus.com/otto-brannick/",
+  "author": "UnysonPlus"
+}

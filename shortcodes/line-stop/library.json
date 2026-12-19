@@ -1,0 +1,14 @@
+{
+  "title": "Line Stop",
+  "description": "A place the Scroll Line passes: it draws a heart, a house, your own shape, or runs across as an underline. Needs one Scroll Line on the page.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "sample": "https://templates.unysonplus.com/merrin-row/",
+  "author": "UnysonPlus"
+}

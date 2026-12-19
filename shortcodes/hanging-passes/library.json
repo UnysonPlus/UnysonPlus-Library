@@ -1,0 +1,17 @@
+{
+  "title": "Passes on a Strap",
+  "description": "A printed strap across the page with small cards clipped to it. Each swings when it is pushed, dragged or scrolled past. For talks, clients, awards or services.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    },
+    "shortcodes": [
+      "hanging-badge"
+    ]
+  },
+  "sample": "https://templates.unysonplus.com/otto-brannick/",
+  "author": "UnysonPlus"
+}
