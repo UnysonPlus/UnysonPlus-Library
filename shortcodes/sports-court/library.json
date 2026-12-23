@@ -1,0 +1,13 @@
+{
+  "title": "Sports Court",
+  "description": "A padel, tennis, pickleball or five-a-side court seen from above. The camera drops into it, a ball is served, bounces and lands on the page as the heading's full stop.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

@@ -1,0 +1,101 @@
+/* Sports Court: a court in CSS 3D, measured in metres (--m = one metre in px). */
+
+/* Behind a section: the script makes it a direct child of the section (or Flexbox) and lifts the content above it. */
+.sc-court-host { position: relative; }
+.sc-court-host > .fw-container,
+.sc-court-host > .fw-container-fluid { position: relative; z-index: 1; }
+:where(.sc-court-host.fw-flexbox > *:not(.sc-court, .sc-court__fly, .fw-flexbox__link, .pattern-layer, .sc-shape-divider, .fs-background-container, .upw-bg-layer)) { position: relative; z-index: 1; }
+
+.sc-court { pointer-events: none; }
+.sc-court--section { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.sc-court--block { position: relative; width: 100%; overflow: hidden; }
+
+.sc-court__stage { position: absolute; inset: 0; container-type: size; perspective: 1500px; perspective-origin: 50% 30%; }
+
+.sc-court__plan {
+	/* Tall stage: the court stands end-on and fills the height. */
+	--m: min(100cqw * var(--fill) / var(--FW, var(--W)), 100cqh * var(--fill) * .9 / var(--FL, var(--L)));
+	--rz0: 0deg;
+	--ex: var(--t-x); --ey: var(--t-y); --erx: var(--t-rx); --erz: var(--t-rz); --es: var(--t-s);
+	--court-end: translate3d(calc(var(--ex) * 1cqw), calc(var(--ey) * 1cqh), 0) rotateX(var(--erx)) rotateZ(var(--erz)) scale(var(--es));
+	position: absolute; left: 50%; top: 50%;
+	width: calc(var(--W) * var(--m)); height: calc(var(--L) * var(--m));
+	margin: calc(var(--L) * var(--m) / -2) 0 0 calc(var(--W) * var(--m) / -2);
+	transform-style: preserve-3d;
+	transform: rotateZ(var(--rz0));
+}
+@container (aspect-ratio > 1.05) {
+	/* Wide stage: the court lies across the screen. */
+	.sc-court__plan {
+		--m: min(100cqw * var(--fill) / var(--FL, var(--L)), 100cqh * var(--fill) * .9 / var(--FW, var(--W)));
+		--rz0: 90deg;
+		--ex: var(--w-x); --ey: var(--w-y); --erx: var(--w-rx); --erz: var(--w-rz); --es: var(--w-s);
+	}
+}
+.sc-court.is-end .sc-court__plan { transform: var(--court-end); }
+
+.sc-court__apron { position: absolute; background: var(--court-surround); box-shadow: inset 0 0 0 calc(.06 * var(--m)) rgba(0, 0, 0, .18); }
+.sc-court__floor {
+	position: absolute; inset: 0;
+	background:
+		radial-gradient(60% 30% at 50% 22%, rgba(255, 255, 255, .10), transparent 70%),
+		radial-gradient(60% 30% at 50% 78%, rgba(255, 255, 255, .10), transparent 70%),
+		var(--court-surface);
+}
+.sc-court__floor::after { content: ''; position: absolute; inset: 0; opacity: .16; background-image: radial-gradient(rgba(255, 255, 255, .5) .6px, transparent .8px); background-size: 5px 5px; }
+.sc-court--five .sc-court__floor::after { opacity: .12; background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, .25) 0 calc(3 * var(--m)), transparent calc(3 * var(--m)) calc(6 * var(--m))); background-size: auto; }
+
+.sc-court__lines { position: absolute; inset: 0; overflow: hidden; }
+.sc-court__ln { position: absolute; display: block; background: var(--court-lines); }
+.sc-court__ln--o { background: none; box-sizing: border-box; border: calc(var(--lw) * var(--m)) solid var(--court-lines); }
+.sc-court__ln--c { border-radius: 50%; }
+
+.sc-court__word {
+	position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg);
+	font-weight: 800; font-size: calc(var(--W) * .15 * var(--m)); line-height: 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+	color: var(--court-lines); opacity: .13;
+}
+
+.sc-court__wall { position: absolute; display: block; transform-origin: center top; box-sizing: border-box; }
+.sc-court__wall--glass {
+	background: linear-gradient(180deg, color-mix(in srgb, var(--court-glass) 26%, transparent), color-mix(in srgb, var(--court-glass) 9%, transparent));
+	border: calc(.06 * var(--m)) solid var(--court-glass); border-top-width: calc(.08 * var(--m));
+}
+.sc-court__wall--mesh {
+	background:
+		repeating-linear-gradient(45deg, color-mix(in srgb, var(--court-glass) 45%, transparent) 0 1px, transparent 1px 7px),
+		repeating-linear-gradient(-45deg, color-mix(in srgb, var(--court-glass) 45%, transparent) 0 1px, transparent 1px 7px);
+	border: calc(.06 * var(--m)) solid var(--court-glass);
+}
+.sc-court__wall--board { background: linear-gradient(180deg, var(--court-glass), color-mix(in srgb, var(--court-glass) 70%, #000)); }
+.sc-court__goal {
+	position: absolute; display: block; transform-origin: center top; box-sizing: border-box;
+	border: calc(.09 * var(--m)) solid #fff; border-bottom: 0;
+	background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .35) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(255, 255, 255, .35) 0 1px, transparent 1px 6px);
+}
+.sc-court__net {
+	position: absolute; display: block; transform-origin: center top; transform: rotateX(90deg); box-sizing: border-box;
+	background: repeating-linear-gradient(0deg, rgba(10, 10, 10, .55) 0 1px, transparent 1px 5px), repeating-linear-gradient(90deg, rgba(10, 10, 10, .55) 0 1px, transparent 1px 5px);
+	border-bottom: calc(.07 * var(--m)) solid var(--court-lines);
+}
+.sc-court__shadow { position: absolute; left: 0; top: 0; display: block; width: calc(.5 * var(--m)); height: calc(.5 * var(--m)); margin: calc(-.25 * var(--m)) 0 0 calc(-.25 * var(--m)); border-radius: 50%; background: radial-gradient(rgba(5, 10, 30, .7), transparent 70%); opacity: 0; }
+.sc-court__proxy { position: absolute; left: 0; top: 0; display: block; width: 2px; height: 2px; margin: -1px 0 0 -1px; }
+
+/* The ball in flight, on a layer above the section's content. */
+.sc-court__fly { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: visible; }
+.sc-court__ball, .sc-court__trail { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+.sc-court__ball, .sc-court-ballmark {
+	background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--court-ball) 55%, #fff), var(--court-ball) 40%, color-mix(in srgb, var(--court-ball) 78%, #000) 100%);
+	box-shadow: inset -.08em -.1em .2em rgba(0, 0, 0, .25);
+}
+.sc-court__ball { overflow: hidden; opacity: 0; }
+.sc-court__ball::before, .sc-court__ball::after, .sc-court__dot.sc-court-ballmark::before, .sc-court__dot.sc-court-ballmark::after {
+	content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%; box-sizing: border-box; border: max(1px, .05em) solid rgba(255, 255, 255, .85); top: -64%; left: -20%;
+}
+.sc-court__ball::after, .sc-court__dot.sc-court-ballmark::after { top: 64%; left: 20%; }
+.sc-court--five-ball .sc-court__ball::before, .sc-court--five-ball .sc-court__ball::after, .sc-court__dot.sc-court-ballmark--plain::before, .sc-court__dot.sc-court-ballmark--plain::after { border-color: rgba(30, 30, 30, .35); }
+.sc-court__trail { background: var(--court-ball); }
+
+/* The full stop the ball lands on. */
+.sc-court__dot { position: relative; display: inline-block; width: .2em; height: .2em; border-radius: 50%; margin-left: .04em; vertical-align: baseline; overflow: hidden; }
+.sc-court-ballmark { border-radius: 50%; }

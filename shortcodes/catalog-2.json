@@ -322,6 +322,27 @@
       "sha256": "9c8cb0d2722f56d4de0561dd61fb2600369b9a012347e1c30adabb483e40bc73",
       "bytes": 34299
     },
+    "sports-court": {
+      "slug": "sports-court",
+      "title": "Sports Court",
+      "description": "A padel, tennis, pickleball or five-a-side court seen from above. The camera drops into it, a ball is served, bounces and lands on the page as the heading's full stop.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "sports-court/thumb.svg",
+      "icon": "sports-court/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"#b3b3b3\" fill-rule=\"evenodd\" d=\"M2 1h12v14H2zM3 2v5h10V2zM3 9v5h10V9zM1 7h14v2H1zM7 2h2v1H7zM7 13h2v1H7z\"/><path fill=\"#b3b3b3\" d=\"M11 3h2v2h-2z\"/></svg>",
+      "payload": "sports-court/sports-court.zip",
+      "sha256": "f06bc6bc2c5c90a3c65976d0cee217d143078aa9a521e604dd981892ddb5afb2",
+      "bytes": 20402
+    },
     "strike-headline": {
       "slug": "strike-headline",
       "title": "Strike to Headline",
