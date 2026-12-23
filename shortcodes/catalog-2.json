@@ -386,6 +386,27 @@
       "payload": "travelling-picture/travelling-picture.zip",
       "sha256": "cc9661a6a34a5b54aefe4c7c7ca73e5350f094e3ad9496c457137bc1035a61e1",
       "bytes": 17876
+    },
+    "xray-hover": {
+      "slug": "xray-hover",
+      "title": "X-ray Hover",
+      "description": "A window follows the pointer over a picture and shows a second picture lined up underneath: the inside of a machine, the frame behind a wall, the sketch under the finished work.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "xray-hover/thumb.svg",
+      "icon": "xray-hover/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM8 5h3v1h-3zM7 6h1v1h-1zM11 6h1v1h-1zM6 7h1v3h-1zM12 7h1v3h-1zM7 10h1v1h-1zM11 10h1v1h-1zM8 11h3v1h-3zM9 7h1v3h-1zM3 4h2v2h-2zM3 11h2v1h-2z\"/></svg>",
+      "payload": "xray-hover/xray-hover.zip",
+      "sha256": "a81877daf9e23e0125f7bd72df1501a03df133760b9777cef9191f3f717c79b7",
+      "bytes": 13480
     }
   }
 }

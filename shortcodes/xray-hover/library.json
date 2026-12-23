@@ -1,0 +1,13 @@
+{
+  "title": "X-ray Hover",
+  "description": "A window follows the pointer over a picture and shows a second picture lined up underneath: the inside of a machine, the frame behind a wall, the sketch under the finished work.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}
