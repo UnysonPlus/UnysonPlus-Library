@@ -2,7 +2,7 @@
   "title": "Loose Pieces",
   "description": "Beans, petals, crisps: pieces that burst outwards when the page opens, then drift slowly and keep clear of the words.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

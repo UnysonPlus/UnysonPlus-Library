@@ -1,0 +1,13 @@
+{
+  "title": "Brush Stroke",
+  "description": "A brush travels along a path and leaves real ink behind it: a circle round your words, an underline, a flourish or a shape of your own.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

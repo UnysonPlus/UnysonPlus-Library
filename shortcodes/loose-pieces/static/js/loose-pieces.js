@@ -23,6 +23,36 @@
 		return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = no; i.src = src; });
 	}
 
+	// The burst wall, drawn by a worker on a layer of its own, so the page's thread stays free while a
+	// screenful of pieces flies out. It uses nothing outside itself: it is handed to the worker as text.
+	var WALL = function () {
+		var c, x, q, raf = self.requestAnimationFrame;
+		function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+		function frame() {
+			var T = (performance.timeOrigin + performance.now() - q.t0) / 1000, cw = q.sheet.width / q.cols, ch = q.sheet.height / q.rows, r = ch / cw;
+			x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height);
+			if (T > 2) { self.postMessage('done'); return; }
+			for (var j = 0; j < q.wall.length; j++) {
+				var p = q.wall[j], g = clamp((T - 0.42 - p.t) / 1.25, 0, 1), e = 1 - Math.pow(1 - g, 2.6);
+				if (g >= 1) { continue; }
+				var shake = T < 0.42 ? Math.sin(T * 70 + p.i) * 1.6 * clamp(T / 0.42, 0, 1) : 0;
+				var s = p.s * (1 + e * p.z * 1.2), n = ((Math.round(p.i + e * p.w * 5) % q.steps) + q.steps) % q.steps + p.k * q.steps;
+				x.setTransform(q.d, 0, 0, q.d, (p.x + Math.cos(p.a) * p.d * e + shake) * q.d, (p.y + Math.sin(p.a) * p.d * e + e * e * q.H * 0.3) * q.d);
+				x.drawImage(q.sheet, (n % q.cols) * cw, Math.floor(n / q.cols) * ch, cw, ch, -s / 2, -s * r / 2, s, s * r);
+			}
+			raf(frame);
+		}
+		self.onmessage = function (m) {
+			if (m.data.c) {
+				q = m.data; c = q.c; x = raf && self.createImageBitmap ? c.getContext('2d') : null;
+				if (!x) { self.postMessage('no'); return; }
+				// Its own copy of the sheet (the browser has the file already), opened here and not on the page's thread.
+				fetch(q.src).then(function (r) { if (!r.ok) { throw 0; } return r.blob(); }).then(function (b) { return createImageBitmap(b); })
+					.then(function (b) { q.sheet = b; self.postMessage('ok'); }, function () { self.postMessage('no'); });
+			} else if (q && x) { q.t0 = m.data.t0; raf(frame); }
+		};
+	};
+
 	function setup(el) {
 		if (el.__loose) { return; }
 		el.__loose = true;
@@ -36,7 +66,7 @@
 			return { c: c, x: c.getContext('2d'), d: 1, used: false };
 		}
 		var back = layer('back'), front = layer('front');
-		var W = 1, H = 1, phone = false, sharp = null, soft = null, softAt = 0, words = [], seen = [], places = [], stay = [], wall = [], mx = -999, my = -999;
+		var W = 1, H = 1, phone = false, sharp = null, soft = null, softAt = 0, words = [], seen = [], places = [], stay = [], wall = [], mx = -999, my = -999, far = null;
 
 		function size(l, d) {
 			l.d = d;
@@ -116,7 +146,7 @@
 		function measure() {
 			var w = W, ph = phone;
 			W = back.c.clientWidth || window.innerWidth; H = back.c.clientHeight || window.innerHeight; phone = window.upwIsMobile();
-			size(back, dpr(2)); size(front, dpr(wall.length ? 2 : 1)); // blurred pieces need no more
+			size(back, dpr(2)); size(front, dpr(wall.length && !far ? 2 : 1)); // blurred pieces need no more
 			if (w !== W || ph !== phone || !stay.length) { seed(); }
 			read();
 		}
@@ -147,10 +177,35 @@
 				if (cfg.count[1]) { blurred(img, function (c) { soft = c; softAt = performance.now(); }); }
 			});
 		}
+		// The wall on its own layer and thread, where the browser can; nothing is left behind where it cannot.
+		function away() {
+			if (!far) { return; }
+			far.w.terminate(); far.c.remove(); far = null;
+		}
+		function send(img) {
+			if (!window.Worker || !HTMLCanvasElement.prototype.transferControlToOffscreen) { return null; }
+			try {
+				return new Promise(function (ok) {
+					var c = document.createElement('canvas'), d = dpr(2), u = URL.createObjectURL(new Blob(['(' + WALL + ')()'], { type: 'text/javascript' }));
+					c.className = 'sc-loose__layer sc-loose__layer--front'; c.setAttribute('aria-hidden', 'true');
+					c.width = Math.round(W * d); c.height = Math.round(H * d); root.appendChild(c);
+					var off = c.transferControlToOffscreen(), w = new Worker(u), no = function () { far = { w: w, c: c }; away(); ok(); };
+					URL.revokeObjectURL(u);
+					w.onerror = no;
+					w.onmessage = function (m) {
+						if (m.data === 'ok') { far = { w: w, c: c }; size(front, dpr(1)); ok(); } else if (m.data === 'done') { away(); } else { no(); }
+					};
+					w.postMessage({ c: off, src: img.currentSrc || img.src, wall: wall, d: d, H: H, cols: cfg.cols, rows: cfg.rows, steps: steps }, [off]);
+				});
+			} catch (e) { away(); return null; }
+		}
 		if (burst) {
 			build(); size(front, dpr(2));
-			window.upwArrival.join(fetchSheet().catch(function () { burst = false; wall = []; }));
-			window.upwArrival.go(function () { t0 = performance.now(); });
+			window.upwArrival.join(fetchSheet().then(function () { return send(sharp); }).catch(function () { burst = false; wall = []; away(); }));
+			window.upwArrival.go(function () {
+				t0 = performance.now();
+				if (far) { far.w.postMessage({ t0: performance.timeOrigin + t0 }); }
+			});
 		} else {
 			window.upwArrival.join(Promise.resolve());
 			var get = function () { fetchSheet().catch(function () {}); };
@@ -158,7 +213,7 @@
 		}
 
 		window.upwAnimRaf.add(function (now) {
-			if (!el.isConnected) { back.c.remove(); front.c.remove(); if (watch) { watch.disconnect(); } if (ro) { ro.disconnect(); } window.removeEventListener('resize', later); return false; }
+			if (!el.isConnected) { away(); back.c.remove(); front.c.remove(); if (watch) { watch.disconnect(); } if (ro) { ro.disconnect(); } window.removeEventListener('resize', later); return false; }
 			var dt = Math.min(50, now - last || 16) / 1000; last = now;
 			if (!sharp || t0 === null) { return; }
 			var y = y0(), quiet = still || editing;
@@ -189,13 +244,13 @@
 				});
 			}
 			if (wall.length) {
-				wall.forEach(function (p) {
+				if (!far) { wall.forEach(function (p) {
 					var q = clamp((T - 0.42 - p.t) / 1.25, 0, 1), e = 1 - Math.pow(1 - q, 2.6);
 					if (q >= 1) { return; }
 					var shake = T < 0.42 ? Math.sin(T * 70 + p.i) * 1.6 * clamp(T / 0.42, 0, 1) : 0;
 					piece(front, sharp, p.x + Math.cos(p.a) * p.d * e + shake, p.y + Math.sin(p.a) * p.d * e + e * e * H * 0.3, p.s * (1 + e * p.z * 1.2), p.k, p.i + e * p.w * 5, 0, 1);
-				});
-				if (T > 2) { wall = []; burst = false; size(front, dpr(1)); }
+				}); }
+				if (T > 2) { wall = []; burst = false; away(); size(front, dpr(1)); }
 			}
 		});
 
