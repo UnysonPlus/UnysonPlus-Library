@@ -1,0 +1,13 @@
+{
+  "title": "Light on a Picture",
+  "description": "Moving water light or sun rays over a photo, only where you want them: below a waterline, through a window, across a wall.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

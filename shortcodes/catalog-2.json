@@ -236,6 +236,27 @@
       "sha256": "f31154c393b0e24276ed9c3b4fc715a1cbdd8f97b507889426ede74608ab8f11",
       "bytes": 23644
     },
+    "picture-light": {
+      "slug": "picture-light",
+      "title": "Light on a Picture",
+      "description": "Moving water light or sun rays over a photo, only where you want them: below a waterline, through a window, across a wall.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "picture-light/thumb.svg",
+      "icon": "picture-light/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM3 4h2v2h-2zM6 5h1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1zM4 7h1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1zM9 4h1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1zM3 11h3v1h-3zM8 12h2v-1h3v1h-3v0z\"/></svg>",
+      "payload": "picture-light/picture-light.zip",
+      "sha256": "06ce00808f0d4d3082d60e4eab5401d73c20cf260242669f1a6a287563330ce8",
+      "bytes": 18419
+    },
     "product-builder": {
       "slug": "product-builder",
       "title": "Product Builder",

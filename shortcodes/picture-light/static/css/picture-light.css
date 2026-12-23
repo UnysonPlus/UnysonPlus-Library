@@ -1,0 +1,11 @@
+/* Light on a Picture: moving water light or sun rays over a photo. */
+.sc-light { position: relative; overflow: hidden; border-radius: var(--light-r, 0); isolation: isolate; }
+.sc-light[style*="--light-ratio"] { aspect-ratio: var(--light-ratio); }
+.sc-light--screen { height: 100vh; height: 100svh; }
+.sc-light__img { display: block; width: 100%; height: auto; }
+.sc-light[style*="--light-ratio"] .sc-light__img,
+.sc-light--screen .sc-light__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--light-pos, center); }
+.sc-light__glow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 1.2s ease; }
+.sc-light.is-lit .sc-light__glow { opacity: 1; }
+.sc-light__shape { display: none; }
+.sc-light__empty { padding: 12px 16px; border: 1px dashed #c8ccd2; border-radius: 6px; color: #5b6b7b; font-size: 14px; }
