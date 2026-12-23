@@ -91,7 +91,17 @@ $data = array(
 	'editor' => $editor,
 );
 ?>
-<figure class="sc-xray sc-xray--<?php echo esc_attr( $shape ); ?><?php echo '' === $aspect ? ' sc-xray--auto' : ''; ?>" style="<?php echo esc_attr( $style ); ?>" data-xray="<?php echo esc_attr( wp_json_encode( $data ) ); ?>">
+<?php
+// The shared Advanced / Animations options (CSS class and ID, inline style, position, colour mode, the animation
+// attributes other modules add) ride on this element's own outer tag.
+$upw_wrap  = function_exists( 'sc_build_wrapper_attr' ) ? (array) sc_build_wrapper_attr( $atts ) : array();
+$upw_wcls  = isset( $upw_wrap['class'] ) && '' !== $upw_wrap['class'] ? ' ' . $upw_wrap['class'] : '';
+$upw_wid   = isset( $upw_wrap['id'] ) ? (string) $upw_wrap['id'] : '';
+$upw_wsty  = isset( $upw_wrap['style'] ) && '' !== $upw_wrap['style'] ? rtrim( $upw_wrap['style'], '; ' ) . ';' : '';
+unset( $upw_wrap['class'], $upw_wrap['id'], $upw_wrap['style'] );
+$upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_attr_to_html( $upw_wrap ) : '';
+?>
+<figure<?php echo '' !== $upw_wid ? ' id="' . esc_attr( $upw_wid ) . '"' : ''; ?> class="sc-xray sc-xray--<?php echo esc_attr( $shape ); ?><?php echo '' === $aspect ? ' sc-xray--auto' : ''; ?><?php echo esc_attr( $upw_wcls ); ?>" style="<?php echo esc_attr( $upw_wsty . $style ); ?>"<?php echo $upw_wrest; // phpcs:ignore WordPress.Security.EscapeOutput -- built by fw_attr_to_html(). ?> data-xray="<?php echo esc_attr( wp_json_encode( $data ) ); ?>">
 	<div class="sc-xray__stage" tabindex="0" aria-label="<?php esc_attr_e( 'Move the window with the arrow keys', 'fw' ); ?>">
 		<?php echo $front; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup. ?>
 		<?php echo $under; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup. ?>

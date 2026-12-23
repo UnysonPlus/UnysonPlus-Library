@@ -178,7 +178,17 @@ $word    = trim( wp_strip_all_tags( (string) ( $atts['word'] ?? '' ) ) );
 $classes = 'sc-court sc-court--' . $court . ' sc-court--' . $place . ( 'section' === $place ? ' upw-bg-layer' : '' ) . ( $editor ? ' is-end' : '' );
 $a       = $s['apron'];
 ?>
-<div class="<?php echo esc_attr( $classes ); ?>" style="<?php echo esc_attr( $style ); ?>" data-court="<?php echo esc_attr( wp_json_encode( $data ) ); ?>" aria-hidden="true">
+<?php
+// The shared Advanced / Animations options (CSS class and ID, inline style, position, colour mode, the animation
+// attributes other modules add) ride on this element's own outer tag.
+$upw_wrap  = function_exists( 'sc_build_wrapper_attr' ) ? (array) sc_build_wrapper_attr( $atts ) : array();
+$upw_wcls  = isset( $upw_wrap['class'] ) && '' !== $upw_wrap['class'] ? ' ' . $upw_wrap['class'] : '';
+$upw_wid   = isset( $upw_wrap['id'] ) ? (string) $upw_wrap['id'] : '';
+$upw_wsty  = isset( $upw_wrap['style'] ) && '' !== $upw_wrap['style'] ? rtrim( $upw_wrap['style'], '; ' ) . ';' : '';
+unset( $upw_wrap['class'], $upw_wrap['id'], $upw_wrap['style'] );
+$upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_attr_to_html( $upw_wrap ) : '';
+?>
+<div<?php echo '' !== $upw_wid ? ' id="' . esc_attr( $upw_wid ) . '"' : ''; ?> class="<?php echo esc_attr( $classes ); ?><?php echo esc_attr( $upw_wcls ); ?>" style="<?php echo esc_attr( $upw_wsty . $style ); ?>"<?php echo $upw_wrest; // phpcs:ignore WordPress.Security.EscapeOutput -- built by fw_attr_to_html(). ?> data-court="<?php echo esc_attr( wp_json_encode( $data ) ); ?>" aria-hidden="true">
 	<div class="sc-court__stage">
 		<div class="sc-court__plan">
 			<div class="sc-court__apron" style="<?php echo esc_attr( $box( -$a[0], -$a[1], $W + 2 * $a[0], $L + 2 * $a[1] ) ); ?>"></div>

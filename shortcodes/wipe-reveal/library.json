@@ -1,0 +1,13 @@
+{
+  "title": "Wipe to Reveal",
+  "description": "Dirt over a picture that visitors wipe away with the pointer or a finger: dust, grease, steam or your own picture. Past a set amount the rest clears by itself, with an optional meter and a button that cleans it.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

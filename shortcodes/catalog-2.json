@@ -8,7 +8,7 @@
       "title": "Brush Stroke",
       "description": "A brush travels along a path and leaves real ink behind it: a circle round your words, an underline, a flourish or a shape of your own.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -21,8 +21,8 @@
       "icon": "brush-stroke/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M13 1h2v2h-1v1h-1v1h-1v1h-1v1h-2v-2h1v-1h1v-1h1v-1h1zM8 8h2v1h-1v1h-2v-1h1zM1 12h3v-1h4v-1h2v1h-1v1h-3v1h-2v1h-3z\"/></svg>",
       "payload": "brush-stroke/brush-stroke.zip",
-      "sha256": "4a33ef15efc2fe6499898b8a21e8bca60b34bc1469e3a3dd324a93abf6ffd7e4",
-      "bytes": 20615
+      "sha256": "730a216e3a137b247b3d1abd9c721ff403261f96ab5b29ed030e0adce6f661a6",
+      "bytes": 20962
     },
     "burn-reveal": {
       "slug": "burn-reveal",
@@ -241,7 +241,7 @@
       "title": "Light on a Picture",
       "description": "Moving water light or sun rays over a photo, only where you want them: below a waterline, through a window, across a wall.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -254,8 +254,30 @@
       "icon": "picture-light/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM3 4h2v2h-2zM6 5h1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1zM4 7h1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1zM9 4h1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1zM3 11h3v1h-3zM8 12h2v-1h3v1h-3v0z\"/></svg>",
       "payload": "picture-light/picture-light.zip",
-      "sha256": "06ce00808f0d4d3082d60e4eab5401d73c20cf260242669f1a6a287563330ce8",
-      "bytes": 18419
+      "sha256": "4ff2c9dfa175083acc1783b04ccb826465c957cb5571e09ae93b357d3d5b041a",
+      "bytes": 18782
+    },
+    "product-arc": {
+      "slug": "product-arc",
+      "title": "Product Arc",
+      "description": "Shop products on a big turning board: the middle one large, the others smaller towards the sides. Turn it with arrows, a drag or the keys; the panel underneath shows the middle product's options and price and adds it to the cart.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24",
+          "shop": "1.0.1"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "product-arc/thumb.svg",
+      "icon": "product-arc/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 10h3v3h-3zM6 6h4v4h-4zM11 10h3v3h-3zM1 4h2v1h-2zM13 4h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM5 2h6v1h-6zM6 12h4v1h-4zM7 13h2v1h-2z\"/></svg>",
+      "payload": "product-arc/product-arc.zip",
+      "sha256": "a1b0960d4f336d712d0a2c0e63b413633c539b71063cf0f85fd9becaa46da50b",
+      "bytes": 26961
     },
     "product-builder": {
       "slug": "product-builder",
@@ -327,7 +349,7 @@
       "title": "Sports Court",
       "description": "A padel, tennis, pickleball or five-a-side court seen from above. The camera drops into it, a ball is served, bounces and lands on the page as the heading's full stop.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -340,8 +362,8 @@
       "icon": "sports-court/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"#b3b3b3\" fill-rule=\"evenodd\" d=\"M2 1h12v14H2zM3 2v5h10V2zM3 9v5h10V9zM1 7h14v2H1zM7 2h2v1H7zM7 13h2v1H7z\"/><path fill=\"#b3b3b3\" d=\"M11 3h2v2h-2z\"/></svg>",
       "payload": "sports-court/sports-court.zip",
-      "sha256": "f06bc6bc2c5c90a3c65976d0cee217d143078aa9a521e604dd981892ddb5afb2",
-      "bytes": 20402
+      "sha256": "f28d69f1a9d92138b3ece56de64bf144ef292faf00665d6c00bc8b055690b3ec",
+      "bytes": 20817
     },
     "strike-headline": {
       "slug": "strike-headline",
@@ -387,12 +409,33 @@
       "sha256": "cc9661a6a34a5b54aefe4c7c7ca73e5350f094e3ad9496c457137bc1035a61e1",
       "bytes": 17876
     },
+    "wipe-reveal": {
+      "slug": "wipe-reveal",
+      "title": "Wipe to Reveal",
+      "description": "Dirt over a picture that visitors wipe away with the pointer or a finger: dust, grease, steam or your own picture. Past a set amount the rest clears by itself, with an optional meter and a button that cleans it.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "wipe-reveal/thumb.svg",
+      "icon": "wipe-reveal/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM3 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM10 8h3v2h-3zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1z\"/></svg>",
+      "payload": "wipe-reveal/wipe-reveal.zip",
+      "sha256": "68c363e47a48135000eb60310b16097b9599d7d2871d3eaf47a3cbd6164cad6d",
+      "bytes": 1064774
+    },
     "xray-hover": {
       "slug": "xray-hover",
       "title": "X-ray Hover",
       "description": "A window follows the pointer over a picture and shows a second picture lined up underneath: the inside of a machine, the frame behind a wall, the sketch under the finished work.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -405,8 +448,8 @@
       "icon": "xray-hover/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM8 5h3v1h-3zM7 6h1v1h-1zM11 6h1v1h-1zM6 7h1v3h-1zM12 7h1v3h-1zM7 10h1v1h-1zM11 10h1v1h-1zM8 11h3v1h-3zM9 7h1v3h-1zM3 4h2v2h-2zM3 11h2v1h-2z\"/></svg>",
       "payload": "xray-hover/xray-hover.zip",
-      "sha256": "a81877daf9e23e0125f7bd72df1501a03df133760b9777cef9191f3f717c79b7",
-      "bytes": 13480
+      "sha256": "d4b5b32b52407d1d6b3ca459cb47a563e4780a76c3c869c2c7f07b49a5b7667b",
+      "bytes": 13851
     }
   }
 }

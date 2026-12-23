@@ -1,0 +1,14 @@
+{
+  "title": "Product Arc",
+  "description": "Shop products on a big turning board: the middle one large, the others smaller towards the sides. Turn it with arrows, a drag or the keys; the panel underneath shows the middle product's options and price and adds it to the cart.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24",
+      "shop": "1.0.1"
+    }
+  },
+  "author": "UnysonPlus"
+}

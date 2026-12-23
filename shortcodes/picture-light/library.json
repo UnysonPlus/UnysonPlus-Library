@@ -2,7 +2,7 @@
   "title": "Light on a Picture",
   "description": "Moving water light or sun rays over a photo, only where you want them: below a waterline, through a window, across a wall.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {
