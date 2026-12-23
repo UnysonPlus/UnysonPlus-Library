@@ -1,0 +1,60 @@
+/* Hold to spray. The parts have their own classes so a page can move them: __press (the button), __count (number,
+   line, refill), __left, __line, __hold, __again, __shop. */
+.sc-hspray { position: relative; width: 100%; }
+
+/* Over a still picture: the controls sit on it. */
+.sc-hspray__stage { position: relative; overflow: hidden; }
+.sc-hspray__stage picture, .sc-hspray__img { display: block; width: 100%; height: auto; }
+.sc-hspray--screen .sc-hspray__stage { height: 100vh; height: 100svh; }
+.sc-hspray--fill { height: 100%; }
+.sc-hspray--fill .sc-hspray__stage { height: 100%; min-height: 320px; }
+.sc-hspray--screen .sc-hspray__img, .sc-hspray--fill .sc-hspray__img,
+.sc-hspray--screen picture, .sc-hspray--fill picture { height: 100%; object-fit: cover; }
+.sc-hspray--still .sc-hspray__ui { position: absolute; inset: 0; z-index: 2; padding: clamp(16px, 4vw, 64px); pointer-events: none; }
+.sc-hspray--still .sc-hspray__ui > * > * { pointer-events: auto; }
+
+/* The two canvases: inside the film's backdrop, or over the still. */
+.sc-hspray__layer, .sc-hspray__mist { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: block; }
+
+/* Layout. */
+.sc-hspray__ui { display: flex; flex-direction: column; gap: 24px; }
+.sc-hspray--split .sc-hspray__ui { display: grid; grid-template-columns: 1fr var(--hs-gap, 34%) 1fr; align-items: center; }
+.sc-hspray--split .sc-hspray__press { grid-column: 1; }
+.sc-hspray--split .sc-hspray__count { grid-column: 3; text-align: right; }
+
+/* The button: a bar fills along it once per press. */
+.sc-hspray__hold { position: relative; overflow: hidden; isolation: isolate; cursor: pointer; touch-action: none;
+	user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; min-height: 64px; padding: 0 34px; font-size: 1.25rem; }
+.sc-hspray__hold i { position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .28); transform: scaleX(0); transform-origin: 0 50%; }
+.sc-hspray.is-hs-down .sc-hspray__hold i { animation: sc-hspray-fill .42s linear infinite; }
+.sc-hspray.is-hs-empty .sc-hspray__hold { opacity: .55; cursor: default; }
+/* A Stage scene turns its text white for the film; the button keeps dark text on its own light fill. */
+.upw-story-scene .sc-hspray__hold--plain { color: #14181f; }
+@keyframes sc-hspray-fill { to { transform: scaleX(1); } }
+
+/* The number and its line. */
+.sc-hspray__left { font-weight: 900; font-size: clamp(72px, 10vw, 200px); line-height: .82; letter-spacing: -.05em;
+	font-variant-numeric: lining-nums tabular-nums; }
+.sc-hspray__line { margin: 14px 0 0; min-height: 2.6em; text-wrap: balance; }
+.sc-hspray__again { background: none; border: 0; color: inherit; font: inherit; font-weight: 800; text-decoration: underline;
+	text-underline-offset: 5px; text-decoration-thickness: 2px; cursor: pointer; padding: 10px 0; visibility: hidden; }
+.sc-hspray.is-hs-used .sc-hspray__again { visibility: visible; }
+.sc-hspray__shop { display: inline-block; margin-left: 18px; font-weight: 800; color: inherit; }
+.sc-hspray.is-hs-ready:not(.is-hs-empty) .sc-hspray__shop { display: none; }
+
+/* Without JavaScript (and in the editors): the number, no button. */
+.sc-hspray:not(.is-hs-ready) .sc-hspray__hold, .sc-hspray:not(.is-hs-ready) .sc-hspray__again { display: none; }
+
+@media (max-width: 767px) {
+	/* A still on a phone is short: the controls go under it. */
+	.sc-hspray--still .sc-hspray__ui { position: static; padding: 18px 0 0; }
+	.sc-hspray--split .sc-hspray__ui { grid-template-columns: 1fr auto; align-items: end; align-content: end; height: 100%; }
+	.sc-hspray--split .sc-hspray__press { grid-column: 1 / -1; grid-row: 2; }
+	.sc-hspray--split .sc-hspray__count { grid-column: 2; grid-row: 1; }
+	.sc-hspray__hold { width: 100%; }
+	.sc-hspray__left { font-size: clamp(60px, 18vw, 140px); }
+	.sc-hspray__line { font-size: 1rem; line-height: 1.25; max-width: 11em; margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.sc-hspray.is-hs-down .sc-hspray__hold i { animation: none; transform: scaleX(1); }
+}

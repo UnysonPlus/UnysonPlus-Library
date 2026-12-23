@@ -1,0 +1,13 @@
+{
+  "title": "Hold to spray",
+  "description": "A button the visitor holds: mist comes out of the product at them, the picture shows the button going down, a number counts the presses down and the glass empties. Goes over the last picture of a Scrollytelling film, or over a still picture.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.34"
+    }
+  },
+  "author": "UnysonPlus"
+}

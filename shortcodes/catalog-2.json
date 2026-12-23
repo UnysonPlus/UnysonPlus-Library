@@ -114,6 +114,27 @@
       "sha256": "968246dadc2c9a67fb705fb0afb624f9cc6092f5149946bb6d07eefa8bed6c09",
       "bytes": 6036
     },
+    "hold-spray": {
+      "slug": "hold-spray",
+      "title": "Hold to spray",
+      "description": "A button the visitor holds: mist comes out of the product at them, the picture shows the button going down, a number counts the presses down and the glass empties. Goes over the last picture of a Scrollytelling film, or over a still picture.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.34"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "hold-spray/thumb.svg",
+      "icon": "hold-spray/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M7 1h2v2h-2zM6 3h4v2h-4zM4 6h8v9h-8zM5 7v7h6v-7zM6 10h4v3h-4zM11 1h1v1h-1zM13 2h1v1h-1zM12 4h2v1h-2z\"/></svg>",
+      "payload": "hold-spray/hold-spray.zip",
+      "sha256": "f74cd83334a606da39b28e04dae2afbdd7b1e3fa85213c884bb17cd226db4d4e",
+      "bytes": 22197
+    },
     "instagram": {
       "slug": "instagram",
       "title": "Instagram Feed",
