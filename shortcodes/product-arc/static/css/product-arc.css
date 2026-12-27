@@ -38,6 +38,12 @@
 }
 .sc-parc.is-parc-live .sc-parc__board { overflow: visible; }
 .sc-parc.is-parc-live { overflow-x: clip; }
+/* The side clip stops a sideways scroll, but inside a padded page it would cut the side pieces and their shadows in a
+   straight line: fade the last 16px at each side instead. */
+.sc-parc.is-parc-live .sc-parc__items {
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+}
 .sc-parc.is-parc-live .sc-parc__ball {
 	display: block; position: absolute; left: 50%; top: var(--parc-dy, 240px); width: 110px; height: 110px; margin: -55px 0 0 -55px;
 	border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fff8ea, var(--parc-ball, #f1dcbc) 62%, #d9bb8f);

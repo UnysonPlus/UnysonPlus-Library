@@ -4,8 +4,10 @@
 
 /**
  * Living Scene — options. One engine, many designs: the Design picks which layers are on and their starting values;
- * every layer can then be changed here. A layer the design does not use is simply left off ("None").
+ * every layer can then be changed here. "As the design sets" takes the design's own choice for that layer.
  */
+
+$design_choice = array( 'design' => __( 'As the design sets', 'fw' ) );
 
 $slider = function ( $label, $desc, $value, $min, $max, $step ) {
 	return array( 'type' => 'slider', 'label' => $label, 'desc' => $desc, 'value' => $value, 'properties' => array( 'min' => $min, 'max' => $max, 'step' => $step ) );
@@ -32,13 +34,18 @@ $options = array(
 				'desc'    => __( 'A ready-made scene. Every part of it can be changed in the other tabs.', 'fw' ),
 				'value'   => 'koi_pond',
 				'choices' => array(
-					'koi_pond' => __( 'Koi pond', 'fw' ),
+					'koi_pond'     => __( 'Koi pond', 'fw' ),
+					'autumn_pond'  => __( 'Autumn leaves on a pond', 'fw' ),
+					'blossom_lake' => __( 'Cherry blossom over a lake', 'fw' ),
+					'rainy_street' => __( 'Rainy neon street', 'fw' ),
+					'snowy_cabin'  => __( 'Snowy cabin', 'fw' ),
+					'hill_tree'    => __( 'Green hill with a tree', 'fw' ),
 				),
 			),
 			'image'     => array(
 				'type'        => 'upload',
 				'label'       => __( 'Picture', 'fw' ),
-				'desc'        => __( 'The photo the scene is drawn on: for the koi pond, the floor of the pond seen from above. Empty = the design\'s own picture. It shows at once as an ordinary image, and the scene starts over it.', 'fw' ),
+				'desc'        => __( 'The photo the scene is drawn on: for the koi pond, the floor of the pond seen from above. Empty = the design\'s own picture. It shows at once as an ordinary image, and the scene starts over it. With your own picture, set the Surface line (Surface tab) to where its water or ground begins.', 'fw' ),
 				'images_only' => true,
 			),
 			'focus_x'   => $slider( __( 'Focal point across (%)', 'fw' ), __( 'The part of the picture that stays in view when the screen crops it.', 'fw' ), 50, 0, 100, 1 ),
@@ -74,14 +81,41 @@ $options = array(
 	),
 	'tab_water'    => array(
 		'type'    => 'tab',
-		'title'   => __( 'Water & light', 'fw' ),
+		'title'   => __( 'Surface & light', 'fw' ),
 		'options' => array(
-			'water'         => $switch( __( 'Water', 'fw' ), __( 'Slow waves bend the picture, as if seen through the surface.', 'fw' ), 'yes' ),
+			'surface'       => array(
+				'type'    => 'select',
+				'label'   => __( 'Surface', 'fw' ),
+				'desc'    => __( 'Water = slow waves bend the picture, as if seen through the surface (below the line, if there is one). Reflection = below the line, the picture above it mirrored as a rippling lake. Heat shimmer = the air wavers, most near the bottom. Wind sway = what grows above the line (a tree, grass) bends in the wind, more the higher it is.', 'fw' ),
+				'value'   => 'design',
+				'choices' => $design_choice + array(
+					'water'      => __( 'Water', 'fw' ),
+					'reflection' => __( 'Reflection (a lake)', 'fw' ),
+					'shimmer'    => __( 'Heat shimmer', 'fw' ),
+					'sway'       => __( 'Wind sway', 'fw' ),
+					'none'       => __( 'None', 'fw' ),
+				),
+			),
+			'surface_line'  => array(
+				'type'  => 'text',
+				'label' => __( 'Surface line (% down the picture)', 'fw' ),
+				'desc'  => __( 'Where the water, the lake or the ground begins, as a share of the picture\'s height from the top (it follows the picture when the screen crops it). 0 = the whole picture. Empty = the design\'s line.', 'fw' ),
+				'value' => '',
+			),
 			'waves'         => $slider( __( 'Number of waves', 'fw' ), __( 'More waves = a busier, smaller ripple.', 'fw' ), 18, 4, 30, 1 ),
 			'wave_speed'    => $slider( __( 'Wave speed', 'fw' ), '', 1, 0.1, 3, 0.1 ),
 			'wave_strength' => $slider( __( 'Wave height', 'fw' ), '', 1, 0, 2, 0.05 ),
 			'refraction'    => $slider( __( 'How much the picture bends', 'fw' ), '', 1, 0, 2, 0.05 ),
-			'caustics'      => $switch( __( 'Light on the floor', 'fw' ), __( 'Moving lines of light, like sun through the water.', 'fw' ), 'yes' ),
+			'caustics'      => array(
+				'type'    => 'select',
+				'label'   => __( 'Light on the floor', 'fw' ),
+				'desc'    => __( 'Moving lines of light, like sun through shallow water.', 'fw' ),
+				'value'   => 'design',
+				'choices' => $design_choice + array(
+					'yes' => __( 'On', 'fw' ),
+					'no'  => __( 'Off', 'fw' ),
+				),
+			),
 			'caustic_power' => $slider( __( 'Light strength', 'fw' ), '', 1, 0, 2, 0.05 ),
 			'caustic_scale' => $slider( __( 'Light pattern size', 'fw' ), '', 1, 0.4, 3, 0.05 ),
 			'tint'          => array(
@@ -99,8 +133,8 @@ $options = array(
 			'creatures'   => array(
 				'type'    => 'select',
 				'label'   => __( 'Creatures', 'fw' ),
-				'value'   => 'koi',
-				'choices' => array(
+				'value'   => 'design',
+				'choices' => $design_choice + array(
 					'koi'  => __( 'Koi', 'fw' ),
 					'none' => __( 'None', 'fw' ),
 				),
@@ -119,6 +153,12 @@ $options = array(
 					'white' => __( 'White and black', 'fw' ),
 				),
 			),
+			'koi_picture' => array(
+				'type'        => 'upload',
+				'label'       => __( 'Your own fish picture', 'fw' ),
+				'desc'        => __( 'Optional: one fish seen from straight above, head pointing right, on a transparent background (PNG or WebP). Every fish then uses it. Empty = the koi pictures for the colours above.', 'fw' ),
+				'images_only' => true,
+			),
 			'depth'       => $slider( __( 'Depth', 'fw' ), __( 'How deep they swim: deeper = paler, softer and further from their shadow.', 'fw' ), 0.4, 0, 1, 0.05 ),
 			'shadow'      => $slider( __( 'Shadow strength', 'fw' ), '', 0.6, 0, 1, 0.05 ),
 		),
@@ -130,8 +170,8 @@ $options = array(
 			'floaters'       => array(
 				'type'    => 'select',
 				'label'   => __( 'On the surface', 'fw' ),
-				'value'   => 'lily_pads',
-				'choices' => array(
+				'value'   => 'design',
+				'choices' => $design_choice + array(
 					'lily_pads' => __( 'Lily pads', 'fw' ),
 					'none'      => __( 'Nothing', 'fw' ),
 				),
@@ -144,6 +184,36 @@ $options = array(
 				'label' => __( 'Flower colour', 'fw' ),
 				'value' => '#f6b8cf',
 			),
+		),
+	),
+	'tab_falling'  => array(
+		'type'    => 'tab',
+		'title'   => __( 'Falling', 'fw' ),
+		'options' => array(
+			'falling'     => array(
+				'type'    => 'select',
+				'label'   => __( 'Falling', 'fw' ),
+				'desc'    => __( 'Drawn in front of the scene. The pointer pushes snow, petals and leaves aside.', 'fw' ),
+				'value'   => 'design',
+				'choices' => $design_choice + array(
+					'rain'   => __( 'Rain', 'fw' ),
+					'snow'   => __( 'Snow', 'fw' ),
+					'petals' => __( 'Petals', 'fw' ),
+					'leaves' => __( 'Autumn leaves', 'fw' ),
+					'none'   => __( 'Nothing', 'fw' ),
+				),
+			),
+			'fall_amount' => $slider( __( 'How much', 'fw' ), __( '1 = the design\'s amount. Phones show a little over half.', 'fw' ), 1, 0.2, 3, 0.05 ),
+			'fall_size'   => $slider( __( 'Size', 'fw' ), '', 1, 0.4, 2.5, 0.05 ),
+			'fall_speed'  => $slider( __( 'Speed', 'fw' ), '', 1, 0.2, 3, 0.05 ),
+			'wind'        => $slider( __( 'Wind', 'fw' ), __( 'Leans the fall and the sway: below 0 to the left, above 0 to the right.', 'fw' ), 0.3, -1, 1, 0.05 ),
+			'fall_colour' => array(
+				'type'  => 'color-picker',
+				'label' => __( 'Colour', 'fw' ),
+				'desc'  => __( 'Of the rain, the petals or the leaves. Empty = their own colours (leaves in mixed autumn colours).', 'fw' ),
+				'value' => '',
+			),
+			'fall_land'   => $switch( __( 'Land on the water', 'fw' ), __( 'On a scene with water, petals and leaves land on it with a small ring, float a while and fade.', 'fw' ), 'yes' ),
 		),
 	),
 	'tab_pointer'  => array(

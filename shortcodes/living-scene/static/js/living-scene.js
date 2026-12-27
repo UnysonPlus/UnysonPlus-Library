@@ -26,7 +26,8 @@
 	};
 
 	var REDUCE = CFG.reducedMotion !== false && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-	var MOD_FILE = { koi: 'koi', lily_pads: 'pads' };
+	var MOD_FILE = { koi: 'koi', lily_pads: 'pads', rain: 'fall', snow: 'fall', petals: 'fall', leaves: 'fall' };
+	var MODES = { water: 1, reflection: 2, shimmer: 3, sway: 4 };
 	var MAX_W = 30, MAX_R = 16;
 
 	function loadMod(kind, cb) {
@@ -70,9 +71,9 @@
 		'#else',
 		'precision mediump float;',
 		'#endif',
-		'uniform sampler2D uImg,uUnder,uShadow;',
+		'uniform sampler2D uImg,uUnder,uShadow,uShadow2;',
 		'uniform vec2 uRes,uImgS,uFocus,uPar,uShadowOff;',
-		'uniform float uTime,uNW,uDisp,uCaus,uCausScale,uShade,uUnit,uHasUnder,uSpec,uNR;',
+		'uniform float uTime,uNW,uDisp,uCaus,uCausScale,uShade,uUnit,uHasUnder,uSpec,uNR,uMode,uLine,uRY,uWind,uTintK,uPremul;',
 		'uniform vec3 uTint;',
 		'uniform vec4 uW[' + MAX_W + '];',
 		'uniform vec4 uR[' + MAX_R + '];',
@@ -91,7 +92,7 @@
 		'  }',
 		'  for(int j=0;j<' + MAX_R + ';j++){',
 		'    if(float(j)>=uNR){break;}',
-		'    vec4 r=uR[j]; vec2 d=p-r.xy; float dist=length(d)+.001;',
+		'    vec4 r=uR[j]; vec2 d=p-r.xy; d.y*=uRY; float dist=length(d)+.001;',
 		'    float rad=r.z*uUnit*1.5; float x=(dist-rad)/(uUnit*.22);',
 		'    float env=exp(-x*x)*r.w/(1.+dist/(uUnit*3.));',
 		'    g+=(d/dist)*cos(x*4.2)*env*1.6;',
@@ -110,26 +111,54 @@
 		'}',
 		'void main(){',
 		'  vec2 px=gl_FragCoord.xy; vec2 uv=px/uRes;',
-		'  vec2 g=slope(px);',
-		'  vec2 off=g*uDisp/uRes;',
-		'  vec3 floorC=texture2D(uImg,clamp(cover(uv+off+uPar),0.,1.)).rgb;',
-		'  float sh=texture2D(uShadow,clamp(uv+off*.6+uShadowOff,0.,1.)).a;',
+		// Where the surface is: below the line drawn across the PICTURE (0 = everywhere), so it follows any crop.
+		'  vec2 c0=cover(uv); float ln=1.-uLine; float m=1.;',
+		'  if(uLine>0.){ m=smoothstep(ln+.003,ln-.003,c0.y); }',
+		'  vec2 g=vec2(0.); vec2 off=vec2(0.);',
+		'  if(uMode>.5&&uMode<2.5){',
+		// Water, or a lake seen at a low angle: its waves look long across and short in depth.
+		'    vec2 sp=px; if(uMode>1.5){ sp=vec2(px.x*.55,px.y*2.); }',
+		'    g=slope(sp)*m; off=g*uDisp/uRes;',
+		'    if(uMode>1.5){ float dd=max(ln-c0.y,0.); off*=.35+dd*5.; off.y*=.5; }',
+		'  } else if(uMode>2.5&&uMode<3.5){',
+		// Heat shimmer: small wavering that rises, strongest below the line.
+		'    float w=uLine>0.?smoothstep(ln+.12,ln-.08,c0.y):1.; vec2 q=px/uUnit;',
+		'    float a=sin(q.y*9.-uTime*5.+sin(q.x*3.1+uTime*1.3)*1.7)*sin(q.x*6.3-uTime*2.2+q.y*2.);',
+		'    float b=sin(q.y*13.-uTime*6.4+q.x*4.);',
+		'    off=vec2(a,b*.3)*uDisp*.35*w/uRes;',
+		'  } else if(uMode>3.5){',
+		// Wind sway: what grows from the line bends more the higher it is; slow gusts and a quick flutter of leaves.
+		'    float h=uLine>0.?clamp((c0.y-ln)/max(1.-ln,.05),0.,1.):c0.y; float w=smoothstep(0.,.55,h);',
+		'    float gust=sin(uTime*.55)*.55+sin(uTime*1.37+c0.x*2.)*.3+sin(uTime*2.9+c0.y*9.+c0.x*5.)*.12;',
+		'    vec2 q=px/uUnit; float fl=sin(uTime*5.3+q.x*11.+q.y*7.)*sin(uTime*3.1-q.y*13.+q.x*5.)*.1;',
+		'    off=vec2(gust*(.5+abs(uWind))*sign(uWind+.001)+fl, gust*.1+fl*.6)*uDisp*1.2*w/uRes;',
+		'  }',
+		'  vec2 pc=cover(uv+off+uPar);',
+		'  vec3 floorC=texture2D(uImg,clamp(pc,0.,1.)).rgb;',
+		// The lake: the picture above the line, mirrored and rippled, darker, with the lake bed showing nearer.
+		'  if(uMode>1.5&&uMode<2.5&&m>0.){',
+		'    vec3 rc=texture2D(uImg,clamp(vec2(pc.x,2.*ln-pc.y),0.,1.)).rgb;',
+		'    float dd=max(ln-c0.y,0.);',
+		'    rc=mix(rc*vec3(.8,.82,.88),floorC,.12+dd*.5); rc=mix(rc,rc*uTint*2.2,.18);',
+		'    floorC=mix(floorC,rc,m);',
+		'  }',
+		'  vec2 su=clamp(uv+off*.6+uShadowOff,0.,1.); float sh=max(texture2D(uShadow,su).a,texture2D(uShadow2,su).a);',
 		'  floorC*=1.-sh*uShade;',
 		'  if(uCaus>0.){',
 		'    vec2 cp=mod((px+g*uDisp*2.5)/(uUnit*2.4*uCausScale)*6.2831,6.2831)-250.;',
 		'    float c=caustic(cp,uTime*.45);',
 		'    floorC+=(floorC*.9+vec3(.08,.1,.09))*c*.55*uCaus*(1.-sh*.7);',
 		'  }',
-		'  vec3 col=mix(floorC,floorC*uTint*2.2,.22);',
+		'  vec3 col=mix(floorC,floorC*uTint*2.2,uTintK*m);',
 		'  if(uHasUnder>0.){',
 		'    vec2 uu=uv+off*.55+uPar*.45; vec4 u=texture2D(uUnder,clamp(uu,0.,1.));',
 		'    u.a*=step(0.,uu.x)*step(uu.x,1.)*step(0.,uu.y)*step(uu.y,1.);',
-		'    col=mix(col,u.rgb,u.a);',
+		'    col=uPremul>.5?col*(1.-u.a)+u.rgb:mix(col,u.rgb,u.a);',
 		'  }',
 		'  vec3 n=normalize(vec3(-g*.35,1.));',
 		'  vec3 L=normalize(vec3(-.45,.55,1.));',
 		'  float sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),70.);',
-		'  col+=vec3(1.,.98,.92)*sp*uSpec;',
+		'  col+=vec3(1.,.98,.92)*sp*uSpec*m;',
 		'  vec2 q=uv-.5; col*=1.-dot(q,q)*.35;',
 		'  gl_FragColor=vec4(col,1.);',
 		'}'
@@ -163,6 +192,10 @@
 		this.mods = [];
 		this.floaters = null;
 		this.movers = null;
+		this.falling = null;
+		var sf = cfg.surface;
+		this.mode = sf ? (MODES[sf.kind] || 1) : 0;
+		this.wet = this.mode === 1 || this.mode === 2;
 		this.pointer = { x: 0, y: 0, on: false, speed: 0, kind: 'mouse' };
 		this.pebbles = [];
 		this.t = 0;
@@ -198,10 +231,11 @@
 		gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
 
 		var U = {};
-		['uImg', 'uUnder', 'uShadow', 'uRes', 'uImgS', 'uFocus', 'uPar', 'uShadowOff', 'uTime', 'uNW', 'uDisp', 'uCaus', 'uCausScale', 'uShade', 'uUnit', 'uHasUnder', 'uSpec', 'uNR', 'uTint', 'uW', 'uR'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+		['uImg', 'uUnder', 'uShadow', 'uRes', 'uImgS', 'uFocus', 'uPar', 'uShadowOff', 'uTime', 'uNW', 'uDisp', 'uCaus', 'uCausScale', 'uShade', 'uUnit', 'uHasUnder', 'uSpec', 'uNR', 'uMode', 'uLine', 'uRY', 'uWind', 'uTintK', 'uPremul', 'uShadow2', 'uTint', 'uW', 'uR'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 		this.gl = gl; this.U = U; this.canvas = gl_c;
-		this.tImg = tex(gl, 0); this.tUnder = tex(gl, 1); this.tShadow = tex(gl, 2);
-		gl.uniform1i(U.uImg, 0); gl.uniform1i(U.uUnder, 1); gl.uniform1i(U.uShadow, 2);
+		this.tImg = tex(gl, 0); this.tUnder = tex(gl, 1); this.tShadow = tex(gl, 2); this.tNone = tex(gl, 3);
+		gl.uniform1i(U.uImg, 0); gl.uniform1i(U.uUnder, 1); gl.uniform1i(U.uShadow, 2); gl.uniform1i(U.uShadow2, 3);
+		this.prog = prog; this.buf = buf; this.aLoc = loc;
 
 		// The 2D layers: what swims (sampled by the shader), its shadow (a quarter size: the scaling blurs it), what floats.
 		this.under = document.createElement('canvas');
@@ -237,7 +271,7 @@
 		pic.onerror = function () { root.classList.add('is-living-still'); waiting = -1; };
 		pic.src = cfg.image;
 
-		[['movers', cfg.movers], ['floaters', cfg.floaters]].forEach(function (pair) {
+		[['movers', cfg.movers], ['floaters', cfg.floaters], ['falling', cfg.falling]].forEach(function (pair) {
 			if (!pair[1] || !pair[1].kind) { return; }
 			waiting++;
 			loadMod(pair[1].kind, function (factory) {
@@ -256,6 +290,30 @@
 		}
 	};
 
+	// Creatures drawn in WebGL (a mesh per creature) render into these two textures, which the scene pass then samples
+	// like the 2D layers: the body (full size, bent by the water) and its shadow (a quarter size, softened by scaling).
+	function target(gl, w, h, old) {
+		var t = old ? old.tex : gl.createTexture();
+		gl.activeTexture(gl.TEXTURE5);
+		gl.bindTexture(gl.TEXTURE_2D, t);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+		var fb = old ? old.fb : gl.createFramebuffer();
+		gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+		gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+		gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+		return { tex: t, fb: fb, w: w, h: h };
+	}
+
+	Scene.prototype.glLayers = function () {
+		var gl = this.gl, cw = this.canvas.width, ch = this.canvas.height, sw = this.shadowC.width, sh = this.shadowC.height;
+		if (!this.gU || this.gU.w !== cw || this.gU.h !== ch) { this.gU = target(gl, cw, ch, this.gU); }
+		if (!this.gS || this.gS.w !== sw || this.gS.h !== sh) { this.gS = target(gl, sw, sh, this.gS); }
+	};
+
 	Scene.prototype.measure = function () {
 		var r = this.root.getBoundingClientRect();
 		var W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
@@ -271,12 +329,13 @@
 		}
 		if (this.movers && this.movers.resize) { this.movers.resize(); }
 		if (this.floaters && this.floaters.resize) { this.floaters.resize(); }
+		if (this.falling && this.falling.resize) { this.falling.resize(); }
 	};
 
 	// The waves: their directions spread round the circle, lengths from a fifth of the scene to a twelfth.
 	Scene.prototype.setupWaves = function () {
 		var s = this.cfg.surface, r = rng(98765), arr = new Float32Array(MAX_W * 4);
-		this.nw = s ? Math.min(MAX_W, s.waves | 0) : 0;
+		this.nw = s && this.wet ? Math.min(MAX_W, s.waves | 0) : 0;
 		var base = 0.6 + r() * 6.28;
 		for (var i = 0; i < this.nw; i++) {
 			var ang = base + i * 2.39996 + (r() - 0.5) * 0.6;
@@ -290,7 +349,19 @@
 		this.waves = arr;
 	};
 
+	// Where the surface line of the picture falls on screen (css px from the top; 0 = no line).
+	Scene.prototype.lineY = function () {
+		var s = this.cfg.surface;
+		if (!s || !s.line) { return 0; }
+		var ba = this.W / this.H, ia = (this.imgW || 1) / (this.imgH || 1), sy = ia > ba ? 1 : ia / ba;
+		var fy = this.cfg.focus ? 1 - this.cfg.focus[1] : 0.5;
+		var u2 = ((1 - s.line) - (1 - sy) * fy) / sy, uvy = (u2 - 0.5) / 0.965 + 0.5;
+		return Math.max(0, Math.min(this.H, (1 - uvy) * this.H));
+	};
+
+	// Rings only where there is water: none on a dry scene, none above a lake's shore line.
 	Scene.prototype.addRipple = function (x, y, strength) {
+		if (!this.wet || y < this.lineY()) { return; }
 		if (this.ripples.length >= MAX_R) { this.ripples.shift(); }
 		this.ripples.push({ x: x, y: y, t0: this.t, s: strength });
 	};
@@ -393,6 +464,7 @@
 		if (!still || !this.drawnOnce) {
 			if (this.movers && this.movers.update) { this.movers.update(dt); }
 			if (this.floaters && this.floaters.update) { this.floaters.update(dt); }
+			if (this.falling && this.falling.update) { this.falling.update(dt); }
 		}
 		this.drawnOnce = true;
 		this.pebbles.length = 0;
@@ -406,8 +478,22 @@
 		var sw = this.shadowC.width, shh = this.shadowC.height;
 		sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, sw, shh); sc.setTransform(sw / this.W, 0, 0, shh / this.H, 0, 0);
 		tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, cw, ch); tc.setTransform(dpr, 0, 0, dpr, 0, 0);
-		var hasUnder = 0;
-		if (this.movers) {
+		var hasUnder = 0, premul = 0, glMovers = !!(this.movers && this.movers.drawGL);
+		if (glMovers) {
+			this.glLayers();
+			gl.clearColor(0, 0, 0, 0);
+			gl.bindFramebuffer(gl.FRAMEBUFFER, this.gU.fb); gl.viewport(0, 0, this.gU.w, this.gU.h); gl.clear(gl.COLOR_BUFFER_BIT);
+			this.movers.drawGL(gl, false);
+			gl.bindFramebuffer(gl.FRAMEBUFFER, this.gS.fb); gl.viewport(0, 0, this.gS.w, this.gS.h); gl.clear(gl.COLOR_BUFFER_BIT);
+			this.movers.drawGL(gl, true);
+			gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+			gl.disable(gl.BLEND);
+			gl.useProgram(this.prog);
+			gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
+			gl.enableVertexAttribArray(this.aLoc);
+			gl.vertexAttribPointer(this.aLoc, 2, gl.FLOAT, false, 0, 0);
+			hasUnder = 1; premul = 1;
+		} else if (this.movers) {
 			if (this.movers.draw) { this.movers.draw(uc); hasUnder = 1; }
 			if (this.movers.shadow) { this.movers.shadow(sc); }
 		}
@@ -415,9 +501,14 @@
 			if (this.floaters.shadow) { this.floaters.shadow(sc); }
 			if (this.floaters.draw) { this.floaters.draw(tc); }
 		}
-		if (hasUnder) {
+		if (this.falling && this.falling.draw) { this.falling.draw(tc); }
+		if (glMovers) {
+			gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.gU.tex);
+			gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, this.gS.tex);
+		} else {
+			gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, this.tNone);
 			gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.tUnder);
-			gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.under);
+			if (hasUnder) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.under); }
 		}
 		gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.tShadow);
 		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.shadowC);
@@ -456,7 +547,13 @@
 		gl.uniform1f(U.uShade, m ? 0.25 + m.shadow * 0.45 : 0.45);
 		gl.uniform1f(U.uUnit, this.unit * dpr);
 		gl.uniform1f(U.uHasUnder, hasUnder);
-		gl.uniform1f(U.uSpec, s ? 0.22 * s.strength : 0);
+		gl.uniform1f(U.uSpec, s && this.wet ? 0.22 * s.strength : 0);
+		gl.uniform1f(U.uMode, this.mode);
+		gl.uniform1f(U.uPremul, premul);
+		gl.uniform1f(U.uLine, s && s.line ? s.line : 0);
+		gl.uniform1f(U.uRY, this.mode === 2 ? 2.6 : 1);
+		gl.uniform1f(U.uWind, cfg.wind || 0);
+		gl.uniform1f(U.uTintK, this.mode === 1 ? 0.22 : 0);
 		gl.uniform1f(U.uNR, nr);
 		gl.uniform3f(U.uTint, tint[0], tint[1], tint[2]);
 		// The waves' slopes are tuned for a 900px scene; scale them to this drawing buffer.

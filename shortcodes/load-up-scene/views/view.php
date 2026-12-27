@@ -114,13 +114,34 @@ if ( ! $editor ) {
 		'the_content',
 		function ( $html ) use ( $zero, $texts ) {
 			if ( false === strpos( $html, '{' ) ) { return $html; }
-			$say = array( '{total}' => array( 'total', $zero ), '{things}' => array( 'things', $texts['none'] ), '{last thing}' => array( 'last', $texts['last0'] ), '{load}' => array( 'load', $texts['load0'] ) );
+			$say = array( 'total' => array( 'total', $zero ), 'things' => array( 'things', $texts['none'] ), 'last thing' => array( 'last', $texts['last0'] ), 'load' => array( 'load', $texts['load0'] ) );
 			$out = preg_split( '~(<(?:script|style|textarea)\b.*?</(?:script|style|textarea)>|<[^>]*>)~is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
 			if ( ! $out ) { return $html; }
+			// The same rules as the script: a token inside code, kbd, pre, samp or anything with the class no-loadup is
+			// left as written, and a backslash before a token prints the token itself (so a page can explain them).
+			$void = array( 'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr' );
+			$skip = array();
 			foreach ( $out as $i => $s ) {
-				if ( $i % 2 || false === strpos( $s, '{' ) ) { continue; }
-				foreach ( $say as $k => $v ) { $s = str_replace( $k, '<span data-loadup="' . $v[0] . '">' . esc_html( $v[1] ) . '</span>', $s ); }
-				$out[ $i ] = $s;
+				if ( $i % 2 ) {
+					if ( preg_match( '~^<(script|style|textarea)\b~i', $s ) || ! preg_match( '~^<(/?)([a-z][a-z0-9-]*)~i', $s, $m ) ) { continue; }
+					$tag = strtolower( $m[2] );
+					if ( '/' === $m[1] ) {
+						if ( $skip && end( $skip ) === $tag ) { array_pop( $skip ); }
+					} elseif ( ! in_array( $tag, $void, true ) && ! preg_match( '~/\s*>$~', $s ) && ( $skip || in_array( $tag, array( 'code', 'kbd', 'pre', 'samp' ), true ) || preg_match( '~\bclass\s*=\s*["\'][^"\']*\bno-loadup\b~i', $s ) ) ) {
+						$skip[] = $tag;
+					}
+					continue;
+				}
+				if ( $skip || false === strpos( $s, '{' ) ) { continue; }
+				$out[ $i ] = preg_replace_callback(
+					'~(\\\\?)\{(total|last thing|things|load)\}~',
+					function ( $m ) use ( $say ) {
+						if ( '' !== $m[1] ) { return '<span class="no-loadup">{' . $m[2] . '}</span>'; }
+						$v = $say[ $m[2] ];
+						return '<span data-loadup="' . $v[0] . '">' . esc_html( $v[1] ) . '</span>';
+					},
+					$s
+				);
 			}
 			return implode( '', $out );
 		},

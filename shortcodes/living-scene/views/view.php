@@ -28,12 +28,16 @@ $hex  = function ( $k, $def ) use ( $atts ) {
 	return preg_match( '/^#[0-9a-f]{6}$/i', $v ) ? strtolower( $v ) : $def;
 };
 
-// The designs: the layers each one uses and its own picture. Only the Koi pond exists so far (Phase 14a).
+// The designs: the layers each one uses, its own picture and where its surface line falls (a share of the PICTURE's
+// height, from the top: the shore of a lake, the foot of a tree, the start of a wet road). "As the design sets" in the
+// options takes these.
 $designs = array(
-	'koi_pond' => array(
-		'image' => 'koi-pond-floor.webp',
-		'tint'  => '#1e5b57',
-	),
+	'koi_pond'     => array( 'image' => 'koi-pond-floor.webp', 'tint' => '#1e5b57', 'surface' => 'water', 'line' => 0, 'strength' => 1, 'caustics' => true, 'creatures' => 'koi', 'floaters' => 'lily_pads', 'falling' => 'none', 'wind' => 0.2 ),
+	'autumn_pond'  => array( 'image' => 'autumn-pond.webp', 'tint' => '#1f6f78', 'surface' => 'water', 'line' => 0, 'strength' => 0.8, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'leaves', 'wind' => 0.35 ),
+	'blossom_lake' => array( 'image' => 'blossom-lake.webp', 'tint' => '#5a5f8c', 'surface' => 'reflection', 'line' => 0.598, 'strength' => 0.7, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'petals', 'wind' => 0.4 ),
+	'rainy_street' => array( 'image' => 'rainy-street.webp', 'tint' => '#2a2140', 'surface' => 'water', 'line' => 0.57, 'strength' => 0.45, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'rain', 'wind' => 0.15 ),
+	'snowy_cabin'  => array( 'image' => 'snowy-cabin.webp', 'tint' => '#1b2a3a', 'surface' => 'none', 'line' => 0, 'strength' => 1, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'snow', 'wind' => 0.25 ),
+	'hill_tree'    => array( 'image' => 'hill-tree.webp', 'tint' => '#2d6a3a', 'surface' => 'sway', 'line' => 0.74, 'strength' => 1, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'none', 'wind' => 0.35 ),
 );
 $design  = $pick( 'design', array_keys( $designs ), 'koi_pond' );
 $d       = $designs[ $design ];
@@ -79,22 +83,46 @@ $mode   = ( isset( $atts['placement']['mode'] ) && 'background' === $atts['place
 $height = isset( $atts['placement']['inline']['height'] ) ? trim( (string) $atts['placement']['inline']['height'] ) : '560';
 $height = is_numeric( $height ) ? max( 160, min( 2000, (int) $height ) ) : 560;
 
-$creatures = $pick( 'creatures', array( 'koi', 'none' ), 'koi' );
-$floaters  = $pick( 'floaters', array( 'lily_pads', 'none' ), 'lily_pads' );
+$creatures = $pick( 'creatures', array( 'design', 'koi', 'none' ), 'design' );
+$creatures = 'design' === $creatures ? $d['creatures'] : $creatures;
+$koi_pic   = '';
+if ( isset( $atts['koi_picture'] ) && is_array( $atts['koi_picture'] ) ) {
+	$kp_id   = (int) ( $atts['koi_picture']['attachment_id'] ?? 0 );
+	$koi_pic = $kp_id ? (string) wp_get_attachment_image_url( $kp_id, 'large' ) : (string) ( $atts['koi_picture']['url'] ?? '' );
+	$koi_pic = $koi_pic ? esc_url_raw( $koi_pic ) : '';
+}
+$floaters  = $pick( 'floaters', array( 'design', 'lily_pads', 'none' ), 'design' );
+$floaters  = 'design' === $floaters ? $d['floaters'] : $floaters;
+$falling   = $pick( 'falling', array( 'design', 'rain', 'snow', 'petals', 'leaves', 'none' ), 'design' );
+$falling   = 'design' === $falling ? $d['falling'] : $falling;
+
+// The surface. Pages saved before 1.0.2 have a Yes/No "water" switch instead.
+if ( isset( $atts['surface'] ) ) {
+	$surface = $pick( 'surface', array( 'design', 'water', 'reflection', 'shimmer', 'sway', 'none' ), 'design' );
+} else {
+	$surface = ( isset( $atts['water'] ) && 'no' === $atts['water'] ) ? 'none' : 'design';
+}
+$surface = 'design' === $surface ? $d['surface'] : $surface;
+$line    = isset( $atts['surface_line'] ) && is_numeric( trim( (string) $atts['surface_line'] ) ) ? max( 0, min( 95, (float) $atts['surface_line'] ) ) / 100 : $d['line'];
+$caus    = isset( $atts['caustics'] ) ? (string) $atts['caustics'] : 'design';
+$caus    = 'design' === $caus ? $d['caustics'] : 'yes' === $caus;
+$wind    = isset( $atts['wind'] ) && is_numeric( $atts['wind'] ) ? max( -1, min( 1, (float) $atts['wind'] ) ) : $d['wind'];
 
 $config = array(
 	'design'  => $design,
 	'image'   => $tex_url,
 	'focus'   => array( $fx / 100, $fy / 100 ),
 	'quality' => $pick( 'quality', array( 'auto', 'high', 'medium', 'low' ), 'auto' ),
-	'surface' => $yes( 'water' ) ? array(
-		'kind'       => 'water',
+	'surface' => 'none' === $surface ? null : array(
+		'kind'       => $surface,
+		'line'       => $line,
 		'waves'      => (int) $num( 'waves', 18, 4, 30 ),
 		'speed'      => $num( 'wave_speed', 1, 0.1, 3 ),
-		'strength'   => $num( 'wave_strength', 1, 0, 2 ),
+		'strength'   => $num( 'wave_strength', 1, 0, 2 ) * $d['strength'],
 		'refraction' => $num( 'refraction', 1, 0, 2 ),
-	) : null,
-	'light'   => $yes( 'caustics' ) ? array(
+	),
+	'wind'    => $wind,
+	'light'   => $caus ? array(
 		'kind'  => 'caustics',
 		'power' => $num( 'caustic_power', 1, 0, 2 ),
 		'scale' => $num( 'caustic_scale', 1, 0.4, 3 ),
@@ -106,6 +134,7 @@ $config = array(
 		'size'    => $num( 'size', 1, 0.4, 2.5 ),
 		'speed'   => $num( 'speed', 1, 0.2, 3 ),
 		'colours' => $pick( 'koi_colours', array( 'mixed', 'red', 'gold', 'white' ), 'mixed' ),
+		'picture' => $koi_pic,
 		'depth'   => $num( 'depth', 0.4, 0, 1 ),
 		'shadow'  => $num( 'shadow', 0.6, 0, 1 ),
 	),
@@ -115,6 +144,14 @@ $config = array(
 		'size'    => $num( 'floater_size', 1, 0.4, 2.5 ),
 		'flowers' => $yes( 'flowers' ),
 		'flower'  => $hex( 'flower_colour', '#f6b8cf' ),
+	),
+	'falling' => 'none' === $falling ? null : array(
+		'kind'   => $falling,
+		'amount' => $num( 'fall_amount', 1, 0.2, 3 ),
+		'size'   => $num( 'fall_size', 1, 0.4, 2.5 ),
+		'speed'  => $num( 'fall_speed', 1, 0.2, 3 ),
+		'colour' => $hex( 'fall_colour', '' ),
+		'land'   => $yes( 'fall_land' ),
 	),
 	'pointer' => array(
 		'ripples'  => $yes( 'ripples' ),
