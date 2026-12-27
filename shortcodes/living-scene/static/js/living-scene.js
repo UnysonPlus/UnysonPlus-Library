@@ -44,6 +44,15 @@
 		document.head.appendChild(s);
 	}
 
+	function softwareGL(gl) {
+		var r = '';
+		try {
+			var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+			r = String(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+		} catch (e) {}
+		return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(r);
+	}
+
 	function isWeak() {
 		var n = navigator;
 		var mobile = /Mobi|Android|iPhone|iPad/i.test(n.userAgent || '') || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
@@ -218,6 +227,9 @@
 		var gl = gl_c.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' }) ||
 			gl_c.getContext('experimental-webgl');
 		if (!gl) { root.classList.add('is-living-still'); return; }
+		// A software renderer (no GPU: SwiftShader, llvmpipe, a basic display driver, and the machines PageSpeed tests
+		// on) draws every frame on the processor, a tenth of a second or more each: stay on the picture there.
+		if (softwareGL(gl)) { root.classList.add('is-living-still'); return; }
 		var vs = compile(gl, gl.VERTEX_SHADER, VS), fs = compile(gl, gl.FRAGMENT_SHADER, FS);
 		if (!vs || !fs) { root.classList.add('is-living-still'); return; }
 		var prog = gl.createProgram();
@@ -470,6 +482,15 @@
 		}
 	};
 
+	// Back to the picture for good (this device cannot draw the scene without blocking the page).
+	Scene.prototype.giveUp = function () {
+		this.stop();
+		this.live = false;
+		this.root.classList.remove('is-living-live');
+		this.root.classList.add('is-living-still');
+		try { var lc = this.gl.getExtension('WEBGL_lose_context'); if (lc) { lc.loseContext(); } } catch (e) {}
+	};
+
 	Scene.prototype.stop = function () {
 		this.running = false;
 		if (this.tick && window.upwAnimRaf && window.upwAnimRaf.remove) { window.upwAnimRaf.remove(this.tick); }
@@ -590,7 +611,16 @@
 
 		// If this device cannot keep up, draw smaller once (2 seconds of slow frames).
 		if (!still) {
-			this.frameMs.push(performance.now() - t0);
+			var ms = performance.now() - t0;
+			// A frame over 50 ms blocks the page. Two of them: half size; two more even so: back to the picture.
+			if (ms > 50) {
+				this.slow = (this.slow || 0) + 1;
+				if (this.slow >= 2) {
+					this.slow = 0;
+					if ((this.scaleDown || 1) > 0.5) { this.scaleDown = 0.5; this.measure(); } else { this.giveUp(); return; }
+				}
+			}
+			this.frameMs.push(ms);
 			if (this.frameMs.length > 120) {
 				var sum = 0; for (var f = 0; f < this.frameMs.length; f++) { sum += this.frameMs[f]; }
 				this.frameMs.length = 0;
@@ -599,15 +629,43 @@
 		}
 	};
 
+	// Whether WebGL here runs on a software renderer, asked once per page from a tiny worker, so the page itself never
+	// pays for a WebGL context it will not use (on a software renderer, making one blocked the page for ~300 ms).
+	// cb(true | false), or cb(null) when the worker cannot tell (then start() asks on the page itself).
+	var probeRes, probeWait = null;
+	function probeGL(cb) {
+		if (probeRes !== undefined) { cb(probeRes); return; }
+		if (probeWait) { probeWait.push(cb); return; }
+		probeWait = [cb];
+		var done = function (v) {
+			var l = probeWait;
+			probeRes = v; probeWait = null;
+			for (var i = 0; i < l.length; i++) { l[i](v); }
+		};
+		if (!window.Worker || !window.OffscreenCanvas || !window.Blob || !window.URL) { done(null); return; }
+		var w, url, timer;
+		try {
+			url = URL.createObjectURL(new Blob(['var r="";try{var g=new OffscreenCanvas(1,1).getContext("webgl");if(g){var d=g.getExtension("WEBGL_debug_renderer_info");r=String(g.getParameter(d?d.UNMASKED_RENDERER_WEBGL:g.RENDERER)||"");}}catch(e){}postMessage(r);'], { type: 'text/javascript' }));
+			w = new Worker(url);
+		} catch (e) { done(null); return; }
+		var end = function (v) { clearTimeout(timer); try { w.terminate(); URL.revokeObjectURL(url); } catch (e) {} done(v); };
+		w.onmessage = function (e) { end(e.data ? /swiftshader|llvmpipe|softpipe|software|basic render/i.test(e.data) : null); };
+		w.onerror = function () { end(null); };
+		timer = setTimeout(function () { end(null); }, 2000);
+	}
+
 	function initOne(root) {
 		if (root.__living) { return; }
 		root.__living = true;
 		var cfg;
 		try { cfg = JSON.parse(root.getAttribute('data-living') || '{}'); } catch (e) { cfg = {}; }
 		if (REDUCE || !cfg.image) { root.classList.add('is-living-still'); return; }
-		var sc = new Scene(root, cfg);
-		root.__livingScene = sc;
-		sc.start();
+		probeGL(function (soft) {
+			if (soft) { root.classList.add('is-living-still'); return; }
+			var sc = new Scene(root, cfg);
+			root.__livingScene = sc;
+			sc.start();
+		});
 	}
 
 	function initAll(ctx) {
