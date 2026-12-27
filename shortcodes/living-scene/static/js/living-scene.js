@@ -1,0 +1,509 @@
+/**
+ * Living Scene — the engine.
+ *
+ * A scene is made of optional layers. This file holds the ones every scene shares and draws them in ONE WebGL pass:
+ *   picture (cover-fitted to a focal point) → surface (water waves + pointer ripples bend it) → shadows of what swims
+ *   and floats → light (caustics) → what swims (drawn by a creature module into a 2D canvas, sampled as a texture so
+ *   the water bends it too) → the glint of the surface.
+ * What floats on the surface is drawn by a floater module into a 2D canvas above, unbent.
+ *
+ * Modules (ls-<name>.js) load only when a scene uses them, and register with window.upwLiving.define(name, factory).
+ * factory(scene, opts) returns { update(dt), draw(ctx), shadow(ctx) } — every method optional.
+ *
+ * The <img> under the canvas is the real picture: it shows first, stays with less motion, without WebGL or if the
+ * graphics context is lost. The scene stops when it is off screen.
+ */
+(function () {
+	'use strict';
+
+	var CFG = window.upwLivingCfg || {};
+	var LS = window.upwLiving = window.upwLiving || { mods: {}, wait: {} };
+	LS.define = function (name, factory) {
+		LS.mods[name] = factory;
+		var w = LS.wait[name] || [];
+		LS.wait[name] = [];
+		for (var i = 0; i < w.length; i++) { w[i](factory); }
+	};
+
+	var REDUCE = CFG.reducedMotion !== false && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+	var MOD_FILE = { koi: 'koi', lily_pads: 'pads' };
+	var MAX_W = 30, MAX_R = 16;
+
+	function loadMod(kind, cb) {
+		var name = MOD_FILE[kind];
+		if (!name) { cb(null); return; }
+		if (LS.mods[name]) { cb(LS.mods[name]); return; }
+		(LS.wait[name] = LS.wait[name] || []).push(cb);
+		if (document.querySelector('script[data-living-mod="' + name + '"]')) { return; }
+		var s = document.createElement('script');
+		s.src = (CFG.base || '') + 'ls-' + name + (CFG.min || '') + '.js' + (CFG.ver ? '?ver=' + encodeURIComponent(CFG.ver) : '');
+		s.async = true;
+		s.setAttribute('data-living-mod', name);
+		s.onerror = function () { var w = LS.wait[name] || []; LS.wait[name] = []; for (var i = 0; i < w.length; i++) { w[i](null); } };
+		document.head.appendChild(s);
+	}
+
+	function isWeak() {
+		var n = navigator;
+		var mobile = /Mobi|Android|iPhone|iPad/i.test(n.userAgent || '') || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+		return mobile || (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4);
+	}
+
+	function hexRgb(h) {
+		var m = /^#?([0-9a-f]{6})$/i.exec(h || '');
+		if (!m) { return [0.12, 0.36, 0.34]; }
+		var v = parseInt(m[1], 16);
+		return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+	}
+
+	// A small seeded random, so a scene looks the same on every load.
+	function rng(seed) {
+		var s = seed >>> 0 || 1;
+		return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; };
+	}
+
+	var VS = 'attribute vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}';
+
+	var FS = [
+		'#ifdef GL_FRAGMENT_PRECISION_HIGH',
+		'precision highp float;',
+		'#else',
+		'precision mediump float;',
+		'#endif',
+		'uniform sampler2D uImg,uUnder,uShadow;',
+		'uniform vec2 uRes,uImgS,uFocus,uPar,uShadowOff;',
+		'uniform float uTime,uNW,uDisp,uCaus,uCausScale,uShade,uUnit,uHasUnder,uSpec,uNR;',
+		'uniform vec3 uTint;',
+		'uniform vec4 uW[' + MAX_W + '];',
+		'uniform vec4 uR[' + MAX_R + '];',
+		'vec2 cover(vec2 uv){',
+		'  uv=.5+(uv-.5)*.965; float ba=uRes.x/uRes.y, ia=uImgS.x/uImgS.y; vec2 s=vec2(1.);',
+		'  if(ia>ba){s.x=ba/ia;}else{s.y=ia/ba;}',
+		'  return uv*s+(1.-s)*uFocus;',
+		'}',
+		// The slope of the surface at a point (px): the waves, then the pointer's rings.
+		'vec2 slope(vec2 p){',
+		'  vec2 g=vec2(0.);',
+		'  for(int i=0;i<' + MAX_W + ';i++){',
+		'    if(float(i)>=uNW){break;}',
+		'    vec4 w=uW[i]; float k=length(w.xy);',
+		'    g+=cos(dot(w.xy,p)+w.z*uTime+float(i)*1.7)*w.w*(w.xy/k);',
+		'  }',
+		'  for(int j=0;j<' + MAX_R + ';j++){',
+		'    if(float(j)>=uNR){break;}',
+		'    vec4 r=uR[j]; vec2 d=p-r.xy; float dist=length(d)+.001;',
+		'    float rad=r.z*uUnit*1.5; float x=(dist-rad)/(uUnit*.22);',
+		'    float env=exp(-x*x)*r.w/(1.+dist/(uUnit*3.));',
+		'    g+=(d/dist)*cos(x*4.2)*env*1.6;',
+		'  }',
+		'  return g;',
+		'}',
+		// Moving lines of light, as sun through a rippled surface draws on a floor.
+		'float caustic(vec2 p,float t){',
+		'  vec2 i=p; float c=1.; float inten=.005;',
+		'  for(int n=0;n<4;n++){',
+		'    float tt=t*(1.-(3.5/float(n+1)));',
+		'    i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));',
+		'    c+=1./length(vec2(p.x/(sin(i.x+tt)/inten),p.y/(cos(i.y+tt)/inten)));',
+		'  }',
+		'  c/=4.; c=1.17-pow(c,1.4); return pow(abs(c),8.);',
+		'}',
+		'void main(){',
+		'  vec2 px=gl_FragCoord.xy; vec2 uv=px/uRes;',
+		'  vec2 g=slope(px);',
+		'  vec2 off=g*uDisp/uRes;',
+		'  vec3 floorC=texture2D(uImg,clamp(cover(uv+off+uPar),0.,1.)).rgb;',
+		'  float sh=texture2D(uShadow,clamp(uv+off*.6+uShadowOff,0.,1.)).a;',
+		'  floorC*=1.-sh*uShade;',
+		'  if(uCaus>0.){',
+		'    vec2 cp=mod((px+g*uDisp*2.5)/(uUnit*2.4*uCausScale)*6.2831,6.2831)-250.;',
+		'    float c=caustic(cp,uTime*.45);',
+		'    floorC+=(floorC*.9+vec3(.08,.1,.09))*c*.55*uCaus*(1.-sh*.7);',
+		'  }',
+		'  vec3 col=mix(floorC,floorC*uTint*2.2,.22);',
+		'  if(uHasUnder>0.){',
+		'    vec2 uu=uv+off*.55+uPar*.45; vec4 u=texture2D(uUnder,clamp(uu,0.,1.));',
+		'    u.a*=step(0.,uu.x)*step(uu.x,1.)*step(0.,uu.y)*step(uu.y,1.);',
+		'    col=mix(col,u.rgb,u.a);',
+		'  }',
+		'  vec3 n=normalize(vec3(-g*.35,1.));',
+		'  vec3 L=normalize(vec3(-.45,.55,1.));',
+		'  float sp=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),70.);',
+		'  col+=vec3(1.,.98,.92)*sp*uSpec;',
+		'  vec2 q=uv-.5; col*=1.-dot(q,q)*.35;',
+		'  gl_FragColor=vec4(col,1.);',
+		'}'
+	].join('\n');
+
+	function compile(gl, type, src) {
+		var s = gl.createShader(type);
+		gl.shaderSource(s, src);
+		gl.compileShader(s);
+		if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { if (window.console) { console.warn('Living Scene:', gl.getShaderInfoLog(s)); } return null; }
+		return s;
+	}
+
+	function tex(gl, unit) {
+		var t = gl.createTexture();
+		gl.activeTexture(gl.TEXTURE0 + unit);
+		gl.bindTexture(gl.TEXTURE_2D, t);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+		return t;
+	}
+
+	function Scene(root, cfg) {
+		this.root = root;
+		this.cfg = cfg;
+		this.img = root.querySelector('.sc-living__img');
+		this.ripples = [];
+		this.mods = [];
+		this.floaters = null;
+		this.movers = null;
+		this.pointer = { x: 0, y: 0, on: false, speed: 0, kind: 'mouse' };
+		this.pebbles = [];
+		this.t = 0;
+		this.running = false;
+		this.mobile = isWeak();
+		var q = cfg.quality || 'auto';
+		if (q === 'auto') { q = this.mobile ? 'low' : 'high'; }
+		this.quality = q;
+		this.cap = q === 'high' ? 2 : (q === 'medium' ? 1.5 : 1);
+		this.rand = rng(1234567);
+		this.frameMs = [];
+	}
+
+	Scene.prototype.start = function () {
+		var self = this, root = this.root, cfg = this.cfg;
+		var gl_c = document.createElement('canvas');
+		gl_c.className = 'sc-living__gl';
+		var gl = gl_c.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' }) ||
+			gl_c.getContext('experimental-webgl');
+		if (!gl) { root.classList.add('is-living-still'); return; }
+		var vs = compile(gl, gl.VERTEX_SHADER, VS), fs = compile(gl, gl.FRAGMENT_SHADER, FS);
+		if (!vs || !fs) { root.classList.add('is-living-still'); return; }
+		var prog = gl.createProgram();
+		gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+		if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { root.classList.add('is-living-still'); return; }
+		gl.useProgram(prog);
+		var buf = gl.createBuffer();
+		gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+		gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+		var loc = gl.getAttribLocation(prog, 'aP');
+		gl.enableVertexAttribArray(loc);
+		gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+		gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+		var U = {};
+		['uImg', 'uUnder', 'uShadow', 'uRes', 'uImgS', 'uFocus', 'uPar', 'uShadowOff', 'uTime', 'uNW', 'uDisp', 'uCaus', 'uCausScale', 'uShade', 'uUnit', 'uHasUnder', 'uSpec', 'uNR', 'uTint', 'uW', 'uR'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+		this.gl = gl; this.U = U; this.canvas = gl_c;
+		this.tImg = tex(gl, 0); this.tUnder = tex(gl, 1); this.tShadow = tex(gl, 2);
+		gl.uniform1i(U.uImg, 0); gl.uniform1i(U.uUnder, 1); gl.uniform1i(U.uShadow, 2);
+
+		// The 2D layers: what swims (sampled by the shader), its shadow (a quarter size: the scaling blurs it), what floats.
+		this.under = document.createElement('canvas');
+		this.shadowC = document.createElement('canvas');
+		this.top = document.createElement('canvas');
+		this.top.className = 'sc-living__top';
+		this.uctx = this.under.getContext('2d');
+		this.sctx = this.shadowC.getContext('2d');
+		this.tctx = this.top.getContext('2d');
+
+		gl_c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.stop(); root.classList.remove('is-living-live'); root.classList.add('is-living-still'); }, false);
+
+		root.appendChild(gl_c);
+		root.appendChild(this.top);
+		this.measure();
+		this.setupWaves();
+
+		// The picture and the modules load together; the first frame waits for both.
+		var waiting = 1;
+		var done = function () { if (--waiting === 0) { self.ready(); } };
+		var pic = new Image();
+		try { if (new URL(cfg.image, location.href).origin !== location.origin) { pic.crossOrigin = 'anonymous'; } } catch (e) {}
+		pic.decoding = 'async';
+		pic.onload = function () {
+			self.imgW = pic.naturalWidth; self.imgH = pic.naturalHeight;
+			gl.activeTexture(gl.TEXTURE0);
+			gl.bindTexture(gl.TEXTURE_2D, self.tImg);
+			try {
+				gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic);
+			} catch (e) { root.classList.add('is-living-still'); waiting = -1; return; }
+			done();
+		};
+		pic.onerror = function () { root.classList.add('is-living-still'); waiting = -1; };
+		pic.src = cfg.image;
+
+		[['movers', cfg.movers], ['floaters', cfg.floaters]].forEach(function (pair) {
+			if (!pair[1] || !pair[1].kind) { return; }
+			waiting++;
+			loadMod(pair[1].kind, function (factory) {
+				if (factory) {
+					try { self[pair[0]] = factory(self, pair[1]); } catch (e) { if (window.console) { console.warn('Living Scene:', e); } }
+				}
+				done();
+			});
+		});
+
+		this.bindPointer();
+		if ('ResizeObserver' in window) {
+			new ResizeObserver(function () { self.measure(); if (!self.running && self.live) { self.frame(performance.now(), true); } }).observe(root);
+		} else {
+			window.addEventListener('resize', function () { self.measure(); });
+		}
+	};
+
+	Scene.prototype.measure = function () {
+		var r = this.root.getBoundingClientRect();
+		var W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
+		var dpr = Math.min(window.devicePixelRatio || 1, this.cap) * (this.scaleDown || 1);
+		this.W = W; this.H = H; this.dpr = dpr;
+		this.unit = Math.max(60, Math.min(W, H) / 4.5);
+		var cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+		if (this.canvas.width !== cw || this.canvas.height !== ch) {
+			this.canvas.width = cw; this.canvas.height = ch;
+			this.under.width = cw; this.under.height = ch;
+			this.top.width = cw; this.top.height = ch;
+			this.shadowC.width = Math.max(1, Math.round(cw / 4)); this.shadowC.height = Math.max(1, Math.round(ch / 4));
+		}
+		if (this.movers && this.movers.resize) { this.movers.resize(); }
+		if (this.floaters && this.floaters.resize) { this.floaters.resize(); }
+	};
+
+	// The waves: their directions spread round the circle, lengths from a fifth of the scene to a twelfth.
+	Scene.prototype.setupWaves = function () {
+		var s = this.cfg.surface, r = rng(98765), arr = new Float32Array(MAX_W * 4);
+		this.nw = s ? Math.min(MAX_W, s.waves | 0) : 0;
+		var base = 0.6 + r() * 6.28;
+		for (var i = 0; i < this.nw; i++) {
+			var ang = base + i * 2.39996 + (r() - 0.5) * 0.6;
+			var len = (0.11 + r() * 0.42) * 900;
+			var k = 6.2831 / len;
+			arr[i * 4] = Math.cos(ang) * k;
+			arr[i * 4 + 1] = Math.sin(ang) * k;
+			arr[i * 4 + 2] = (0.35 + r() * 0.9) * (s ? s.speed : 1) * (len < 200 ? 1.4 : 1);
+			arr[i * 4 + 3] = (1.5 / Math.sqrt(Math.max(1, this.nw))) * (0.5 + r() * 0.5);
+		}
+		this.waves = arr;
+	};
+
+	Scene.prototype.addRipple = function (x, y, strength) {
+		if (this.ripples.length >= MAX_R) { this.ripples.shift(); }
+		this.ripples.push({ x: x, y: y, t0: this.t, s: strength });
+	};
+
+	// The push of the rings at a point (px, y down): what floaters ride on.
+	Scene.prototype.ripplePush = function (x, y) {
+		var out = { x: 0, y: 0 }, u = this.unit;
+		for (var i = 0; i < this.ripples.length; i++) {
+			var r = this.ripples[i], dx = x - r.x, dy = y - r.y, d = Math.sqrt(dx * dx + dy * dy) + 0.001;
+			var age = this.t - r.t0, rad = age * u * 1.5, xx = (d - rad) / (u * 0.35);
+			var e = Math.exp(-xx * xx) * r.s / (1 + d / (u * 3)) * Math.max(0, 1 - age / 4);
+			out.x += dx / d * e; out.y += dy / d * e;
+		}
+		return out;
+	};
+
+	Scene.prototype.bindPointer = function () {
+		var self = this, cfg = this.cfg.pointer || {};
+		var target = this.cfg.background ? (this.root.parentElement || this.root) : this.root;
+		var lastX = -1e9, lastY = -1e9, lastT = 0;
+		function at(e) {
+			var r = self.root.getBoundingClientRect();
+			return { x: e.clientX - r.left, y: e.clientY - r.top, inside: e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom };
+		}
+		target.addEventListener('pointermove', function (e) {
+			var p = at(e), now = performance.now();
+			if (!p.inside) { self.pointer.on = false; return; }
+			var dt = Math.max(16, now - lastT), dx = p.x - self.pointer.x, dy = p.y - self.pointer.y;
+			self.pointer.speed = Math.min(3, Math.sqrt(dx * dx + dy * dy) / dt);
+			self.pointer.x = p.x; self.pointer.y = p.y; self.pointer.on = true; self.pointer.kind = e.pointerType;
+			lastT = now;
+			if (cfg.ripples && self.running) {
+				var mx = p.x - lastX, my = p.y - lastY;
+				if (mx * mx + my * my > Math.pow(self.unit * 0.32, 2)) {
+					self.addRipple(p.x, p.y, 0.25 + Math.min(0.6, self.pointer.speed * 0.5));
+					lastX = p.x; lastY = p.y;
+				}
+			}
+		}, { passive: true });
+		target.addEventListener('pointerleave', function () { self.pointer.on = false; }, { passive: true });
+		target.addEventListener('pointerdown', function (e) {
+			var p = at(e);
+			if (!p.inside || !self.running) { return; }
+			self.pointer.x = p.x; self.pointer.y = p.y;
+			if (cfg.pebble) {
+				self.addRipple(p.x, p.y, 1.3);
+				self.pebbles.push({ x: p.x, y: p.y, t: self.t });
+			} else if (cfg.ripples) {
+				self.addRipple(p.x, p.y, 0.6);
+			}
+		}, { passive: true });
+	};
+
+	Scene.prototype.ready = function () {
+		var self = this;
+		this.live = true;
+		this.frame(performance.now(), true);
+		// Fade in on the frame after the first draw, so the picture and the scene never both blink.
+		requestAnimationFrame(function () { self.root.classList.add('is-living-live'); });
+		var watch = function (on) { if (on) { self.play(); } else { self.stop(); } };
+		if (typeof window.upwInView === 'function') {
+			window.upwInView(this.root, function (on) { watch(!!on); }, { threshold: 0, once: false });
+		} else if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (es) { watch(es[0].isIntersecting); }).observe(this.root);
+		} else {
+			this.play();
+		}
+		document.addEventListener('visibilitychange', function () { if (document.hidden) { self.stop(); } });
+	};
+
+	Scene.prototype.play = function () {
+		if (this.running || !this.live) { return; }
+		var self = this;
+		this.running = true;
+		this.last = performance.now();
+		this.tick = function (t) { if (!self.running) { return false; } self.frame(typeof t === 'number' ? t : performance.now(), false); };
+		if (window.upwAnimRaf && typeof window.upwAnimRaf.add === 'function') {
+			window.upwAnimRaf.add(this.tick);
+		} else {
+			var loop = function (t) { if (!self.running) { return; } self.frame(t, false); requestAnimationFrame(loop); };
+			requestAnimationFrame(loop);
+		}
+	};
+
+	Scene.prototype.stop = function () {
+		this.running = false;
+		if (this.tick && window.upwAnimRaf && window.upwAnimRaf.remove) { window.upwAnimRaf.remove(this.tick); }
+	};
+
+	Scene.prototype.frame = function (now, still) {
+		var dt = still ? 0 : Math.min(0.05, Math.max(0, (now - this.last) / 1000));
+		this.last = now;
+		this.t += dt;
+		this.dt = dt;
+		var t0 = performance.now();
+
+		// Old rings fade away.
+		for (var i = this.ripples.length - 1; i >= 0; i--) { if (this.t - this.ripples[i].t0 > 4) { this.ripples.splice(i, 1); } }
+		if (this.pebbles.length && this.t - this.pebbles[0].t > 0.1) { this.pebbles.shift(); }
+		if (!still || !this.drawnOnce) {
+			if (this.movers && this.movers.update) { this.movers.update(dt); }
+			if (this.floaters && this.floaters.update) { this.floaters.update(dt); }
+		}
+		this.drawnOnce = true;
+		this.pebbles.length = 0;
+
+		var gl = this.gl, U = this.U, cfg = this.cfg, dpr = this.dpr;
+		var cw = this.canvas.width, ch = this.canvas.height;
+
+		// The 2D layers, in css px.
+		var uc = this.uctx, sc = this.sctx, tc = this.tctx;
+		uc.setTransform(1, 0, 0, 1, 0, 0); uc.clearRect(0, 0, cw, ch); uc.setTransform(dpr, 0, 0, dpr, 0, 0);
+		var sw = this.shadowC.width, shh = this.shadowC.height;
+		sc.setTransform(1, 0, 0, 1, 0, 0); sc.clearRect(0, 0, sw, shh); sc.setTransform(sw / this.W, 0, 0, shh / this.H, 0, 0);
+		tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, cw, ch); tc.setTransform(dpr, 0, 0, dpr, 0, 0);
+		var hasUnder = 0;
+		if (this.movers) {
+			if (this.movers.draw) { this.movers.draw(uc); hasUnder = 1; }
+			if (this.movers.shadow) { this.movers.shadow(sc); }
+		}
+		if (this.floaters) {
+			if (this.floaters.shadow) { this.floaters.shadow(sc); }
+			if (this.floaters.draw) { this.floaters.draw(tc); }
+		}
+		if (hasUnder) {
+			gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.tUnder);
+			gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.under);
+		}
+		gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this.tShadow);
+		gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.shadowC);
+
+		// The rings, in drawing-buffer px (y up).
+		var R = new Float32Array(MAX_R * 4), nr = 0;
+		for (var j = 0; j < this.ripples.length && nr < MAX_R; j++) {
+			var r = this.ripples[j];
+			R[nr * 4] = r.x * dpr; R[nr * 4 + 1] = (this.H - r.y) * dpr; R[nr * 4 + 2] = this.t - r.t0; R[nr * 4 + 3] = r.s * Math.max(0, 1 - (this.t - r.t0) / 4);
+			nr++;
+		}
+
+		// A little depth with the pointer: the floor moves against the surface.
+		var par = (cfg.pointer && cfg.pointer.parallax) || 0;
+		var px = 0, py = 0;
+		if (par && this.pointer.on && this.pointer.kind !== 'touch') {
+			px = (this.pointer.x / this.W - 0.5) * -0.012 * par;
+			py = (this.pointer.y / this.H - 0.5) * 0.012 * par;
+		}
+		this.par = this.par || [0, 0];
+		this.par[0] += (px - this.par[0]) * 0.06; this.par[1] += (py - this.par[1]) * 0.06;
+
+		var s = cfg.surface, l = cfg.light, m = cfg.movers, tint = hexRgb(cfg.tint);
+		var depth = m ? m.depth : 0.4;
+		gl.viewport(0, 0, cw, ch);
+		gl.uniform2f(U.uRes, cw, ch);
+		gl.uniform2f(U.uImgS, this.imgW || 1, this.imgH || 1);
+		gl.uniform2f(U.uFocus, cfg.focus ? cfg.focus[0] : 0.5, cfg.focus ? 1 - cfg.focus[1] : 0.5);
+		gl.uniform2f(U.uPar, this.par[0], this.par[1]);
+		gl.uniform2f(U.uShadowOff, -0.006 - depth * 0.012, -0.01 - depth * 0.018);
+		gl.uniform1f(U.uTime, this.t);
+		gl.uniform1f(U.uNW, this.nw);
+		gl.uniform1f(U.uDisp, s ? 7 * s.strength * s.refraction * dpr * Math.max(0.6, Math.min(1.6, this.W / 1100)) : 0);
+		gl.uniform1f(U.uCaus, l ? l.power : 0);
+		gl.uniform1f(U.uCausScale, l ? l.scale : 1);
+		gl.uniform1f(U.uShade, m ? 0.25 + m.shadow * 0.45 : 0.45);
+		gl.uniform1f(U.uUnit, this.unit * dpr);
+		gl.uniform1f(U.uHasUnder, hasUnder);
+		gl.uniform1f(U.uSpec, s ? 0.22 * s.strength : 0);
+		gl.uniform1f(U.uNR, nr);
+		gl.uniform3f(U.uTint, tint[0], tint[1], tint[2]);
+		// The waves' slopes are tuned for a 900px scene; scale them to this drawing buffer.
+		var Wv = this.waves, k = new Float32Array(Wv.length), sc2 = 1 / (dpr * Math.max(0.5, Math.min(2, this.W / 900)));
+		for (var w = 0; w < Wv.length; w += 4) { k[w] = Wv[w] * sc2; k[w + 1] = Wv[w + 1] * sc2; k[w + 2] = Wv[w + 2]; k[w + 3] = Wv[w + 3]; }
+		gl.uniform4fv(U.uW, k);
+		gl.uniform4fv(U.uR, R);
+		gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tImg);
+		gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+		// If this device cannot keep up, draw smaller once (2 seconds of slow frames).
+		if (!still) {
+			this.frameMs.push(performance.now() - t0);
+			if (this.frameMs.length > 120) {
+				var sum = 0; for (var f = 0; f < this.frameMs.length; f++) { sum += this.frameMs[f]; }
+				this.frameMs.length = 0;
+				if (sum / 120 > 14 && (this.scaleDown || 1) > 0.55) { this.scaleDown = (this.scaleDown || 1) * 0.75; this.measure(); }
+			}
+		}
+	};
+
+	function initOne(root) {
+		if (root.__living) { return; }
+		root.__living = true;
+		var cfg;
+		try { cfg = JSON.parse(root.getAttribute('data-living') || '{}'); } catch (e) { cfg = {}; }
+		if (REDUCE || !cfg.image) { root.classList.add('is-living-still'); return; }
+		var sc = new Scene(root, cfg);
+		root.__livingScene = sc;
+		sc.start();
+	}
+
+	function initAll(ctx) {
+		var list = (ctx || document).querySelectorAll('.sc-living[data-living]');
+		for (var i = 0; i < list.length; i++) { initOne(list[i]); }
+	}
+
+	// Start each scene only when it comes near the screen: a scene lower down costs nothing until then.
+	function boot() {
+		var list = document.querySelectorAll('.sc-living[data-living]');
+		if (!('IntersectionObserver' in window)) { initAll(); return; }
+		var io = new IntersectionObserver(function (es) {
+			es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); initOne(e.target); } });
+		}, { rootMargin: '300px 0px' });
+		for (var i = 0; i < list.length; i++) { io.observe(list[i]); }
+	}
+
+	window.upwLivingScan = initAll;
+	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+})();

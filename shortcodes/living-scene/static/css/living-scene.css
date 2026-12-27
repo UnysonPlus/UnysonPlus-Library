@@ -1,0 +1,58 @@
+/* Living Scene — the picture first, the scene drawn over it. */
+.sc-living {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	height: var(--living-h, 560px);
+	background: #123b3a;
+	-webkit-tap-highlight-color: transparent;
+}
+.sc-living__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	display: block;
+	/* The scene draws the picture 3.6% larger, so the bent edges never show: match it, so the fade-in does not jump. */
+	transform: scale(1.0363);
+}
+.sc-living__gl,
+.sc-living__top {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+	opacity: 0;
+	transition: opacity .6s ease;
+	pointer-events: none;
+}
+.sc-living.is-living-live .sc-living__gl,
+.sc-living.is-living-live .sc-living__top {
+	opacity: 1;
+}
+
+/* Section background: fill the band, behind its content. */
+.sc-living-host {
+	position: relative;
+	overflow: hidden;
+}
+.sc-living--background {
+	position: absolute;
+	inset: 0;
+	width: auto;
+	height: auto;
+	margin: 0 !important;
+	z-index: 0;
+}
+.sc-living-host > .fw-container,
+.sc-living-host > .fw-container-fluid {
+	position: relative;
+	z-index: 1;
+}
+:where(.sc-living-host.fw-flexbox > *:not(.sc-living, .fw-flexbox__link, .pattern-layer, .sc-shape-divider, .fs-background-container, .upw-bg-layer)) {
+	position: relative;
+	z-index: 1;
+}

@@ -1,0 +1,144 @@
+<?php if ( ! defined( 'FW' ) ) {
+	die( 'Forbidden' );
+}
+
+/**
+ * Living Scene — frontend render.
+ *
+ * The picture is an ordinary <img> (it is what loads first, what search engines see, and all that shows without
+ * WebGL, with less motion or without JavaScript). living-scene.js draws the scene in a canvas over it and fades it
+ * in once the first frame is ready. The scene is decoration, so the whole figure is hidden from screen readers.
+ *
+ * @var array $atts
+ */
+
+$num  = function ( $k, $def, $min, $max ) use ( $atts ) {
+	$v = isset( $atts[ $k ] ) && is_numeric( $atts[ $k ] ) ? 0 + $atts[ $k ] : $def;
+	return max( $min, min( $max, $v ) );
+};
+$pick = function ( $k, $list, $def ) use ( $atts ) {
+	$v = isset( $atts[ $k ] ) ? (string) $atts[ $k ] : $def;
+	return in_array( $v, $list, true ) ? $v : $def;
+};
+$yes  = function ( $k, $def = 'yes' ) use ( $atts ) {
+	return ( isset( $atts[ $k ] ) ? (string) $atts[ $k ] : $def ) === 'yes';
+};
+$hex  = function ( $k, $def ) use ( $atts ) {
+	$v = isset( $atts[ $k ] ) ? trim( (string) $atts[ $k ] ) : '';
+	return preg_match( '/^#[0-9a-f]{6}$/i', $v ) ? strtolower( $v ) : $def;
+};
+
+// The designs: the layers each one uses and its own picture. Only the Koi pond exists so far (Phase 14a).
+$designs = array(
+	'koi_pond' => array(
+		'image' => 'koi-pond-floor.webp',
+		'tint'  => '#1e5b57',
+	),
+);
+$design  = $pick( 'design', array_keys( $designs ), 'koi_pond' );
+$d       = $designs[ $design ];
+$img_dir = ( function_exists( 'upw_anim_element_uri' ) ? upw_anim_element_uri( dirname( __DIR__ ) ) : '' ) . '/static/img/';
+
+// The picture.
+$pic = is_array( $atts['image'] ?? null ) ? $atts['image'] : array();
+$pid = (int) ( $pic['attachment_id'] ?? 0 );
+$url = ! empty( $pic['url'] ) ? esc_url_raw( $pic['url'] ) : '';
+$fx  = $num( 'focus_x', 50, 0, 100 );
+$fy  = $num( 'focus_y', 50, 0, 100 );
+$hi  = $yes( 'priority' );
+$img_attr = array(
+	'class'         => 'sc-living__img',
+	'alt'           => '',
+	'decoding'      => 'async',
+	'loading'       => $hi ? 'eager' : 'lazy',
+	'fetchpriority' => $hi ? 'high' : 'auto',
+	'sizes'         => '100vw',
+	'style'         => 'object-position:' . $fx . '% ' . $fy . '%',
+);
+if ( $pid && wp_attachment_is_image( $pid ) ) {
+	$img_html = wp_get_attachment_image( $pid, 'full', false, $img_attr );
+	$full     = wp_get_attachment_image_src( $pid, 'full' );
+	$tex_url  = $full ? $full[0] : $url;
+	// The scene reads a picture no wider than 2048: enough for any screen once the drawing size is capped.
+	$big = wp_get_attachment_image_src( $pid, '2048x2048' );
+	if ( $big && ! empty( $big[0] ) ) {
+		$tex_url = $big[0];
+	}
+} else {
+	$src = '' !== $url ? $url : $img_dir . $d['image'];
+	unset( $img_attr['sizes'] );
+	$img_html = '<img src="' . esc_url( $src ) . '"';
+	foreach ( $img_attr as $k => $v ) {
+		$img_html .= ' ' . $k . '="' . esc_attr( $v ) . '"';
+	}
+	$img_html .= '>';
+	$tex_url   = $src;
+}
+
+$mode   = ( isset( $atts['placement']['mode'] ) && 'background' === $atts['placement']['mode'] ) ? 'background' : 'inline';
+$height = isset( $atts['placement']['inline']['height'] ) ? trim( (string) $atts['placement']['inline']['height'] ) : '560';
+$height = is_numeric( $height ) ? max( 160, min( 2000, (int) $height ) ) : 560;
+
+$creatures = $pick( 'creatures', array( 'koi', 'none' ), 'koi' );
+$floaters  = $pick( 'floaters', array( 'lily_pads', 'none' ), 'lily_pads' );
+
+$config = array(
+	'design'  => $design,
+	'image'   => $tex_url,
+	'focus'   => array( $fx / 100, $fy / 100 ),
+	'quality' => $pick( 'quality', array( 'auto', 'high', 'medium', 'low' ), 'auto' ),
+	'surface' => $yes( 'water' ) ? array(
+		'kind'       => 'water',
+		'waves'      => (int) $num( 'waves', 18, 4, 30 ),
+		'speed'      => $num( 'wave_speed', 1, 0.1, 3 ),
+		'strength'   => $num( 'wave_strength', 1, 0, 2 ),
+		'refraction' => $num( 'refraction', 1, 0, 2 ),
+	) : null,
+	'light'   => $yes( 'caustics' ) ? array(
+		'kind'  => 'caustics',
+		'power' => $num( 'caustic_power', 1, 0, 2 ),
+		'scale' => $num( 'caustic_scale', 1, 0.4, 3 ),
+	) : null,
+	'tint'    => $hex( 'tint', $d['tint'] ),
+	'movers'  => 'none' === $creatures ? null : array(
+		'kind'    => $creatures,
+		'count'   => (int) $num( 'count', 5, 1, 12 ),
+		'size'    => $num( 'size', 1, 0.4, 2.5 ),
+		'speed'   => $num( 'speed', 1, 0.2, 3 ),
+		'colours' => $pick( 'koi_colours', array( 'mixed', 'red', 'gold', 'white' ), 'mixed' ),
+		'depth'   => $num( 'depth', 0.4, 0, 1 ),
+		'shadow'  => $num( 'shadow', 0.6, 0, 1 ),
+	),
+	'floaters' => 'none' === $floaters ? null : array(
+		'kind'    => $floaters,
+		'count'   => (int) $num( 'floater_count', 7, 1, 16 ),
+		'size'    => $num( 'floater_size', 1, 0.4, 2.5 ),
+		'flowers' => $yes( 'flowers' ),
+		'flower'  => $hex( 'flower_colour', '#f6b8cf' ),
+	),
+	'pointer' => array(
+		'ripples'  => $yes( 'ripples' ),
+		'reaction' => $pick( 'reaction', array( 'flee', 'follow', 'ignore' ), 'flee' ),
+		'pebble'   => $yes( 'pebble' ),
+		'parallax' => $num( 'parallax', 0.3, 0, 1 ),
+	),
+	'background' => 'background' === $mode,
+);
+
+// The shared Advanced / Animations options ride on this element's own outer tag.
+$wrap  = function_exists( 'sc_build_wrapper_attr' ) ? (array) sc_build_wrapper_attr( $atts ) : array();
+$cls   = 'sc-living sc-living--' . $mode . ( isset( $wrap['class'] ) && '' !== $wrap['class'] ? ' ' . $wrap['class'] : '' );
+$style = ( isset( $wrap['style'] ) && '' !== $wrap['style'] ? rtrim( $wrap['style'], '; ' ) . ';' : '' );
+if ( 'inline' === $mode ) {
+	$style .= '--living-h:' . $height . 'px;';
+}
+$wid = isset( $wrap['id'] ) ? (string) $wrap['id'] : '';
+unset( $wrap['class'], $wrap['id'], $wrap['style'] );
+$rest = ( $wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_attr_to_html( $wrap ) : '';
+?>
+<div<?php echo '' !== $wid ? ' id="' . esc_attr( $wid ) . '"' : ''; ?> class="<?php echo esc_attr( $cls ); ?>" style="<?php echo esc_attr( $style ); ?>" aria-hidden="true"<?php echo $rest; // phpcs:ignore WordPress.Security.EscapeOutput -- built by fw_attr_to_html(). ?> data-living="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
+	<?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup / escaped above. ?>
+</div>
+<?php if ( 'background' === $mode ) : ?>
+<script>(function(s){var e=s.previousElementSibling,b=e.closest('section');if(!b){for(var n=e.parentElement;n&&n!==document.body&&n.tagName!=='MAIN';n=n.parentElement){if(n.classList.contains('fw-flexbox')){b=n;}}}b=b||e.parentElement;b.classList.add('sc-living-host');if(e.parentElement!==b){b.insertBefore(e,b.firstChild);}})(document.currentScript);</script>
+<?php endif; ?>
