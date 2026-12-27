@@ -65,9 +65,13 @@ $bg = 'sky' === $sky
 	? 'linear-gradient(180deg,' . $top . ' 0%,' . $bottom . ' 46%,' . $tip . ' 47%,' . $base . ' 100%)'
 	: 'linear-gradient(180deg,transparent 0%,transparent 46%,' . $tip . ' 47%,' . $base . ' 100%)';
 
+// Once the field is drawn, the box keeps only the sky: the far ground fades out at the horizon, and a ground colour
+// behind it would show there as a hard line (and round the edges of a mound when there is no sky).
+$sky_bg = 'sky' === $sky ? 'linear-gradient(180deg,' . $top . ' 0%,' . $bottom . ' 46%,' . $bottom . ' 100%)' : 'transparent';
+
 $wrap  = function_exists( 'sc_build_wrapper_attr' ) ? (array) sc_build_wrapper_attr( $atts ) : array();
 $cls   = 'sc-grass sc-grass--' . $mode . ( '' !== $still ? ' has-still' : '' ) . ( isset( $wrap['class'] ) && '' !== $wrap['class'] ? ' ' . $wrap['class'] : '' );
-$style = ( isset( $wrap['style'] ) && '' !== $wrap['style'] ? rtrim( $wrap['style'], '; ' ) . ';' : '' ) . '--grass-bg:' . $bg . ';';
+$style = ( isset( $wrap['style'] ) && '' !== $wrap['style'] ? rtrim( $wrap['style'], '; ' ) . ';' : '' ) . '--grass-bg:' . $bg . ';--grass-sky:' . $sky_bg . ';';
 if ( 'inline' === $mode ) {
 	$style .= '--grass-h:' . $height . 'px;';
 }

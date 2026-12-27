@@ -26,6 +26,9 @@
 	transition: opacity .6s ease;
 	pointer-events: none;
 }
+.sc-grass.is-grass-live:not(.is-grass-still) {
+	background: var(--grass-sky, var(--grass-bg));
+}
 .sc-grass.is-grass-live .sc-grass__gl {
 	opacity: 1;
 }

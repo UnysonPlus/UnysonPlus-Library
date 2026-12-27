@@ -179,7 +179,7 @@
       "title": "Living Grass",
       "description": "A field of 3D grass that sways in the wind and bends away from the pointer, then springs back: behind a headline or round a product.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -192,8 +192,8 @@
       "icon": "living-grass/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M54 200h148\"/><path d=\"M84 200c0-40-6-74-26-102\"/><path d=\"M118 200c0-52 4-96 22-138\"/><path d=\"M152 200c2-36 14-66 40-90\"/><path d=\"M100 200c4-24 0-44-12-60\"/><path d=\"M172 200c-2-20 4-36 18-48\"/></svg>",
       "payload": "living-grass/living-grass.zip",
-      "sha256": "d3dc39efa2afcd2ff67f204211a7d421d879939fe5f136bc0b1baa7c9b2054ae",
-      "bytes": 22093
+      "sha256": "4c993d8c8407f00f708d508a55ae6760945106167def31ee131e7dc4082f3bcc",
+      "bytes": 22528
     },
     "living-scene": {
       "slug": "living-scene",

@@ -53,8 +53,10 @@
 		'}',
 		'uniform float uF,uW,uH,uHy,uCam,uNear,uFar;',
 		'vec4 proj(vec3 q){ float z=q.z; return vec4(2.0*uF*q.x/uW, z-2.0*(uHy*z+uF*(uCam-q.y))/uH, (z*(uFar+uNear)-2.0*uFar*uNear)/(uFar-uNear), z); }',
-		'uniform vec3 uFog;',
-		'float fogAt(float z){ return 1.0-exp(-max(z-1.5,0.0)*0.055); }'
+		'uniform vec3 uFog; uniform float uClear;',
+		'float fogAt(float z){ return 1.0-exp(-max(z-1.5,0.0)*0.055); }',
+		// With no sky the far field fades out to transparent (the page shows behind it) rather than to a colour.
+		'float fadeA(float f){ return uClear>0.5 ? 1.0-smoothstep(0.35,0.95,f) : 1.0; }'
 	].join('\n');
 
 	var BLADE_VS = [
@@ -63,7 +65,7 @@
 		'uniform float uT,uSpan,uHeight,uThick,uWind,uVar,uReach;',
 		'uniform vec4 uTr[' + MAX_T + '];',
 		'uniform vec3 uBase,uTip;',
-		'varying vec3 vC;',
+		'varying vec3 vC; varying float vA;',
 		GH,
 		'void main(){',
 		'  float z=aP.y; vec2 b=vec2(aP.x*z*uSpan, z);',
@@ -92,34 +94,34 @@
 		'  c*=1.0+(aR.y-0.5)*uVar*0.6;',
 		'  c=mix(c,c*vec3(1.28,1.12,0.55),aR.z*aR.x*uVar*0.9);',
 		'  c*=(0.42+0.58*t)*(0.92+0.16*gust*t)+0.1*t*min(pushed,1.0);',
-		'  vC=mix(c,uFog,fogAt(p.z));',
+		'  float fg=fogAt(p.z); vA=fadeA(fg); vC=mix(c,uFog,fg*(1.0-uClear));',
 		'}'
 	].join('\n');
 
-	var BLADE_FS = 'precision mediump float; varying vec3 vC; void main(){ gl_FragColor=vec4(vC,1.0); }';
+	var BLADE_FS = 'precision mediump float; varying vec3 vC; varying float vA; void main(){ gl_FragColor=vec4(vC*vA,vA); }';
 
 	var GROUND_VS = [
 		'precision highp float;',
 		'attribute vec2 aG;',
 		'uniform float uSpan,uZn,uZf,uGrassFar;',
 		'uniform vec3 uBase,uTip;',
-		'varying vec3 vC; varying vec3 vFc; varying vec2 vP; varying float vFog;',
+		'varying vec3 vC; varying vec3 vFc; varying vec2 vP; varying float vFog; varying float vA;',
 		GH,
 		'void main(){',
 		'  float z=uZn*pow(uZf/uZn,aG.y); vec2 b=vec2(aG.x*z*uSpan*1.2, z);',
 		'  vec3 p=vec3(b.x, gh(b), b.y);',
 		'  gl_Position=proj(p);',
 		'  vC=mix(uBase*0.55, mix(uBase,uTip,0.5), smoothstep(uGrassFar*0.55,uGrassFar,z));',
-		'  vP=b; vFog=fogAt(z); vFc=uFog;',
+		'  vP=b; float fg=fogAt(z); vA=fadeA(fg); vFog=fg*(1.0-uClear); vFc=uFog;',
 		'}'
 	].join('\n');
 
 	var GROUND_FS = [
 		'precision mediump float;',
-		'varying vec3 vC; varying vec3 vFc; varying vec2 vP; varying float vFog;',
+		'varying vec3 vC; varying vec3 vFc; varying vec2 vP; varying float vFog; varying float vA;',
 		'float hs(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }',
 		'float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y); }',
-		'void main(){ float n=vn(vP*2.2)*0.6+vn(vP*0.5)*0.4; gl_FragColor=vec4(mix(vC*(0.78+0.4*n),vFc,vFog),1.0); }'
+		'void main(){ float n=vn(vP*2.2)*0.6+vn(vP*0.5)*0.4; gl_FragColor=vec4(mix(vC*(0.78+0.4*n),vFc,vFog)*vA,vA); }'
 	].join('\n');
 
 	function compile(gl, type, src) {
@@ -143,7 +145,7 @@
 		return o;
 	}
 
-	var SHARED = ['uGround', 'uF', 'uW', 'uH', 'uHy', 'uCam', 'uNear', 'uFar', 'uFog', 'uSpan', 'uBase', 'uTip'];
+	var SHARED = ['uGround', 'uF', 'uW', 'uH', 'uHy', 'uCam', 'uNear', 'uFar', 'uFog', 'uClear', 'uSpan', 'uBase', 'uTip'];
 
 	function Field(root, cfg) {
 		this.root = root;
@@ -426,6 +428,7 @@
 		gl.uniform1f(U.uNear, NEAR);
 		gl.uniform1f(U.uFar, FAR);
 		gl.uniform3fv(U.uFog, this.fog);
+		gl.uniform1f(U.uClear, this.cfg.sky ? 0 : 1);
 		gl.uniform1f(U.uSpan, this.span);
 		gl.uniform3fv(U.uBase, this.base);
 		gl.uniform3fv(U.uTip, this.tip);

@@ -2,7 +2,7 @@
   "title": "Living Grass",
   "description": "A field of 3D grass that sways in the wind and bends away from the pointer, then springs back: behind a headline or round a product.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {
