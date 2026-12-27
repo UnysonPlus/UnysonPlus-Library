@@ -289,6 +289,9 @@
 				var h = window.scrollY - from > window.innerHeight * o.at ? 1 : 0;
 				if ( h !== half ) { half = h; if ( odd() !== !! h ) { flip( side + ( h ? 1 : -1 ) ); } }
 			}
+			// The link goes with the card: once the card has left the top of the screen, so does its link.
+			var gone = card.getBoundingClientRect().bottom < 0;
+			if ( gone !== turn.classList.contains( 'is-gone' ) ) { turn.classList.toggle( 'is-gone', gone ); }
 		};
 		s.see = function ( yes ) {
 			s.seen = yes;

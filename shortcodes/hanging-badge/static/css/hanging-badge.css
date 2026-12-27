@@ -69,6 +69,8 @@
 .is-live .sc-hang__side { position: absolute; inset: 0; width: auto; aspect-ratio: auto; border-radius: calc(var(--w) * .057); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .is-live .sc-hang__side--back { transform: rotateY(180deg); }
 .is-live .sc-hang__turn { display: block; position: absolute; z-index: 3; bottom: 1rem; left: 50%; transform: translateX(-50%); margin: 0; padding: .6rem 0; border: 0; background: none; box-shadow: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 700; line-height: 1.3; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; cursor: pointer; }
+.is-live .sc-hang__turn { transition: opacity .2s ease; }
+.is-live .sc-hang__turn.is-gone { opacity: 0; pointer-events: none; }
 .is-live .sc-hang__turn:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
 /* ---- the passes ---- */

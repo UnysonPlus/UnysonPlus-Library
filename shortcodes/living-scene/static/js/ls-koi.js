@@ -1,7 +1,9 @@
 /**
  * Living Scene — creatures: koi.
  *
- * Each koi has a 16-point spine that follows its head (follow-the-leader), so it bends round every turn. The swim
+ * Each koi is a real koi picture (seen from straight above, head on the right) drawn in thin slices along a
+ * 24-point spine, so the picture itself bends and the tail sweeps. Until its picture has loaded (or if it cannot load)
+ * a koi is drawn instead. Each koi has a spine that follows its head (follow-the-leader), so it bends round every turn. The swim
  * wave, which grows towards the tail, is added only to the points that are DRAWN, never fed back into the spine
  * (otherwise the body smears). The body is an outline round the drawn spine with a width profile (round head,
  * widest at the shoulders, a thin tail stem), patches clipped to it, pectoral fins and a forked tail that swing with
@@ -15,7 +17,39 @@
 	var LS = window.upwLiving;
 	if (!LS || !LS.define) { return; }
 
-	var N = 16;
+	var N = 24;
+	var CFG = window.upwLivingCfg || {};
+	var IMG = (CFG.base || '').replace(/js\/?$/, 'img/koi/');
+	// The pictures for each colour set, in the order the koi take them.
+	var PICS = {
+		mixed: ['kohaku', 'showa', 'yamabuki', 'sanke', 'kohaku2', 'showa2', 'sanke2', 'kohaku3'],
+		red: ['kohaku', 'kohaku2', 'kohaku3'],
+		gold: ['yamabuki'],
+		white: ['kohaku3', 'sanke', 'sanke2']
+	};
+	var cache = {};
+	// One picture per file for the whole page, with its dark copy for the shadow.
+	function picture(url) {
+		if (cache[url]) { return cache[url]; }
+		var e = { img: new Image(), ok: false, dark: null };
+		e.img.decoding = 'async';
+		// The scene's layers go into WebGL, so a picture from another address must allow it (CORS), or it is skipped.
+		e.img.crossOrigin = 'anonymous';
+		e.img.onload = function () {
+			var c = document.createElement('canvas');
+			c.width = e.img.naturalWidth; c.height = e.img.naturalHeight;
+			var x = c.getContext('2d');
+			x.drawImage(e.img, 0, 0);
+			x.globalCompositeOperation = 'source-in';
+			x.fillStyle = '#000';
+			x.fillRect(0, 0, c.width, c.height);
+			e.dark = c;
+			e.ok = e.img.naturalWidth > 0;
+		};
+		e.img.src = url;
+		cache[url] = e;
+		return e;
+	}
 	var STYLES = {
 		kohaku: { base: '#f3efe7', belly: '#e6ded2', spots: ['#d8442b'], fins: 'rgba(245,240,232,.72)' },
 		showa: { base: '#1d1c1e', belly: '#2a2829', spots: ['#d34a2a', '#f1ece3'], fins: 'rgba(40,38,40,.66)' },
@@ -42,14 +76,16 @@
 		var rnd = scene.rand;
 		var fish = [];
 		var set = SETS[o.colours] || SETS.mixed;
+		var pics = PICS[o.colours] || PICS.mixed;
 
 		function make(i) {
 			var W = scene.W, H = scene.H;
 			var style = STYLES[set[i % set.length]];
-			var len = Math.max(70, Math.min(W, H * 1.6) * 0.17) * o.size * (0.8 + rnd() * 0.3);
-			var k = { style: style, len: len, x: (0.15 + rnd() * 0.7) * W, y: (0.15 + rnd() * 0.7) * H, a: rnd() * 6.283, v: 0.55 + rnd() * 0.25, turn: 0, phase: rnd() * 6, scare: 0, pts: [], dp: [], patches: [] };
+			var len = Math.max(80, Math.min(W, H * 1.6) * 0.19) * o.size * (0.8 + rnd() * 0.3);
+			var url = o.picture ? o.picture : (IMG ? IMG + pics[i % pics.length] + '.webp' + (CFG.ver ? '?ver=' + encodeURIComponent(CFG.ver) : '') : '');
+			var k = { pic: url ? picture(url) : null, style: style, len: len, x: (0.15 + rnd() * 0.7) * W, y: (0.15 + rnd() * 0.7) * H, a: rnd() * 6.283, v: 0.55 + rnd() * 0.25, turn: 0, phase: rnd() * 6, scare: 0, pts: [], dp: [], patches: [] };
 			for (var j = 0; j < N; j++) {
-				k.pts.push({ x: k.x - Math.cos(k.a) * j * len / N, y: k.y - Math.sin(k.a) * j * len / N });
+				k.pts.push({ x: k.x - Math.cos(k.a) * j * len / (N - 1), y: k.y - Math.sin(k.a) * j * len / (N - 1) });
 				k.dp.push({ x: k.pts[j].x, y: k.pts[j].y });
 			}
 			var n = style.spots.length ? (style === STYLES.yamabuki || style === STYLES.ogon ? 3 : 6) : 0;
@@ -84,7 +120,8 @@
 				var f = fish[i];
 				if (f === k) { continue; }
 				var dx = k.x - f.x, dy = k.y - f.y, d = Math.sqrt(dx * dx + dy * dy);
-				if (d < k.len * 0.6 && d > 0) { want += angDiff(k.a, Math.atan2(dy, dx)) * 0.02; }
+				var r = (k.len + f.len) * 0.45;
+				if (d < r && d > 0) { want += angDiff(k.a, Math.atan2(dy, dx)) * 0.05 * (1 - d / r); }
 			}
 			// The pointer.
 			if (ptr.on && react !== 'ignore') {
@@ -113,7 +150,7 @@
 			k.phase += dt * (2.2 + k.scare * 6) * Math.sqrt(o.speed);
 			// The spine follows the head.
 			k.pts[0].x = k.x; k.pts[0].y = k.y;
-			var seg = k.len / N;
+			var seg = k.len / (N - 1);
 			for (var j = 1; j < N; j++) {
 				var p = k.pts[j], q = k.pts[j - 1], ddx = p.x - q.x, ddy = p.y - q.y, dd = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
 				p.x = q.x + ddx / dd * seg; p.y = q.y + ddy / dd * seg;
@@ -122,7 +159,7 @@
 			for (var n = 0; n < N; n++) {
 				var s = n / (N - 1), pp = k.pts[n], nx = k.pts[Math.min(n + 1, N - 1)], pv = k.pts[Math.max(n - 1, 0)];
 				var tx = nx.x - pv.x, ty = nx.y - pv.y, td = Math.sqrt(tx * tx + ty * ty) || 1;
-				var wag = Math.sin(k.phase - n * 0.42) * k.len * 0.045 * (0.08 + s * s * 1.4) * (1 + k.scare * 0.6);
+				var wag = Math.sin(k.phase - n * 0.3) * k.len * 0.035 * (0.06 + s * s * 1.45) * (1 + k.scare * 0.6);
 				k.dp[n].x = pp.x - ty / td * wag; k.dp[n].y = pp.y + tx / td * wag;
 			}
 		}
@@ -167,7 +204,20 @@
 			}
 		}
 
+		// One slice of the picture per spine segment, turned to its segment, overlapping the next a little.
+		function slices(c, k, img) {
+			var w = k.pic.img.naturalWidth, h = k.pic.img.naturalHeight, sw = w / (N - 1), dh = h * k.len / w;
+			for (var i = 0; i < N - 1; i++) {
+				var p = k.dp[i], q = k.dp[i + 1], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+				var sx = Math.max(0, w - (i + 1) * sw - 1);
+				c.save(); c.translate(p.x, p.y); c.rotate(Math.atan2(dy, dx));
+				c.drawImage(img, sx, 0, Math.min(sw + 2, w - sx), h, -d - 1, -dh / 2, d + 2.2, dh);
+				c.restore();
+			}
+		}
+
 		function drawKoi(c, k) {
+			if (k.pic && k.pic.ok) { slices(c, k, k.pic.img); return; }
 			var ol = outline(k);
 			fins(c, k);
 			bodyPath(c, k, ol);
@@ -208,6 +258,7 @@
 				c.fillStyle = 'rgba(0,0,0,.85)';
 				for (var i = 0; i < fish.length; i++) {
 					var k = fish[i];
+					if (k.pic && k.pic.ok) { c.globalAlpha = 0.85; slices(c, k, k.pic.dark); c.globalAlpha = 1; continue; }
 					bodyPath(c, k, outline(k)); c.fill();
 					tail(c, k);
 				}

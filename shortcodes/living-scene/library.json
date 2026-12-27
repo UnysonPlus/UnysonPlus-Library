@@ -2,7 +2,7 @@
   "title": "Living Scene",
   "description": "A photo that comes alive: a koi pond whose water bends the picture, light moving on the floor, fish that dart away from the pointer and lily pads pushed by the ripples.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

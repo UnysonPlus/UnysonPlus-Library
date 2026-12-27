@@ -17,7 +17,7 @@
 }
 .sc-wipe__pane picture { display: contents; }
 /* The picture stays in the flow, so the element has the picture's own width wherever it is placed. */
-.sc-wipe__pic { position: relative; display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; }
+.sc-wipe .sc-wipe__pic { position: relative; display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; }
 
 /* The dirt only exists once the script runs: without it (and in the editors) the clean picture shows. */
 .sc-wipe__dirt { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }

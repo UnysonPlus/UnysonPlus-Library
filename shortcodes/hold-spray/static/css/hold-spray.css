@@ -53,7 +53,9 @@
 	.sc-hspray--split .sc-hspray__count { grid-column: 2; grid-row: 1; }
 	.sc-hspray__hold { width: 100%; }
 	.sc-hspray__left { font-size: clamp(60px, 18vw, 140px); }
-	.sc-hspray__line { font-size: 1rem; line-height: 1.25; max-width: 11em; margin-left: auto; }
+	.sc-hspray__line { font-size: 1rem; line-height: 1.25; max-width: 11em; }
+	/* Side by side the number sits on the right, so its line does too; one under the other it stays with the number. */
+	.sc-hspray--split .sc-hspray__line { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.sc-hspray.is-hs-down .sc-hspray__hold i { animation: none; transform: scaleX(1); }

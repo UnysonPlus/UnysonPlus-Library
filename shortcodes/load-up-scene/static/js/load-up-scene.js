@@ -11,6 +11,11 @@
 	if (typeof window === 'undefined' || typeof document === 'undefined') { return; }
 	var html = document.documentElement, editing = /[?&]fw-live-editor(-frame)?=/.test(location.search);
 	var TOKENS = { '{total}': 'total', '{last thing}': 'last', '{things}': 'things', '{load}': 'load' };
+	// A token is written as itself when a backslash comes before it (\{total}), or inside code, kbd, pre or samp, or
+	// inside anything with the class no-loadup: so a page can explain the tokens.
+	var SPLIT = /(\\?\{(?:total|last thing|things|load)\})/;
+	function skip(el) { return !el || /^(SCRIPT|STYLE|TEXTAREA)$/.test(el.nodeName) || !!(el.closest && el.closest('code,kbd,pre,samp,.no-loadup')); }
+	function literal(p) { return p.charAt(0) === '\\' ? p.slice(1) : null; }
 	function ss(a, b, v) { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
 	function each(q, root, f) { Array.prototype.forEach.call((root || document).querySelectorAll(q), f); }
 
@@ -33,10 +38,12 @@
 		// ---- placeholders the server did not reach (content printed outside the page's own text)
 		function words(box) {
 			var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n, todo = [];
-			while ((n = w.nextNode())) { if (/\{(total|last thing|things|load)\}/.test(n.nodeValue) && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) { todo.push(n); } }
+			while ((n = w.nextNode())) { if (/\{(total|last thing|things|load)\}/.test(n.nodeValue) && !skip(n.parentNode)) { todo.push(n); } }
 			todo.forEach(function (n) {
 				var f = document.createDocumentFragment();
-				n.nodeValue.split(/(\{(?:total|last thing|things|load)\})/).forEach(function (p) {
+				n.nodeValue.split(SPLIT).forEach(function (p) {
+					var lit = literal(p);
+					if (lit !== null) { var k = document.createElement('span'); k.className = 'no-loadup'; k.textContent = lit; f.appendChild(k); return; }
 					if (!TOKENS[p]) { f.appendChild(document.createTextNode(p)); return; }
 					var s = document.createElement('span'); s.setAttribute('data-loadup', TOKENS[p]); f.appendChild(s);
 				});
@@ -54,10 +61,10 @@
 					all.forEach(show); return;
 				}
 				var up = n.parentNode;
-				if (n.nodeType !== 3 || !up || !/\{(total|last thing|things|load)\}/.test(n.nodeValue) || /^(SCRIPT|STYLE|TEXTAREA)$/.test(up.nodeName) || up.closest('[contenteditable="true"]')) { return; }
+				if (n.nodeType !== 3 || !up || !/\{(total|last thing|things|load)\}/.test(n.nodeValue) || skip(up) || up.closest('[contenteditable="true"]')) { return; }
 				var f = document.createDocumentFragment();
-				n.nodeValue.split(/(\{(?:total|last thing|things|load)\})/).forEach(function (p) {
-					if (!ZERO[p]) { if (p) { f.appendChild(document.createTextNode(p)); } return; }
+				n.nodeValue.split(SPLIT).forEach(function (p) {
+					if (p.charAt(0) === '\\' || !ZERO[p]) { if (p) { f.appendChild(document.createTextNode(p)); } return; }
 					var s = document.createElement('span'); s.setAttribute('data-loadup-word', p); s.textContent = ZERO[p]; f.appendChild(s);
 				});
 				up.replaceChild(f, n);

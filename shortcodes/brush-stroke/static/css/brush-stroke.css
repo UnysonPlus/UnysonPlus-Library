@@ -1,5 +1,5 @@
 /* Brush Stroke: a brush travels along a path and leaves ink behind it. */
-.sc-brush { position: relative; --brush-ink: currentColor; }
+.sc-brush { position: relative; --brush-ink: currentColor; overflow-x: clip; overflow-clip-margin: 0; }
 .sc-brush--left { text-align: left; }
 .sc-brush--center { text-align: center; }
 .sc-brush--right { text-align: right; }

@@ -9,6 +9,19 @@
 
 $cfg = array();
 
+// An empty Brush image means the built-in brush, not a missing picture: keep render_check from warning about it.
+if ( ! defined( 'UPW_BRUSH_STROKE_AI_FILTER' ) ) {
+	define( 'UPW_BRUSH_STROKE_AI_FILTER', true );
+	add_filter(
+		'fw_ai_assistant_visual_atts',
+		function ( $ids, $tag ) {
+			return 'brush_stroke' === $tag ? array_values( array_diff( (array) $ids, array( 'brush_image' ) ) ) : $ids;
+		},
+		10,
+		2
+	);
+}
+
 $cfg['page_builder'] = array(
 	'title'       => __( 'Brush Stroke', 'fw' ),
 	'description' => __( 'A brush travels along a path and leaves real ink behind it: a circle round your words, an underline, a flourish or a shape of your own.', 'fw' ),

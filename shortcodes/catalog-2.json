@@ -8,7 +8,7 @@
       "title": "Brush Stroke",
       "description": "A brush travels along a path and leaves real ink behind it: a circle round your words, an underline, a flourish or a shape of your own.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -21,8 +21,8 @@
       "icon": "brush-stroke/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M13 1h2v2h-1v1h-1v1h-1v1h-1v1h-2v-2h1v-1h1v-1h1v-1h1zM8 8h2v1h-1v1h-2v-1h1zM1 12h3v-1h4v-1h2v1h-1v1h-3v1h-2v1h-3z\"/></svg>",
       "payload": "brush-stroke/brush-stroke.zip",
-      "sha256": "730a216e3a137b247b3d1abd9c721ff403261f96ab5b29ed030e0adce6f661a6",
-      "bytes": 20962
+      "sha256": "4553406d5853036a1ca17cad77981320beb65c152bde56da1e46d9dd97786f18",
+      "bytes": 21230
     },
     "burn-reveal": {
       "slug": "burn-reveal",
@@ -72,7 +72,7 @@
       "title": "Hanging Badge",
       "description": "A two-sided pass on a printed strap. It drops in, swings as visitors scroll, can be pulled and thrown, and turns over to show its back.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -86,8 +86,8 @@
       "icon": "hanging-badge/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M3 0h2v1h-2zM11 0h2v1h-2zM4 1h2v1h-2zM10 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM6 3h4v1h-4zM3 4h10v1h-10zM3 5h1v9h-1zM7 5h2v1h-2zM12 5h1v9h-1zM7 7h2v1h-2zM6 8h4v1h-4zM7 9h2v1h-2zM6 10h4v1h-4zM5 11h6v1h-6zM5 13h6v1h-6zM3 14h10v1h-10z\"/></svg>",
       "payload": "hanging-badge/hanging-badge.zip",
-      "sha256": "72d64a13c975d2aa5061c2991bcb953864846a5f90c74a83c44e8c386ea83edc",
-      "bytes": 29141
+      "sha256": "d7ad3f264923d5df3a250763e747a4bb63ebeb7765ad6c6eb770499c09f0dc94",
+      "bytes": 29372
     },
     "hanging-passes": {
       "slug": "hanging-passes",
@@ -119,7 +119,7 @@
       "title": "Hold to spray",
       "description": "A button the visitor holds: mist comes out of the product at them, the picture shows the button going down, a number counts the presses down and the glass empties. Goes over the last picture of a Scrollytelling film, or over a still picture.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -132,8 +132,8 @@
       "icon": "hold-spray/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M7 1h2v2h-2zM6 3h4v2h-4zM4 6h8v9h-8zM5 7v7h6v-7zM6 10h4v3h-4zM11 1h1v1h-1zM13 2h1v1h-1zM12 4h2v1h-2z\"/></svg>",
       "payload": "hold-spray/hold-spray.zip",
-      "sha256": "f74cd83334a606da39b28e04dae2afbdd7b1e3fa85213c884bb17cd226db4d4e",
-      "bytes": 22197
+      "sha256": "4c97593b045db8267fec1317357c6880c298c1134dda1a905bf7dcf0df572cd8",
+      "bytes": 22250
     },
     "instagram": {
       "slug": "instagram",
@@ -174,12 +174,33 @@
       "sha256": "c253a5da2cd4c3452a420b2de071fc010acff3b079ed4a4c39983376c64c8a00",
       "bytes": 7398
     },
+    "living-grass": {
+      "slug": "living-grass",
+      "title": "Living Grass",
+      "description": "A field of 3D grass that sways in the wind and bends away from the pointer, then springs back: behind a headline or round a product.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "living-grass/thumb.svg",
+      "icon": "living-grass/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M54 200h148\"/><path d=\"M84 200c0-40-6-74-26-102\"/><path d=\"M118 200c0-52 4-96 22-138\"/><path d=\"M152 200c2-36 14-66 40-90\"/><path d=\"M100 200c4-24 0-44-12-60\"/><path d=\"M172 200c-2-20 4-36 18-48\"/></svg>",
+      "payload": "living-grass/living-grass.zip",
+      "sha256": "d3dc39efa2afcd2ff67f204211a7d421d879939fe5f136bc0b1baa7c9b2054ae",
+      "bytes": 22093
+    },
     "living-scene": {
       "slug": "living-scene",
       "title": "Living Scene",
       "description": "A photo that comes alive: a koi pond whose water bends the picture, light moving on the floor, fish that dart away from the pointer and lily pads pushed by the ripples.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -192,15 +213,15 @@
       "icon": "living-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 150c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M58 190c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M84 92c14-22 48-30 72-12l20-16v40l-20-14c-24 18-58 10-72-12z\"/><circle cx=\"104\" cy=\"88\" r=\"3\" fill=\"#ffffff\"/></svg>",
       "payload": "living-scene/living-scene.zip",
-      "sha256": "b42e394123a1c10fdbe89aaa1e0ff5535094b8fe04309339269b5cc6ae567fcb",
-      "bytes": 361341
+      "sha256": "fd558f08eb201dda567dbf710996829260a52000e5017a588a01f5691bf8d777",
+      "bytes": 611416
     },
     "load-up-scene": {
       "slug": "load-up-scene",
       "title": "Load-up Scene",
       "description": "A 3D driveway behind the page. Visitors pick things up, throw them in the trailer and watch the price add up; scrolling loads the rest, drives past your towns and ends on an empty driveway. For removals, moving, storage and hire.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -214,8 +235,8 @@
       "icon": "load-up-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M4 0h6v3h-6zM5 4h2v1h-2zM2 5h8v1h-8zM4 6h4v1h-4zM5 7h2v1h-2zM0 8h1v3h-1zM14 8h1v3h-1zM0 11h16v2h-16zM3 13h2v1h-2zM10 13h2v1h-2zM2 14h4v1h-4zM9 14h4v1h-4zM3 15h2v1h-2zM10 15h2v1h-2z\"/></svg>",
       "payload": "load-up-scene/load-up-scene.zip",
-      "sha256": "bcdb613a224fc1dafa8787be74e4bd7c161433558c2e0c54069b59652d258942",
-      "bytes": 5400764
+      "sha256": "738a7a34a1430464241182a17efdba8dec19f6112853ebf8f81741983d1475b3",
+      "bytes": 5401108
     },
     "loan-calculator": {
       "slug": "loan-calculator",
@@ -304,7 +325,7 @@
       "title": "Product Arc",
       "description": "Shop products on a big turning board: the middle one large, the others smaller towards the sides. Turn it with arrows, a drag or the keys; the panel underneath shows the middle product's options and price and adds it to the cart.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -318,8 +339,8 @@
       "icon": "product-arc/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 10h3v3h-3zM6 6h4v4h-4zM11 10h3v3h-3zM1 4h2v1h-2zM13 4h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM5 2h6v1h-6zM6 12h4v1h-4zM7 13h2v1h-2z\"/></svg>",
       "payload": "product-arc/product-arc.zip",
-      "sha256": "a1b0960d4f336d712d0a2c0e63b413633c539b71063cf0f85fd9becaa46da50b",
-      "bytes": 26961
+      "sha256": "c5e4befdf23876be24e9a352de83ab9100dd857d4db5289f6b2a99957dd03c11",
+      "bytes": 27066
     },
     "product-builder": {
       "slug": "product-builder",
@@ -412,7 +433,7 @@
       "title": "Strike to Headline",
       "description": "A dense passage is struck out word by word as visitors scroll. The few words you keep stay, then grow into the heading.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -426,8 +447,8 @@
       "icon": "strike-headline/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v1h-14zM1 4h5v1h-5zM8 4h7v1h-7zM1 6h14v1h-14zM1 8h7v5h-7zM10 9h5v1h-5zM10 11h5v1h-5z\"/></svg>",
       "payload": "strike-headline/strike-headline.zip",
-      "sha256": "8b49361acc9b23cb2977cb57abe1ac71c6c10a1374904fdb45ff455e51e79517",
-      "bytes": 17712
+      "sha256": "c05a7e67c0cb20af8e2763dc541fff6ca967e9ea078bbdb4eeb2886fd4d56439",
+      "bytes": 17808
     },
     "travelling-picture": {
       "slug": "travelling-picture",
@@ -456,7 +477,7 @@
       "title": "Wipe to Reveal",
       "description": "Dirt over a picture that visitors wipe away with the pointer or a finger: dust, grease, steam or your own picture. Past a set amount the rest clears by itself, with an optional meter and a button that cleans it.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -469,8 +490,8 @@
       "icon": "wipe-reveal/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM3 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM10 8h3v2h-3zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1z\"/></svg>",
       "payload": "wipe-reveal/wipe-reveal.zip",
-      "sha256": "68c363e47a48135000eb60310b16097b9599d7d2871d3eaf47a3cbd6164cad6d",
-      "bytes": 1064774
+      "sha256": "33a689c2c68a898ee91feebf3d88dc520cfe6b89c957733e89692ec9cbe31e3a",
+      "bytes": 1064780
     },
     "xray-hover": {
       "slug": "xray-hover",

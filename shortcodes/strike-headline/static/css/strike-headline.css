@@ -4,6 +4,8 @@
 .sc-strike__stage { display: grid; grid-template-rows: 1fr auto; gap: 1.5rem; padding: var(--st-top, 32px) 0 2rem; }
 .sc-strike__field { position: relative; min-width: 0; container-type: inline-size; }
 .sc-strike__passage { display: none; }
+/* Louder than the theme's heading colour, so the element's own colour (or the passage's) is the one shown. */
+.sc-strike .sc-strike__heading.sc-strike__heading { color: var(--st-head, inherit); }
 .sc-strike__heading { isolation: isolate; margin: 0; color: var(--st-head, inherit); font-size: var(--st-size, clamp(2.5rem, 13cqw, 9rem)); line-height: 1.04; }
 .sc-strike__word { position: relative; display: inline-block; transform-origin: 0 0; }
 .sc-strike--marker .sc-strike__word::before, .sc-strike__mark::before {
