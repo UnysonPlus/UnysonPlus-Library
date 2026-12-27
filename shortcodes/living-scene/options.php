@@ -119,12 +119,6 @@ $options = array(
 					'white' => __( 'White and black', 'fw' ),
 				),
 			),
-			'koi_picture' => array(
-				'type'        => 'upload',
-				'label'       => __( 'Your own fish picture', 'fw' ),
-				'desc'        => __( 'Optional: one fish seen from straight above, head pointing right, on a transparent background (PNG or WebP). Every fish then uses it. Empty = the koi pictures for the colours above.', 'fw' ),
-				'images_only' => true,
-			),
 			'depth'       => $slider( __( 'Depth', 'fw' ), __( 'How deep they swim: deeper = paler, softer and further from their shadow.', 'fw' ), 0.4, 0, 1, 0.05 ),
 			'shadow'      => $slider( __( 'Shadow strength', 'fw' ), '', 0.6, 0, 1, 0.05 ),
 		),

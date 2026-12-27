@@ -1,7 +1,7 @@
 /**
  * Living Scene — floating: lily pads.
  *
- * Real lily pad pictures in three shades (and a water lily picture on some), drawn pads until the pictures load, placed round the edges of the scene so the middle
+ * Pads with a notch, veins and a darker rim, some with a water lily, placed round the edges of the scene so the middle
  * stays clear for a heading. They bob and turn slowly, ride the rings of the pointer's ripples away from where they
  * started and drift back, and keep apart. Their shadows fall on the floor through the scene's shadow layer.
  */
@@ -14,25 +14,6 @@
 	var SPOTS = [[0.06, 0.12, 1.15], [0.15, 0.9, 1], [0.03, 0.55, 0.7], [0.95, 0.18, 0.9], [0.88, 0.8, 1.1], [0.97, 0.55, 0.65], [0.72, 0.95, 0.7],
 		[0.32, 0.04, 0.75], [0.6, 0.06, 0.6], [0.42, 0.97, 0.8], [0.8, 0.42, 0.55], [0.2, 0.35, 0.6], [0.52, 0.9, 0.5], [0.9, 0.06, 0.5], [0.1, 0.72, 0.55], [0.68, 0.22, 0.5]];
 
-	var CFG = window.upwLivingCfg || {};
-	var IMG = (CFG.base || '').replace(/js\/?$/, 'img/');
-	var Q = CFG.ver ? '?ver=' + encodeURIComponent(CFG.ver) : '';
-	var DEFAULT_FLOWER = '#f6b8cf';
-
-	function load(src, done) {
-		var im = new Image();
-		im.decoding = 'async';
-		im.onload = function () { if (im.naturalWidth) { done(im); } };
-		im.src = src;
-	}
-	// The picture drawn once into a canvas through a filter (or a colour), never per frame.
-	function baked(im, fn) {
-		var c = document.createElement('canvas');
-		c.width = im.naturalWidth; c.height = im.naturalHeight;
-		fn(c.getContext('2d'), c);
-		return c;
-	}
-
 	function shade(hex, f) {
 		var v = parseInt(hex.slice(1), 16), r = (v >> 16) & 255, g = (v >> 8) & 255, b = v & 255;
 		var m = function (c) { return Math.round(f > 0 ? c + (255 - c) * f : c * (1 + f)); };
@@ -43,24 +24,6 @@
 		var rnd = scene.rand;
 		var pads = [];
 		var petal = [shade(o.flower, -0.12), o.flower, shade(o.flower, 0.35)];
-		var shades = [], bloom = null;
-		if (IMG) {
-			load(IMG + 'pad.webp' + Q, function (im) {
-				shades = ['brightness(1.3) saturate(1.2)', 'hue-rotate(-12deg) brightness(1.18) saturate(1.15)', 'hue-rotate(12deg) brightness(1.38) saturate(1.05)'].map(function (f) {
-					return baked(im, function (x) { x.filter = f; x.drawImage(im, 0, 0); });
-				});
-			});
-			load(IMG + 'bloom.webp' + Q, function (im) {
-				bloom = baked(im, function (x, c) {
-					x.drawImage(im, 0, 0);
-					// Another flower colour: keep the picture's light and shade, take the chosen hue.
-					if (o.flower && o.flower.toLowerCase() !== DEFAULT_FLOWER) {
-						x.globalCompositeOperation = 'color'; x.fillStyle = o.flower; x.fillRect(0, 0, c.width, c.height);
-						x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
-					}
-				});
-			});
-		}
 
 		var lastW = 0, lastH = 0;
 		function build() {
@@ -75,16 +38,10 @@
 		}
 		build();
 
-		function drawPad(c, p, t, i) {
+		function drawPad(c, p, t) {
 			var bob = 1 + Math.sin(t * 1.1 + p.ph) * 0.012;
 			c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.scale(bob, bob);
 			var r = p.r;
-			if (shades.length) {
-				c.drawImage(shades[i % shades.length], -r, -r, r * 2, r * 2);
-				if (p.flower && bloom) { var f = r * 0.95; c.rotate(-p.a * 1.6); c.drawImage(bloom, -f / 2 + r * 0.08, -f / 2 - r * 0.05, f, f); }
-				c.restore();
-				return;
-			}
 			var g = c.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
 			g.addColorStop(0, '#7fae4e'); g.addColorStop(0.7, '#4f8a35'); g.addColorStop(1, '#3a6f2a');
 			c.fillStyle = g;
@@ -128,7 +85,7 @@
 					p.a += p.spin * dt + (push.x * 0.3 - push.y * 0.2) * dt;
 				}
 			},
-			draw: function (c) { for (var i = 0; i < pads.length; i++) { drawPad(c, pads[i], scene.t, i); } },
+			draw: function (c) { for (var i = 0; i < pads.length; i++) { drawPad(c, pads[i], scene.t); } },
 			shadow: function (c) {
 				c.fillStyle = 'rgba(0,0,0,.75)';
 				for (var i = 0; i < pads.length; i++) { var p = pads[i]; c.beginPath(); c.arc(p.x + p.r * 0.12, p.y + p.r * 0.22, p.r, 0, 6.283); c.fill(); }

@@ -200,7 +200,7 @@
       "title": "Living Scene",
       "description": "A photo that comes alive: a koi pond whose water bends the picture, light moving on the floor, fish that dart away from the pointer and lily pads pushed by the ripples.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -213,8 +213,8 @@
       "icon": "living-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 150c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M58 190c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M84 92c14-22 48-30 72-12l20-16v40l-20-14c-24 18-58 10-72-12z\"/><circle cx=\"104\" cy=\"88\" r=\"3\" fill=\"#ffffff\"/></svg>",
       "payload": "living-scene/living-scene.zip",
-      "sha256": "fd558f08eb201dda567dbf710996829260a52000e5017a588a01f5691bf8d777",
-      "bytes": 611416
+      "sha256": "b42e394123a1c10fdbe89aaa1e0ff5535094b8fe04309339269b5cc6ae567fcb",
+      "bytes": 361341
     },
     "load-up-scene": {
       "slug": "load-up-scene",

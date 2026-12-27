@@ -80,12 +80,6 @@ $height = isset( $atts['placement']['inline']['height'] ) ? trim( (string) $atts
 $height = is_numeric( $height ) ? max( 160, min( 2000, (int) $height ) ) : 560;
 
 $creatures = $pick( 'creatures', array( 'koi', 'none' ), 'koi' );
-$koi_pic   = '';
-if ( isset( $atts['koi_picture'] ) && is_array( $atts['koi_picture'] ) ) {
-	$kp_id   = (int) ( $atts['koi_picture']['attachment_id'] ?? 0 );
-	$koi_pic = $kp_id ? (string) wp_get_attachment_image_url( $kp_id, 'large' ) : (string) ( $atts['koi_picture']['url'] ?? '' );
-	$koi_pic = $koi_pic ? esc_url_raw( $koi_pic ) : '';
-}
 $floaters  = $pick( 'floaters', array( 'lily_pads', 'none' ), 'lily_pads' );
 
 $config = array(
@@ -112,7 +106,6 @@ $config = array(
 		'size'    => $num( 'size', 1, 0.4, 2.5 ),
 		'speed'   => $num( 'speed', 1, 0.2, 3 ),
 		'colours' => $pick( 'koi_colours', array( 'mixed', 'red', 'gold', 'white' ), 'mixed' ),
-		'picture' => $koi_pic,
 		'depth'   => $num( 'depth', 0.4, 0, 1 ),
 		'shadow'  => $num( 'shadow', 0.6, 0, 1 ),
 	),
