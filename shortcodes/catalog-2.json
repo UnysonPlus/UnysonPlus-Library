@@ -200,7 +200,7 @@
       "title": "Living Scene",
       "description": "A photo that comes alive: a koi pond, autumn leaves on a pond, cherry blossom over a lake that mirrors it, a rainy neon street, a snowy cabin or a tree swaying on a hill. Water, rain, snow, petals and leaves, and creatures that dart away from the pointer.",
       "category": "Animation Engine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -213,8 +213,8 @@
       "icon": "living-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 150c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M58 190c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M84 92c14-22 48-30 72-12l20-16v40l-20-14c-24 18-58 10-72-12z\"/><circle cx=\"104\" cy=\"88\" r=\"3\" fill=\"#ffffff\"/></svg>",
       "payload": "living-scene/living-scene.zip",
-      "sha256": "c0b190fab5c749e2be053219da259554510866d3ba0f346a93b1eab48b00034f",
-      "bytes": 1326765
+      "sha256": "5a7de076283f09c1b39cf6bdb92bceeddd3919826d7fd5ad81f986dbc8385e7b",
+      "bytes": 1328443
     },
     "load-up-scene": {
       "slug": "load-up-scene",

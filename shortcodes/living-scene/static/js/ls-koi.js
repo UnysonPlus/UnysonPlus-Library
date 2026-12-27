@@ -35,7 +35,11 @@
 		e.img.decoding = 'async';
 		// The scene's layers go into WebGL, so a picture from another address must allow it (CORS), or it is skipped.
 		e.img.crossOrigin = 'anonymous';
-		e.img.onload = function () { e.ok = e.img.naturalWidth > 0; };
+		// Decoded before use (off the main thread), so building its texture never waits on the decode.
+		e.img.onload = function () {
+			var ok = function () { e.ok = e.img.naturalWidth > 0; };
+			if (e.img.decode) { e.img.decode().then(ok, ok); } else { ok(); }
+		};
 		e.img.src = url;
 		cache[url] = e;
 		return e;
@@ -293,7 +297,14 @@
 		function wear(k) {
 			if (k.own) { return; }
 			if (k.pic && k.pic.ok) {
-				try { k.tex = texOf(k.pic.img); k.stex = shadowOf(k.pic.img); k.own = true; k.hh = k.len * k.pic.img.naturalHeight / k.pic.img.naturalWidth / 2; return; } catch (e) { k.pic = null; }
+				// One texture per picture for the whole page, and at most one new one a frame (each is a texture, mipmaps
+				// and a blurred shadow): a pond of koi upgrading at once was one long stall.
+				// (Kept per WebGL context: two scenes on a page cannot share textures.)
+				var P = k.pic, own = G.pics || (G.pics = {}), T = own[P.img.src];
+				if (!T && performance.now() - (G.lastBuild || 0) > 50) {
+					try { T = own[P.img.src] = { tex: texOf(P.img), stex: shadowOf(P.img) }; G.lastBuild = performance.now(); } catch (e) { k.pic = null; }
+				}
+				if (T) { k.tex = T.tex; k.stex = T.stex; k.own = true; k.hh = k.len * P.img.naturalHeight / P.img.naturalWidth / 2; return; }
 			}
 			if (!k.tex) { var sp = sprite(k); k.tex = sp.tex; k.stex = sp.stex; k.hh = k.len * 0.25; }
 		}

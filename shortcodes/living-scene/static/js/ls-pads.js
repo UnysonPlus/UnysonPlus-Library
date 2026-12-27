@@ -22,7 +22,10 @@
 	function load(src, done) {
 		var im = new Image();
 		im.decoding = 'async';
-		im.onload = function () { if (im.naturalWidth) { done(im); } };
+		im.onload = function () {
+			if (!im.naturalWidth) { return; }
+			if (im.decode) { im.decode().then(function () { done(im); }, function () { done(im); }); } else { done(im); }
+		};
 		im.src = src;
 	}
 	// The picture drawn once into a canvas through a filter (or a colour), never per frame.
@@ -46,9 +49,15 @@
 		var shades = [], bloom = null;
 		if (IMG) {
 			load(IMG + 'pad.webp' + Q, function (im) {
-				shades = ['brightness(1.3) saturate(1.2)', 'hue-rotate(-12deg) brightness(1.18) saturate(1.15)', 'hue-rotate(12deg) brightness(1.38) saturate(1.05)'].map(function (f) {
-					return baked(im, function (x) { x.filter = f; x.drawImage(im, 0, 0); });
-				});
+				// One shade per task: each is a filtered full-size copy, and three at once was a long stall.
+				var fs = ['brightness(1.3) saturate(1.2)', 'hue-rotate(-12deg) brightness(1.18) saturate(1.15)', 'hue-rotate(12deg) brightness(1.38) saturate(1.05)'];
+				var next = function () {
+					if (!fs.length) { return; }
+					var f = fs.shift();
+					shades.push(baked(im, function (x) { x.filter = f; x.drawImage(im, 0, 0); }));
+					setTimeout(next, 16);
+				};
+				next();
 			});
 			load(IMG + 'bloom.webp' + Q, function (im) {
 				bloom = baked(im, function (x, c) {

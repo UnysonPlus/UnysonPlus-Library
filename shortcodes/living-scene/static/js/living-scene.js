@@ -205,6 +205,8 @@
 		if (q === 'auto') { q = this.mobile ? 'low' : 'high'; }
 		this.quality = q;
 		this.cap = q === 'high' ? 2 : (q === 'medium' ? 1.5 : 1);
+		// Low quality (phones and weak machines on auto): a smaller drawing buffer (the water hides it) and 30 frames a second.
+		if (q === 'low') { this.scaleDown = 0.75; this.everyOther = true; }
 		this.rand = rng(1234567);
 		this.frameMs = [];
 	}
@@ -259,14 +261,31 @@
 		var pic = new Image();
 		try { if (new URL(cfg.image, location.href).origin !== location.origin) { pic.crossOrigin = 'anonymous'; } } catch (e) {}
 		pic.decoding = 'async';
-		pic.onload = function () {
-			self.imgW = pic.naturalWidth; self.imgH = pic.naturalHeight;
+		var upload = function (src) {
 			gl.activeTexture(gl.TEXTURE0);
 			gl.bindTexture(gl.TEXTURE_2D, self.tImg);
 			try {
-				gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic);
+				gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
 			} catch (e) { root.classList.add('is-living-still'); waiting = -1; return; }
+			if (src.close) { src.close(); }
 			done();
+		};
+		pic.onload = function () {
+			self.imgW = pic.naturalWidth; self.imgH = pic.naturalHeight;
+			// Decode (and shrink) the picture off the main thread: a big photo uploaded straight from the <img> blocked the
+			// page for a third of a second on a phone. An ImageBitmap ignores UNPACK_FLIP_Y, so it is flipped here instead.
+			// (From the file's bytes: Chrome decodes a bitmap made from an <img> on the main thread. The fetch is answered
+			// from the cache the <img> just filled.)
+			if (window.createImageBitmap && window.fetch && window.Blob) {
+				var maxW = self.quality === 'low' ? 1280 : 2560, o = { imageOrientation: 'flipY', premultiplyAlpha: 'none' };
+				if (pic.naturalWidth > maxW) { o.resizeWidth = maxW; o.resizeHeight = Math.round(pic.naturalHeight * maxW / pic.naturalWidth); o.resizeQuality = 'high'; }
+				fetch(pic.src, { mode: pic.crossOrigin ? 'cors' : 'same-origin', credentials: 'same-origin' })
+					.then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.blob(); })
+					.then(function (b) { return window.createImageBitmap(b, o); })
+					.then(upload, function () { upload(pic); });
+			} else {
+				upload(pic);
+			}
 		};
 		pic.onerror = function () { root.classList.add('is-living-still'); waiting = -1; };
 		pic.src = cfg.image;
@@ -437,11 +456,16 @@
 		var self = this;
 		this.running = true;
 		this.last = performance.now();
-		this.tick = function (t) { if (!self.running) { return false; } self.frame(typeof t === 'number' ? t : performance.now(), false); };
+		var skip = false;
+		this.tick = function (t) {
+			if (!self.running) { return false; }
+			if (self.everyOther) { skip = !skip; if (skip) { return; } }
+			self.frame(typeof t === 'number' ? t : performance.now(), false);
+		};
 		if (window.upwAnimRaf && typeof window.upwAnimRaf.add === 'function') {
 			window.upwAnimRaf.add(this.tick);
 		} else {
-			var loop = function (t) { if (!self.running) { return; } self.frame(t, false); requestAnimationFrame(loop); };
+			var loop = function (t) { if (!self.running) { return; } self.tick(t); requestAnimationFrame(loop); };
 			requestAnimationFrame(loop);
 		}
 	};
@@ -602,5 +626,10 @@
 	}
 
 	window.upwLivingScan = initAll;
-	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+	// Wait until the page has loaded and the browser is idle: the still picture shows meanwhile, so the scene never
+	// competes with the page's own loading (a hero in view at load used to start during it and cost the page speed).
+	function later() {
+		if (window.requestIdleCallback) { window.requestIdleCallback(boot, { timeout: 2500 }); } else { setTimeout(boot, 200); }
+	}
+	if (document.readyState === 'complete') { later(); } else { window.addEventListener('load', later); }
 })();
