@@ -221,7 +221,7 @@
       "title": "Load-up Scene",
       "description": "A 3D driveway behind the page. Visitors pick things up, throw them in the trailer and watch the price add up; scrolling loads the rest, drives past your towns and ends on an empty driveway. For removals, moving, storage and hire.",
       "category": "Animation Engine",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -235,8 +235,8 @@
       "icon": "load-up-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M4 0h6v3h-6zM5 4h2v1h-2zM2 5h8v1h-8zM4 6h4v1h-4zM5 7h2v1h-2zM0 8h1v3h-1zM14 8h1v3h-1zM0 11h16v2h-16zM3 13h2v1h-2zM10 13h2v1h-2zM2 14h4v1h-4zM9 14h4v1h-4zM3 15h2v1h-2zM10 15h2v1h-2z\"/></svg>",
       "payload": "load-up-scene/load-up-scene.zip",
-      "sha256": "738a7a34a1430464241182a17efdba8dec19f6112853ebf8f81741983d1475b3",
-      "bytes": 5401108
+      "sha256": "cd2013d961c25745d78d7e16ef6001adac539a95ed75e6e9a1fb0b0c0d915f2f",
+      "bytes": 5401565
     },
     "loan-calculator": {
       "slug": "loan-calculator",
@@ -325,7 +325,7 @@
       "title": "Product Arc",
       "description": "Shop products on a big turning board: the middle one large, the others smaller towards the sides. Turn it with arrows, a drag or the keys; the panel underneath shows the middle product's options and price and adds it to the cart.",
       "category": "Animation Engine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -339,8 +339,8 @@
       "icon": "product-arc/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 10h3v3h-3zM6 6h4v4h-4zM11 10h3v3h-3zM1 4h2v1h-2zM13 4h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM5 2h6v1h-6zM6 12h4v1h-4zM7 13h2v1h-2z\"/></svg>",
       "payload": "product-arc/product-arc.zip",
-      "sha256": "c5e4befdf23876be24e9a352de83ab9100dd857d4db5289f6b2a99957dd03c11",
-      "bytes": 27066
+      "sha256": "07bb77e2d407a18e1749da852058bf2e0bd33bbc02073de96640da25802948ee",
+      "bytes": 27255
     },
     "product-builder": {
       "slug": "product-builder",
