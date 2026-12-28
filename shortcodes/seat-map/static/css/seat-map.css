@@ -1,0 +1,289 @@
+/* Seat Map: a performance's seating plan to pick seats on. */
+.sc-seats {
+	--seats-pick: var(--color-primary, #00b295);
+	--seats-taken: #c9ced6;
+	--seats-stage: #1c1e22;
+	--seats-focus: var(--seats-pick);
+	position: relative;
+	color: var(--seats-ink, inherit);
+	font-size: 15px;
+	line-height: 1.45;
+}
+.sc-seats--boxed {
+	background: var(--seats-bg);
+	border-radius: 14px;
+	padding: clamp(16px, 3vw, 32px);
+}
+.sc-seats__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 16px;
+	margin-bottom: 12px;
+}
+.sc-seats .sc-seats__title {
+	margin: 0;
+	color: inherit;
+}
+.sc-seats .sc-seats__count {
+	margin: 0;
+	opacity: .72;
+	font-size: .92em;
+}
+
+/* Performances */
+.sc-seats__shows {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+.sc-seats__shows-label {
+	font-weight: 600;
+	margin-right: 4px;
+}
+.sc-seats .sc-seats__show {
+	display: inline-block;
+	padding: 6px 14px;
+	border-radius: 999px;
+	border: 1px solid currentColor;
+	color: inherit;
+	text-decoration: none;
+	font-size: .9em;
+	opacity: .78;
+	transition: background-color .2s, color .2s, opacity .2s;
+}
+.sc-seats .sc-seats__show:hover { opacity: 1; }
+.sc-seats .sc-seats__show.is-on {
+	background: var(--seats-pick);
+	border-color: var(--seats-pick);
+	color: #fff;
+	opacity: 1;
+}
+
+/* Key */
+.sc-seats .sc-seats__key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	list-style: none;
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: .9em;
+}
+.sc-seats .sc-seats__key li {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	margin: 0;
+}
+.sc-seats__key i {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	border-radius: 4px;
+	flex: none;
+}
+.sc-seats--round .sc-seats__key i { border-radius: 50%; }
+.sc-seats__key i.is-taken { background: var(--seats-taken); }
+.sc-seats__key i.is-picked { background: var(--seats-pick); box-shadow: 0 0 0 2px var(--seats-pick), inset 0 0 0 2px #fff; }
+
+/* Plan */
+.sc-seats__plan {
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+	padding: 4px 0 8px;
+}
+.sc-seats.is-loading .sc-seats__plan { opacity: .45; transition: opacity .2s; }
+.sc-seats__svg {
+	display: block;
+	width: 100%;
+	margin: 0 auto;
+	height: auto;
+	overflow: visible;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+.sc-seats__stage { fill: var(--seats-stage); opacity: .85; }
+.sc-seats__stage-txt,
+.sc-seats__sec,
+.sc-seats__rowname {
+	fill: currentColor;
+	font-family: inherit;
+}
+.sc-seats__stage-txt { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; opacity: .6; }
+.sc-seats__sec { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
+.sc-seats__rowname { font-size: 11px; font-weight: 600; opacity: .55; }
+
+.sc-seats__seat { cursor: pointer; outline: none; }
+.sc-seats__seat .sc-seats__f {
+	fill: var(--band);
+	transition: fill .18s, transform .18s;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.sc-seats__seat:hover .sc-seats__f { filter: brightness(1.12); }
+.sc-seats__seat .sc-seats__mark { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.sc-seats__seat .sc-seats__restr { fill: #f5b041; stroke: #fff; stroke-width: 1; pointer-events: none; }
+.sc-seats__seat .sc-seats__num { font-size: 8px; font-weight: 700; fill: #fff; pointer-events: none; font-family: inherit; }
+.sc-seats__seat .sc-seats__tick { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; pointer-events: none; }
+
+.sc-seats__seat.is-taken,
+.sc-seats__seat.is-house { cursor: not-allowed; }
+.sc-seats__seat.is-taken .sc-seats__f,
+.sc-seats__seat.is-house .sc-seats__f { fill: var(--seats-taken); filter: none; }
+.sc-seats__seat.is-house .sc-seats__f { opacity: .55; }
+.sc-seats__seat.is-taken .sc-seats__num,
+.sc-seats__seat.is-house .sc-seats__num { fill: #6b7280; }
+.sc-seats__seat.is-mine { cursor: default; }
+.sc-seats__seat.is-mine .sc-seats__f { fill: var(--seats-pick); opacity: .45; }
+.sc-seats__seat.is-picked .sc-seats__f { fill: var(--seats-pick); }
+.sc-seats__seat.is-picked .sc-seats__tick { opacity: 1; }
+.sc-seats__seat.is-picked .sc-seats__num,
+.sc-seats__seat.is-picked .sc-seats__mark,
+.sc-seats__seat.is-picked .sc-seats__restr { opacity: 0; }
+.sc-seats__seat:focus-visible .sc-seats__f { stroke: var(--seats-focus); stroke-width: 3; paint-order: stroke; }
+.sc-seats__seat:focus-visible { filter: drop-shadow(0 0 3px var(--seats-focus)); }
+.sc-seats__seat.is-fresh .sc-seats__f { animation: sc-seats-fresh .6s ease-out; }
+@keyframes sc-seats-fresh {
+	0% { transform: scale(1.35); }
+	100% { transform: scale(1); }
+}
+
+/* Tooltip */
+.sc-seats__tip {
+	position: absolute;
+	z-index: 5;
+	transform: translate(calc(-50% + var(--tip-shift, 0px)), calc(-100% - 10px));
+	max-width: 260px;
+	padding: 7px 11px;
+	border-radius: 8px;
+	background: #1c1e22;
+	color: #fff;
+	font-size: 13px;
+	line-height: 1.35;
+	pointer-events: none;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, .22);
+	white-space: normal;
+	width: max-content;
+}
+.sc-seats__tip[hidden] { display: none; }
+
+/* Bar under the plan */
+.sc-seats__bar {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 12px 20px;
+	align-items: center;
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid rgba(127, 127, 127, .25);
+}
+.sc-seats__best {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: .92em;
+}
+.sc-seats__best label { font-weight: 600; margin: 0; }
+.sc-seats .sc-seats__best input {
+	width: 4.2em;
+	padding: 6px 8px;
+	border: 1px solid rgba(127, 127, 127, .45);
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	min-height: 0;
+	margin: 0;
+}
+.sc-seats .sc-seats__find,
+.sc-seats .sc-seats__clear,
+.sc-seats .sc-seats__step {
+	padding: 6px 14px;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: .92em;
+	cursor: pointer;
+	line-height: 1.3;
+	min-height: 0;
+	margin: 0;
+	text-transform: none;
+	letter-spacing: normal;
+	box-shadow: none;
+}
+.sc-seats .sc-seats__find:hover,
+.sc-seats .sc-seats__clear:hover,
+.sc-seats .sc-seats__step:hover:not(:disabled) { background: rgba(127, 127, 127, .12); }
+.sc-seats .sc-seats__step { width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; }
+.sc-seats .sc-seats__step:disabled { opacity: .35; cursor: not-allowed; }
+.sc-seats__standing {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+}
+.sc-seats__standing[hidden] { display: none; }
+.sc-seats__st-name { margin-right: auto; }
+.sc-seats__st-name small { opacity: .65; }
+.sc-seats__standing output { min-width: 2ch; text-align: center; font-weight: 700; }
+.sc-seats__sum { min-width: 0; }
+.sc-seats .sc-seats__picked,
+.sc-seats .sc-seats__total { margin: 0; }
+.sc-seats .sc-seats__total { font-weight: 700; font-size: 1.08em; }
+.sc-seats__go {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	justify-content: flex-end;
+}
+.sc-seats .sc-seats__clear[hidden] { display: none; }
+.sc-seats .sc-seats__add--plain {
+	padding: 11px 22px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--seats-pick);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+	text-decoration: none;
+}
+.sc-seats .sc-seats__add:disabled { opacity: .45; cursor: not-allowed; }
+.sc-seats .sc-seats__add.is-busy { cursor: progress; }
+.sc-seats .sc-seats__note {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: .92em;
+}
+.sc-seats .sc-seats__note:empty { display: none; }
+.sc-seats .sc-seats__note.is-err { color: #c0392b; }
+.sc-seats--boxed .sc-seats__note.is-err { color: inherit; font-weight: 600; }
+.sc-seats .sc-seats__note.is-ok { font-weight: 600; }
+.sc-seats .sc-seats__note a { color: inherit; text-decoration: underline; }
+
+@media (max-width: 600px) {
+	.sc-seats__bar { grid-template-columns: 1fr; }
+	.sc-seats__go { justify-content: stretch; }
+	.sc-seats__go .sc-seats__add { flex: 1; text-align: center; }
+}
+
+/* Still in the editor and for reduced motion */
+.sc-seats.is-seats-still .sc-seats__seat { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+	.sc-seats *,
+	.sc-seats *::before,
+	.sc-seats *::after { transition: none !important; animation: none !important; }
+}

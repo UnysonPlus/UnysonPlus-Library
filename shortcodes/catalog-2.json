@@ -471,6 +471,28 @@
       "sha256": "acfe34869d2a095d62aa746e6970c4fde291d2f75c20d36e605d53b9dc6205ec",
       "bytes": 13258
     },
+    "seat-map": {
+      "slug": "seat-map",
+      "title": "Seat Map",
+      "description": "A seating plan for a play, a concert or a screening, drawn from a Shop performance. Visitors see which seats are free, pick theirs on the map or ask for the best seats together, and add them to the cart. Price bands, aisles, wheelchair spaces, restricted views and standing room come from the performance's Seating plan.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24",
+          "shop": "1.0.11"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "seat-map/thumb.svg",
+      "icon": "seat-map/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M3 1h10v2h-10zM1 5h3v3h-3zM5 5h3v3h-3zM9 5h2v3h-2zM12 5h3v3h-3zM1 9h3v3h-3zM5 9h3v3h-3zM12 9h3v3h-3zM9 9h2v3h-2zM9 13h2v2h-2zM5 13h3v2h-3zM1 13h3v2h-3zM12 13h3v2h-3z\"/></svg>",
+      "payload": "seat-map/seat-map.zip",
+      "sha256": "f308638be7962b9ce0f2df40420a09c6164dcb7a4fc7c29e942b0c62027368fd",
+      "bytes": 27818
+    },
     "shade-picker": {
       "slug": "shade-picker",
       "title": "Shade Picker",

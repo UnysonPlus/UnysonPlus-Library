@@ -1,0 +1,127 @@
+<?php if ( ! defined( 'FW' ) ) {
+	die( 'Forbidden' );
+}
+
+$slider = function ( $label, $desc, $value, $min, $max, $step ) {
+	return array( 'type' => 'slider', 'label' => $label, 'desc' => $desc, 'value' => $value, 'properties' => array( 'min' => $min, 'max' => $max, 'step' => $step ) );
+};
+$switch = function ( $label, $desc, $value ) {
+	return array(
+		'type'         => 'switch',
+		'label'        => $label,
+		'desc'         => $desc,
+		'value'        => $value,
+		'left-choice'  => array( 'value' => 'no', 'label' => __( 'No', 'fw' ) ),
+		'right-choice' => array( 'value' => 'yes', 'label' => __( 'Yes', 'fw' ) ),
+	);
+};
+$colour = function ( $label, $desc, $value = '' ) {
+	return array( 'type' => 'color-picker', 'label' => $label, 'desc' => $desc, 'value' => $value );
+};
+$text = function ( $label, $desc = '', $value = '' ) {
+	return array( 'type' => 'text', 'label' => $label, 'desc' => $desc, 'value' => $value );
+};
+$styles = function_exists( 'sc_get_button_style_choices' ) ? sc_get_button_style_choices() + sc_get_button_style_choices( true ) : array( '' => __( 'Default', 'fw' ) );
+
+$options = array(
+	'tab_show'     => array(
+		'type'    => 'tab',
+		'title'   => __( 'Performance', 'fw' ),
+		'options' => array(
+			'source'       => array(
+				'type'    => 'select',
+				'label'   => __( 'Show', 'fw' ),
+				'desc'    => __( 'A performance is a Shop product sold seat by seat (its Seating plan box). The seats, prices and what is taken come from there.', 'fw' ),
+				'value'   => 'one',
+				'choices' => array(
+					'one'      => __( 'One performance', 'fw' ),
+					'category' => __( 'The performances in these categories, with a picker', 'fw' ),
+				),
+			),
+			'products'     => array(
+				'type'       => 'multi-select',
+				'label'      => __( 'Performance', 'fw' ),
+				'desc'       => __( 'Used when Show is "One performance".', 'fw' ),
+				'population' => 'posts',
+				'source'     => 'fw_product',
+				'limit'      => 1,
+				'value'      => array(),
+			),
+			'categories'   => array(
+				'type'       => 'multi-select',
+				'label'      => __( 'Categories', 'fw' ),
+				'desc'       => __( 'Used with the picker: put every performance of a show in one category. Only products with a seating plan are listed.', 'fw' ),
+				'population' => 'taxonomy',
+				'source'     => 'fw_product_cat',
+				'value'      => array(),
+			),
+			'orderby'      => array(
+				'type'    => 'select',
+				'label'   => __( 'Order in the picker', 'fw' ),
+				'value'   => 'menu',
+				'choices' => array(
+					'menu'  => __( 'Your own order, then oldest first', 'fw' ),
+					'title' => __( 'Name', 'fw' ),
+					'date'  => __( 'Newest first', 'fw' ),
+				),
+			),
+			'picker_label' => $text( __( 'Picker label', 'fw' ), '', __( 'Choose a performance', 'fw' ) ),
+		),
+	),
+	'tab_plan'     => array(
+		'type'    => 'tab',
+		'title'   => __( 'Plan', 'fw' ),
+		'options' => array(
+			'heading'     => $text( __( 'Heading', 'fw' ), __( 'Empty = the performance\'s name.', 'fw' ) ),
+			'heading_tag' => array(
+				'type'    => 'select',
+				'label'   => __( 'Heading tag', 'fw' ),
+				'value'   => 'h2',
+				'choices' => array( 'h2' => 'H2', 'h3' => 'H3', 'p' => __( 'Paragraph', 'fw' ) ),
+			),
+			'shape'       => array(
+				'type'    => 'select',
+				'label'   => __( 'Seats', 'fw' ),
+				'value'   => 'chair',
+				'choices' => array(
+					'chair' => __( 'Chairs (a back and a seat)', 'fw' ),
+					'round' => __( 'Dots', 'fw' ),
+				),
+			),
+			'numbers'     => $switch( __( 'Seat numbers on the seats', 'fw' ), __( 'Off: the number shows when a seat is pointed at.', 'fw' ), 'no' ),
+			'legend'      => $switch( __( 'Price key', 'fw' ), __( 'The price bands with their colours, above the plan.', 'fw' ), 'yes' ),
+			'best'        => $switch( __( 'Best available', 'fw' ), __( 'A "Find me N seats together" box that picks the best free seats.', 'fw' ), 'yes' ),
+			'no_orphan'   => $switch( __( 'Leave no single seat', 'fw' ), __( 'Best available never leaves one empty seat alone between taken ones, where nobody could sit.', 'fw' ), 'yes' ),
+			'refresh'     => $slider( __( 'Check what is taken every', 'fw' ), __( 'Seconds. The plan also checks when the visitor comes back to the tab.', 'fw' ), 20, 10, 120, 5 ),
+		),
+	),
+	'tab_look'     => array(
+		'type'    => 'tab',
+		'title'   => __( 'Colours', 'fw' ),
+		'options' => array(
+			'panel_bg'     => $colour( __( 'Background', 'fw' ), __( 'Empty = none: the section\'s own.', 'fw' ) ),
+			'text_colour'  => $colour( __( 'Text colour', 'fw' ), __( 'Empty = the section\'s text colour.', 'fw' ) ),
+			'picked'       => $colour( __( 'Picked seats', 'fw' ), __( 'Empty = the theme\'s main colour.', 'fw' ) ),
+			'taken'        => $colour( __( 'Taken seats', 'fw' ), '', '' ),
+			'stage_colour' => $colour( __( 'Stage', 'fw' ), '', '' ),
+			'button_style' => array(
+				'type'    => 'select',
+				'label'   => __( 'Button style', 'fw' ),
+				'desc'    => __( 'A Button preset from Theme Settings.', 'fw' ),
+				'value'   => '',
+				'choices' => $styles,
+			),
+			'button_label' => $text( __( 'Button label', 'fw' ), '', __( 'Add to cart', 'fw' ) ),
+		),
+	),
+	'tab_advanced' => array(
+		'type'    => 'tab',
+		'title'   => __( 'Advanced', 'fw' ),
+		'options' => array(
+			'advanced_settings' => array(
+				'type'    => 'group',
+				'options' => function_exists( 'sc_get_advanced_tab' ) ? sc_get_advanced_tab() : array(),
+			),
+		),
+	),
+);

@@ -1,0 +1,14 @@
+{
+  "title": "Seat Map",
+  "description": "A seating plan for a play, a concert or a screening, drawn from a Shop performance. Visitors see which seats are free, pick theirs on the map or ask for the best seats together, and add them to the cart. Price bands, aisles, wheelchair spaces, restricted views and standing room come from the performance's Seating plan.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24",
+      "shop": "1.0.11"
+    }
+  },
+  "author": "UnysonPlus"
+}
