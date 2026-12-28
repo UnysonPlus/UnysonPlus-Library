@@ -11,6 +11,8 @@
  *
  * They wander, keep inside the scene, keep apart, and dart away from the pointer (or come to it), and scatter from a
  * pebble.
+ * A picture of your own ("Your own creature", or Koi with a picture) is first turned to lie head-right and trimmed by
+ * window.upwLiving.upright (o.head: 'auto' finds the long axis and takes the fuller end as the head).
  */
 (function () {
 	'use strict';
@@ -29,19 +31,25 @@
 	};
 	var cache = {};
 	// One picture per file for the whole page, with its dark copy for the shadow.
-	function picture(url) {
-		if (cache[url]) { return cache[url]; }
+	function picture(url, head) {
+		var key = url + (head ? '#' + head : '');
+		if (cache[key]) { return cache[key]; }
 		var e = { img: new Image(), ok: false };
 		e.img.decoding = 'async';
 		// The scene's layers go into WebGL, so a picture from another address must allow it (CORS), or it is skipped.
 		e.img.crossOrigin = 'anonymous';
 		// Decoded before use (off the main thread), so building its texture never waits on the decode.
 		e.img.onload = function () {
-			var ok = function () { e.ok = e.img.naturalWidth > 0; };
+			var ok = function () {
+				if (head && e.img.naturalWidth > 0) {
+					try { var u = LS.upright ? LS.upright(e.img, head) : null; if (u) { u.src = key; e.img = u; } } catch (er) {}
+				}
+				e.ok = e.img.naturalWidth > 0;
+			};
 			if (e.img.decode) { e.img.decode().then(ok, ok); } else { ok(); }
 		};
 		e.img.src = url;
-		cache[url] = e;
+		cache[key] = e;
 		return e;
 	}
 	var STYLES = {
@@ -77,7 +85,7 @@
 			var style = STYLES[set[i % set.length]];
 			var len = Math.max(80, Math.min(W, H * 1.6) * 0.19) * o.size * (0.8 + rnd() * 0.3);
 			var url = o.picture ? o.picture : (IMG ? IMG + pics[i % pics.length] + '.webp' + (CFG.ver ? '?ver=' + encodeURIComponent(CFG.ver) : '') : '');
-			var k = { pic: url ? picture(url) : null, tex: null, stex: null, own: false, style: style, len: len, x: (0.15 + rnd() * 0.7) * W, y: (0.15 + rnd() * 0.7) * H, a: rnd() * 6.283, v: 0.55 + rnd() * 0.25, turn: 0, phase: rnd() * 6, scare: 0, pts: [], dp: [], patches: [] };
+			var k = { pic: url ? picture(url, o.picture ? (o.head || 'auto') : '') : null, tex: null, stex: null, own: false, style: style, len: len, x: (0.15 + rnd() * 0.7) * W, y: (0.15 + rnd() * 0.7) * H, a: rnd() * 6.283, v: 0.55 + rnd() * 0.25, turn: 0, phase: rnd() * 6, scare: 0, pts: [], dp: [], patches: [] };
 			for (var j = 0; j < N; j++) {
 				k.pts.push({ x: k.x - Math.cos(k.a) * j * len / (N - 1), y: k.y - Math.sin(k.a) * j * len / (N - 1) });
 				k.dp.push({ x: k.pts[j].x, y: k.pts[j].y });

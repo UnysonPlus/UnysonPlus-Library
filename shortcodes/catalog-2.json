@@ -219,9 +219,9 @@
     "living-scene": {
       "slug": "living-scene",
       "title": "Living Scene",
-      "description": "A photo that comes alive: a koi pond, autumn leaves on a pond, cherry blossom over a lake that mirrors it, a rainy neon street, a snowy cabin, a tree swaying on a hill, and under the sea: a shoal of fish, a turtle, jellyfish, manta rays and a night shore with glowing waves; birds over a lake at sunset, butterflies in a meadow, fireflies over a lily pond at dusk; and a face of gold made of drifting dots of light. Creatures that dart away from the pointer.",
+      "description": "A photo that comes alive: a koi pond, autumn leaves on a pond, cherry blossom over a lake that mirrors it, a rainy neon street, a snowy cabin, a tree swaying on a hill, and under the sea: a shoal of fish, a turtle, jellyfish, manta rays and a night shore with glowing waves; birds over a lake at sunset, butterflies in a meadow, fireflies over a lily pond at dusk; a face of gold made of drifting dots of light; and gulls over a beach seen from above. Any cut-out picture of your own can swim or fly in it. Creatures that dart away from the pointer.",
       "category": "Animation Engine",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -234,8 +234,8 @@
       "icon": "living-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 150c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M58 190c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M84 92c14-22 48-30 72-12l20-16v40l-20-14c-24 18-58 10-72-12z\"/><circle cx=\"104\" cy=\"88\" r=\"3\" fill=\"#ffffff\"/></svg>",
       "payload": "living-scene/living-scene.zip",
-      "sha256": "f85c00cb59dfd91d1cb071f74ebc2f1f698cd59ed0b40ef516e7ec673e86f53b",
-      "bytes": 2422580
+      "sha256": "808f5cf5058f632dfd368c78f5b934e434be250f0fca8af80ea5301a025b3f3d",
+      "bytes": 2613207
     },
     "load-up-scene": {
       "slug": "load-up-scene",

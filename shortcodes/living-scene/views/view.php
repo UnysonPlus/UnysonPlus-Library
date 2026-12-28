@@ -50,6 +50,8 @@ $designs = array(
 	// A picture made of light (1.0.7): golden dots that gather into a face. 'still' is what shows first (and to visitors
 	// who ask for less motion): the face already gathered over the same dark picture.
 	'gold_face'    => array( 'image' => 'gold-dark.webp', 'still' => 'gold-face.webp', 'shape' => 'shape-face.webp', 'tint' => '#3a2a14', 'surface' => 'none', 'line' => 0, 'strength' => 1, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'gold', 'wind' => 0 ),
+	// Your own creature (1.0.8): a cut-out picture that flies (or swims). The gulls fly over a beach seen from above.
+	'gull_beach'   => array( 'image' => 'beach-above.webp', 'tint' => '#1d6f73', 'surface' => 'water', 'line' => 0.49, 'strength' => 0.6, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'none', 'flyers' => 'glider', 'fly_picture' => 'gull.webp', 'wind' => 0.1 ),
 	'lily_dusk'    => array( 'image' => 'lily-dusk.webp', 'tint' => '#16304a', 'surface' => 'water', 'line' => 0, 'strength' => 0.7, 'caustics' => false, 'creatures' => 'koi', 'floaters' => 'lily_pads', 'falling' => 'none', 'flyers' => 'fireflies', 'dusk' => 0.6, 'wind' => 0.1 ),
 );
 $design  = $pick( 'design', array_keys( $designs ), 'koi_pond' );
@@ -99,8 +101,16 @@ $mode   = ( isset( $atts['placement']['mode'] ) && 'background' === $atts['place
 $height = isset( $atts['placement']['inline']['height'] ) ? trim( (string) $atts['placement']['inline']['height'] ) : '560';
 $height = is_numeric( $height ) ? max( 160, min( 2000, (int) $height ) ) : 560;
 
-$creatures = $pick( 'creatures', array( 'design', 'koi', 'shoal', 'turtle', 'jellyfish', 'manta', 'none' ), 'design' );
+$creatures = $pick( 'creatures', array( 'design', 'koi', 'shoal', 'turtle', 'jellyfish', 'manta', 'own', 'none' ), 'design' );
 $creatures = 'design' === $creatures ? $d['creatures'] : $creatures;
+// Your own creature swims like the koi, wearing your picture (no picture: the koi).
+$own_swim  = 'own' === $creatures;
+if ( $own_swim ) {
+	$creatures = 'koi';
+}
+// Which way the head points in the picture. Koi pictures saved before 1.0.8 were head-right by rule.
+$head_list = array( 'auto', 'right', 'left', 'up', 'down' );
+$swim_head = isset( $atts['creature_head'] ) ? $pick( 'creature_head', $head_list, 'auto' ) : 'right';
 $koi_pic   = '';
 if ( isset( $atts['koi_picture'] ) && is_array( $atts['koi_picture'] ) ) {
 	$kp_id   = (int) ( $atts['koi_picture']['attachment_id'] ?? 0 );
@@ -123,8 +133,16 @@ if ( 'gold' === $falling ) {
 	}
 	$gold_pic = esc_url_raw( $gold_pic );
 }
-$flyers    = $pick( 'flying', array( 'design', 'birds', 'butterflies', 'fireflies', 'none' ), 'design' );
+$flyers    = $pick( 'flying', array( 'design', 'birds', 'butterflies', 'fireflies', 'glider', 'none' ), 'design' );
 $flyers    = 'design' === $flyers ? ( $d['flyers'] ?? 'none' ) : $flyers;
+$fly_pic   = '';
+if ( 'glider' === $flyers ) {
+	if ( isset( $atts['fly_picture'] ) && is_array( $atts['fly_picture'] ) ) {
+		$fp_id   = (int) ( $atts['fly_picture']['attachment_id'] ?? 0 );
+		$fly_pic = $fp_id ? (string) wp_get_attachment_image_url( $fp_id, 'large' ) : (string) ( $atts['fly_picture']['url'] ?? '' );
+	}
+	$fly_pic = esc_url_raw( '' !== $fly_pic ? $fly_pic : $img_dir . ( $d['fly_picture'] ?? 'gull.webp' ) );
+}
 $light_k   = $pick( 'evening', array( 'design', 'day', 'dusk', 'night' ), 'design' );
 $dusk      = 'design' === $light_k ? (float) ( $d['dusk'] ?? 0 ) : array( 'day' => 0, 'dusk' => 0.5, 'night' => 0.7 )[ $light_k ];
 
@@ -180,6 +198,7 @@ $config = array(
 		'colours' => $pick( 'koi_colours', array( 'mixed', 'red', 'gold', 'white' ), 'mixed' ),
 		'colour'  => $hex( 'creature_colour', '' ),
 		'picture' => $koi_pic,
+		'head'    => $swim_head,
 		'depth'   => $num( 'depth', 0.4, 0, 1 ),
 		'shadow'  => $num( 'shadow', 0.6, 0, 1 ),
 	),
@@ -213,6 +232,8 @@ $config = array(
 	'flyers'  => 'none' === $flyers ? null : array(
 		'kind'   => $flyers,
 		'count'  => (int) $num( 'fly_count', 5, 1, 12 ),
+		'picture' => $fly_pic,
+		'head'   => $pick( 'fly_head', $head_list, 'up' ),
 		'size'   => $num( 'fly_size', 1, 0.4, 2.5 ),
 		'speed'  => $num( 'fly_speed', 1, 0.2, 3 ),
 		'colour' => $hex( 'fly_colour', '' ),

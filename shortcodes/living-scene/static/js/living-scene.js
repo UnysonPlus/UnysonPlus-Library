@@ -28,8 +28,48 @@
 		for (var i = 0; i < w.length; i++) { w[i](factory); }
 	};
 
+	// A picture of your own is turned to lie head-right, trimmed to what is visible: its long axis is found from the
+	// visible pixels (the main direction of their spread) and laid level, and the head is taken to be the fuller end
+	// (a fish, a turtle, a newt is fuller at the head than at the tail). head = 'right' | 'left' | 'up' | 'down' sets it
+	// by hand; 'auto' (or empty) guesses. Shared by the modules that take a creature picture (ls-koi, ls-glide).
+	LS.upright = function (img, head) {
+		var w0 = img.naturalWidth, h0 = img.naturalHeight, sc = Math.min(1, 160 / Math.max(w0, h0));
+		var sw = Math.max(2, Math.round(w0 * sc)), sh = Math.max(2, Math.round(h0 * sc));
+		var c = document.createElement('canvas'); c.width = sw; c.height = sh;
+		var x = c.getContext('2d'); x.drawImage(img, 0, 0, sw, sh);
+		var d = x.getImageData(0, 0, sw, sh).data, n = 0, mx = 0, my = 0, i, px, py;
+		for (py = 0; py < sh; py++) { for (px = 0; px < sw; px++) { if (d[(py * sw + px) * 4 + 3] > 40) { n++; mx += px; my += py; } } }
+		if (n < 10) { return null; }
+		mx /= n; my /= n;
+		var cxx = 0, cyy = 0, cxy = 0;
+		for (py = 0; py < sh; py++) { for (px = 0; px < sw; px++) { if (d[(py * sw + px) * 4 + 3] > 40) { var dx = px - mx, dy = py - my; cxx += dx * dx; cyy += dy * dy; cxy += dx * dy; } } }
+		var ang = 0.5 * Math.atan2(2 * cxy, cxx - cyy);
+		if (head === 'right') { ang = 0; } else if (head === 'left') { ang = Math.PI; } else if (head === 'down') { ang = Math.PI / 2; } else if (head === 'up') { ang = -Math.PI / 2; }
+		else {
+			// Which end of the long axis is fuller: the head.
+			var ca = Math.cos(ang), sa = Math.sin(ang), lo = 1e9, hi = -1e9, pr = [];
+			for (py = 0; py < sh; py++) { for (px = 0; px < sw; px++) { if (d[(py * sw + px) * 4 + 3] > 40) { var t = (px - mx) * ca + (py - my) * sa; pr.push(t); if (t < lo) { lo = t; } if (t > hi) { hi = t; } } } }
+			var span = hi - lo || 1, a = 0, b = 0;
+			for (i = 0; i < pr.length; i++) { var f = (pr[i] - lo) / span; if (f < 0.35) { a++; } else if (f > 0.65) { b++; } }
+			if (a > b) { ang += Math.PI; }
+		}
+		// Turn by -ang about the middle, into a canvas just big enough, then trim to the visible part.
+		var W = Math.ceil(Math.abs(w0 * Math.cos(ang)) + Math.abs(h0 * Math.sin(ang))), H = Math.ceil(Math.abs(w0 * Math.sin(ang)) + Math.abs(h0 * Math.cos(ang)));
+		var s2 = Math.min(1, 1024 / Math.max(W, H)), r = document.createElement('canvas');
+		r.width = Math.max(2, Math.round(W * s2)); r.height = Math.max(2, Math.round(H * s2));
+		var rx = r.getContext('2d');
+		rx.translate(r.width / 2, r.height / 2); rx.rotate(-ang); rx.scale(s2, s2); rx.drawImage(img, -w0 / 2, -h0 / 2);
+		var e = rx.getImageData(0, 0, r.width, r.height).data, x0 = r.width, y0 = r.height, x1 = 0, y1 = 0;
+		for (py = 0; py < r.height; py++) { for (px = 0; px < r.width; px++) { if (e[(py * r.width + px) * 4 + 3] > 20) { if (px < x0) { x0 = px; } if (px > x1) { x1 = px; } if (py < y0) { y0 = py; } if (py > y1) { y1 = py; } } } }
+		if (x1 <= x0 || y1 <= y0) { return null; }
+		var out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+		out.getContext('2d').drawImage(r, -x0, -y0);
+		out.naturalWidth = out.width; out.naturalHeight = out.height;
+		return out;
+	};
+
 	var REDUCE = CFG.reducedMotion !== false && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-	var MOD_FILE = { koi: 'koi', lily_pads: 'pads', rain: 'fall', snow: 'fall', petals: 'fall', leaves: 'fall', bubbles: 'fall', shoal: 'sea', turtle: 'sea', jellyfish: 'sea', manta: 'sea', birds: 'air', butterflies: 'air', fireflies: 'air', gold: 'gold' };
+	var MOD_FILE = { koi: 'koi', lily_pads: 'pads', rain: 'fall', snow: 'fall', petals: 'fall', leaves: 'fall', bubbles: 'fall', shoal: 'sea', turtle: 'sea', jellyfish: 'sea', manta: 'sea', birds: 'air', butterflies: 'air', fireflies: 'air', gold: 'gold', glider: 'glide' };
 	var MODES = { water: 1, reflection: 2, shimmer: 3, sway: 4, underwater: 5, field: 6 };
 	var MAX_W = 30, MAX_R = 16;
 
