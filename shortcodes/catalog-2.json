@@ -303,7 +303,7 @@
       "title": "Menu Book",
       "description": "Shop products as an open menu book: the categories are tabs and each one turns a page. The left page lists the category's products with their weight, price and an Add button that stamps the line; the right page shows the photo of the dish you point at.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -317,8 +317,8 @@
       "icon": "menu-book/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 3h6v1h1v-1h7v11h-7v-1h-1v1h-6zM2 4v9h5v-9zM9 4v9h5v-9zM3 6h3v1h-3zM3 8h3v1h-3zM3 10h3v1h-3zM10 6h3v4h-3z\"/></svg>",
       "payload": "menu-book/menu-book.zip",
-      "sha256": "4fb38ad7d822c9d82ed1022b19583228e0f61a0ee7e350b2159f5d798e70ac3b",
-      "bytes": 19887
+      "sha256": "51af4a43bd5f52ea798858f8c14d1564d5dbca40013594a863e2737e2ff2e1dd",
+      "bytes": 20049
     },
     "photo-prints": {
       "slug": "photo-prints",

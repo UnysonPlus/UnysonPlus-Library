@@ -86,7 +86,7 @@ $options = array(
 			'group_buttons' => array(
 				'type'    => 'group',
 				'options' => array(
-					'stamp_text' => $text( __( 'Stamp', 'fw' ), __( 'Printed across a line once it is in the cart; a second add makes it "ADDED ×2". Empty = "ADDED".', 'fw' ) ),
+					'stamp_text' => $text( __( 'Stamp', 'fw' ), __( 'Printed across a line once it is in the cart; a second add makes it "ADDED ×2". Empty = "ADDED". Keep it to a word or two: a longer stamp wraps onto two lines.', 'fw' ) ),
 					'after_add'  => array(
 						'type'    => 'select',
 						'label'   => __( 'After adding', 'fw' ),
