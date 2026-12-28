@@ -101,6 +101,25 @@ foreach ( $first['bands'] as $b ) {
 	}
 }
 
+$room = false;
+$phone = $pick( 'room_phone', array( 'tap', 'show', 'none' ), 'tap' );
+if ( $yes( 'room' ) && ! $editor ) {
+	$bd   = $atts['room_backdrop'] ?? array();
+	$room = array(
+		'phone'    => $phone,
+		'curve'    => (int) $num( 'room_curve', 60, 0, 100 ),
+		'curtains' => $yes( 'room_curtains' ),
+		'fly'      => $yes( 'room_fly' ),
+		'backdrop' => is_array( $bd ) && ! empty( $bd['url'] ) ? esc_url_raw( $bd['url'] ) : '',
+		'colours'  => array(
+			'wall'    => $hue( 'room_wall' ),
+			'curtain' => $hue( 'room_curtain' ),
+			'trim'    => $hue( 'room_trim' ),
+			'pick'    => $hue( 'picked' ),
+		),
+	);
+}
+
 $data = array(
 	'shows'    => $shows,
 	'map'      => $first,
@@ -117,6 +136,7 @@ $data = array(
 	'heading'  => $heading,
 	'money'    => $sample, // "$65.00": the number format of this shop, for the total
 	'uid'      => $uid,
+	'room'     => $room,
 	't'        => array(
 		'add'       => '' !== $label ? $label : __( 'Add to cart', 'fw' ),
 		'adding'    => __( 'Adding…', 'fw' ),
@@ -151,6 +171,8 @@ $data = array(
 		'left'      => __( '%1$d of %2$d seats free', 'fw' ),
 		'planLabel' => __( 'Seating plan for %s. Use the arrow keys to move between seats and Enter to pick one.', 'fw' ),
 		'notSell'   => __( 'Booking opens soon.', 'fw' ),
+		'viewFrom'  => __( 'The view from %s', 'fw' ),
+		'roomLabel' => __( 'The room in 3D, with the stage and the seats in their price colours. The seating plan below lists every seat and is the way to pick them with a keyboard.', 'fw' ),
 	),
 );
 
@@ -192,6 +214,19 @@ $upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_at
 		<?php foreach ( $shows as $i => $s ) : ?>
 			<a class="sc-seats__show<?php echo 0 === $i ? ' is-on' : ''; ?>" href="<?php echo esc_url( $s['url'] ); ?>" data-show="<?php echo esc_attr( (string) $s['id'] ); ?>"<?php echo 0 === $i ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $s['title'] ); ?></a>
 		<?php endforeach; ?>
+	</div>
+	<?php endif; ?>
+	<?php if ( $room ) : ?>
+	<div class="sc-seats__room<?php echo 'tap' === $phone ? ' is-room-tap' : ''; ?><?php echo 'none' === $phone ? ' is-room-nophone' : ''; ?>" data-room style="--room-h:<?php echo esc_attr( (string) $num( 'room_height', 62, 40, 90 ) ); ?>vh">
+		<div class="sc-seats__room-stage" data-room-stage></div>
+		<div class="sc-seats__room-load" aria-hidden="true"><span><?php esc_html_e( 'Opening the theatre…', 'fw' ); ?></span><i><b data-room-bar></b></i></div>
+		<div class="sc-seats__room-tip" data-room-tip hidden></div>
+		<div class="sc-seats__room-bar">
+			<p class="sc-seats__room-view" data-room-view aria-live="polite"></p>
+			<button type="button" class="sc-seats__room-back" data-room-back><?php esc_html_e( 'Back to the room', 'fw' ); ?></button>
+		</div>
+		<button type="button" class="sc-seats__room-open" data-room-open><?php esc_html_e( 'See the room in 3D', 'fw' ); ?></button>
+		<p class="sc-seats__room-fail"><?php esc_html_e( 'The 3D room could not open on this device. The plan below has every seat.', 'fw' ); ?></p>
 	</div>
 	<?php endif; ?>
 	<?php if ( $yes( 'legend' ) ) : ?>

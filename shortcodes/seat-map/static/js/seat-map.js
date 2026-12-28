@@ -66,6 +66,7 @@
 		this.draw(d.map);
 		if (this.still) { return; }
 		this.bind();
+		this.roomInit();
 		this.load(d.map.product, true);
 		var self = this;
 		this.timer = setInterval(function () { if (!document.hidden) { self.load(self.d.map.product, true); } }, Math.max(10, d.refresh || 20) * 1000);
@@ -134,6 +135,7 @@
 		svg.style.minWidth = Math.round(w * 1.1) + 'px';
 		svg.style.maxWidth = Math.round(w * 1.45) + 'px';
 		this.plan.appendChild(svg);
+		if (this.room) { this.room.setMap(m); }
 		// A plan wider than the screen opens centred on the stage, cut seats at both sides showing it scrolls.
 		this.plan.scrollLeft = Math.max(0, (this.plan.scrollWidth - this.plan.clientWidth) / 2);
 		this.focusFirst();
@@ -192,6 +194,7 @@
 		g.setAttribute('aria-pressed', on ? 'true' : 'false');
 		if (seat.state === 'free') { g.removeAttribute('aria-disabled'); } else { g.setAttribute('aria-disabled', 'true'); }
 		g.setAttribute('aria-label', this.label(seat));
+		this.roomSync();
 	};
 
 	Seats.prototype.paintKey = function () {
@@ -279,6 +282,7 @@
 			if (seat.state !== 'free') { return; }
 			if (this.full()) { this.say(fmt(this.t.limit, this.d.map.limit), true); return; }
 			this.picked.push(id);
+			this.roomFly(id);
 		}
 		this.paint(seat);
 		this.sum();
@@ -448,6 +452,7 @@
 				self.paintStanding();
 				self.say(fmt(t.found, win.map(function (s) { return s.s.label; }).join(', ')));
 				self.move(win[0]);
+				self.roomFly(win[0].s.id);
 				var r = win[0].el.getBoundingClientRect(), pr = self.plan.getBoundingClientRect();
 				if (r.left < pr.left || r.right > pr.right) { self.plan.scrollLeft += r.left - pr.left - pr.width / 2; }
 			});
@@ -572,6 +577,88 @@
 			self.say(t.failed, true);
 			self.sum();
 		});
+	};
+
+	/* ------------------------------------------------------------------ The room in 3D */
+
+	Seats.prototype.roomInit = function () {
+		var self = this, host = this.root.querySelector('[data-room]'), r = this.d.room, cfg = window.upwSeatCfg || {};
+		if (!host || !r || !cfg.room) { return; }
+		var gl = false;
+		try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+		if (!gl) { host.hidden = true; return; }
+		var phone = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+		if (phone && r.phone === 'none') { host.hidden = true; return; }
+		this.roomHost = host;
+		host.classList.add('is-room-on');
+		var back = host.querySelector('[data-room-back]');
+		if (back) { back.addEventListener('click', function () { if (self.room) { self.room.overview(); } }); }
+		var start = function () { self.roomStart(); };
+		if (phone && r.phone === 'tap') {
+			host.classList.add('is-room-closed');
+			var open = host.querySelector('[data-room-open]');
+			if (open) { open.addEventListener('click', function () { host.classList.remove('is-room-closed'); start(); }); }
+			return;
+		}
+		host.classList.remove('is-room-tap');
+		if (!window.IntersectionObserver) { start(); return; }
+		var io = new IntersectionObserver(function (en) {
+			if (en[0].isIntersecting) { io.disconnect(); start(); }
+		}, { rootMargin: '300px 0px' });
+		io.observe(host);
+	};
+
+	var roomScript = null;
+	Seats.prototype.roomStart = function () {
+		var self = this, cfg = window.upwSeatCfg || {}, r = this.d.room, host = this.roomHost;
+		if (this.roomStarted) { return; }
+		this.roomStarted = true;
+		host.classList.add('is-loading');
+		if (!roomScript) {
+			roomScript = new Promise(function (res, rej) {
+				if (window.UPWSeats3D) { res(); return; }
+				var s = document.createElement('script');
+				s.src = cfg.room;
+				s.async = true;
+				s.onload = function () { window.UPWSeats3D ? res() : rej(); };
+				s.onerror = rej;
+				document.head.appendChild(s);
+			});
+		}
+		var cs = getComputedStyle(this.root);
+		roomScript.then(function () {
+			self.room = new window.UPWSeats3D(host, {
+				map: self.d.map,
+				t: self.t,
+				three: cfg.three,
+				backdrop: r.backdrop,
+				curtains: r.curtains,
+				curve: r.curve,
+				reduced: !!cfg.reducedMotion && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+				colours: {
+					wall: r.colours.wall, curtain: r.colours.curtain, trim: r.colours.trim,
+					pick: r.colours.pick || cs.getPropertyValue('--seats-pick').trim() || '#00b295'
+				},
+				state: function (id) { var s = self.byId[id]; return { state: s ? s.state : 'taken', picked: self.picked.indexOf(id) > -1 }; },
+				label: function (id) { return self.byId[id] ? self.label(self.byId[id]) : ''; },
+				onPick: function (id) { var s = self.byId[id]; if (s) { self.toggle(s); } },
+				onView: function (s) {
+					var v = host.querySelector('[data-room-view]');
+					if (v) { v.textContent = s ? fmt(self.t.viewFrom, s.label) : ''; }
+				},
+				onFail: function () { host.classList.add('is-failed'); }
+			});
+		}).catch(function () { host.classList.remove('is-loading'); host.classList.add('is-failed'); });
+	};
+
+	Seats.prototype.roomSync = function () {
+		var self = this;
+		if (!this.room || this.roomQueued) { return; }
+		this.roomQueued = requestAnimationFrame(function () { self.roomQueued = 0; if (self.room) { self.room.sync(); } });
+	};
+
+	Seats.prototype.roomFly = function (id) {
+		if (this.room && this.d.room && this.d.room.fly) { this.room.flyTo(id); }
 	};
 
 	function boot() {

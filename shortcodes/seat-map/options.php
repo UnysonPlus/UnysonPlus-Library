@@ -95,6 +95,36 @@ $options = array(
 			'refresh'     => $slider( __( 'Check what is taken every', 'fw' ), __( 'Seconds. The plan also checks when the visitor comes back to the tab.', 'fw' ), 20, 10, 120, 5 ),
 		),
 	),
+	'tab_room'     => array(
+		'type'    => 'tab',
+		'title'   => __( '3D room', 'fw' ),
+		'options' => array(
+			'room'          => $switch( __( 'Show the room in 3D', 'fw' ), __( 'Above the plan: the stage, the stalls rising row by row and any balcony, the seats in their band colours. A click on a seat picks it and flies to it, to see the stage from there. The plan stays under it.', 'fw' ), 'yes' ),
+			'room_phone'    => array(
+				'type'    => 'select',
+				'label'   => __( 'On phones', 'fw' ),
+				'value'   => 'tap',
+				'choices' => array(
+					'tap'  => __( 'A button opens the room (the plan shows first)', 'fw' ),
+					'show' => __( 'Show the room, like on a computer', 'fw' ),
+					'none' => __( 'No room: the plan only', 'fw' ),
+				),
+			),
+			'room_height'   => $slider( __( 'Height', 'fw' ), __( 'In % of the screen\'s height (at least 380 px).', 'fw' ), 62, 40, 90, 1 ),
+			'room_curve'    => $slider( __( 'Curve of the rows', 'fw' ), __( '0 = straight rows, like a cinema. More curves them round the stage.', 'fw' ), 60, 0, 100, 5 ),
+			'room_backdrop' => array(
+				'type'        => 'upload',
+				'label'       => __( 'Backdrop', 'fw' ),
+				'desc'        => __( 'A picture on the stage, such as the show\'s artwork (16:9 suits it). Empty = a lit evening sky.', 'fw' ),
+				'images_only' => true,
+			),
+			'room_curtains' => $switch( __( 'Curtains', 'fw' ), __( 'Red curtains that part when the room has loaded.', 'fw' ), 'yes' ),
+			'room_fly'      => $switch( __( 'Fly to a seat when it is picked', 'fw' ), __( 'Also when it is picked on the plan. Off: only the seat\'s colour changes.', 'fw' ), 'yes' ),
+			'room_wall'     => $colour( __( 'Walls', 'fw' ), '', '' ),
+			'room_curtain'  => $colour( __( 'Curtains and pelmet', 'fw' ), '', '' ),
+			'room_trim'     => $colour( __( 'Gilt trim', 'fw' ), __( 'The arch, the stage lip and the balcony rail.', 'fw' ), '' ),
+		),
+	),
 	'tab_look'     => array(
 		'type'    => 'tab',
 		'title'   => __( 'Colours', 'fw' ),
