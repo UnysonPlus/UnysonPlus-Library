@@ -46,6 +46,27 @@
       "sha256": "4c77e4008a4c54b0c0a8081f8f2054adbf637c7cdd1c386b0bdd33262a4d98b6",
       "bytes": 25397
     },
+    "dot-crowd": {
+      "slug": "dot-crowd",
+      "title": "Dot Crowd",
+      "description": "A crowd of dots, your users, that light up in a ranked and slightly clustered order up to a percentage: on a loop through stages (1%, 10%, 50%, everyone), once when it comes into view, or with the scroll. With an optional frame: a label, a state, the percentage and step chips. For rollouts, people reached, seats filling and capacity.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "dot-crowd/thumb.svg",
+      "icon": "dot-crowd/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path opacity=\".4\" d=\"M5 1h2v2h-2zM13 1h2v2h-2zM9 5h2v2h-2zM13 5h2v2h-2zM5 9h2v2h-2zM9 9h2v2h-2zM13 9h2v2h-2zM1 13h2v2h-2zM9 13h2v2h-2zM13 13h2v2h-2z\"/><path d=\"M1 1h2v2h-2zM9 1h2v2h-2zM1 5h2v2h-2zM5 5h2v2h-2zM1 9h2v2h-2zM5 13h2v2h-2z\"/></svg>",
+      "payload": "dot-crowd/dot-crowd.zip",
+      "sha256": "40cbc64fe312a210abbede95e77b41826a429abec4e7e9fab1e1792fc28fbf7c",
+      "bytes": 17586
+    },
     "explore-scene": {
       "slug": "explore-scene",
       "title": "Explorable Scene",

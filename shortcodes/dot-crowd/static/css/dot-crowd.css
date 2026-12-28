@@ -1,0 +1,43 @@
+/* Dot Crowd */
+.sc-dcr {
+	--dcr-lit: var(--color-primary, #00b295);
+	--dcr-alarm: #ff3b3b;
+	--dcr-dim: color-mix(in srgb, currentColor 14%, transparent);
+	--dcr-bg: transparent;
+	--dcr-fbg: #14161b;
+	--dcr-ftext: #f3efe6;
+	--dcr-fline: color-mix(in srgb, var(--dcr-ftext) 14%, transparent);
+	position: relative; display: flex; flex-direction: column; height: var(--dcr-h); box-sizing: border-box;
+	background: var(--dcr-bg); border-radius: var(--dcr-r); overflow: hidden;
+}
+.sc-dcr.is-framed { background: var(--dcr-fbg); color: var(--dcr-ftext); border: 1px solid var(--dcr-fline); padding: 14px 16px; gap: 10px; }
+.sc-dcr__field { position: relative; flex: 1 1 auto; min-height: 60px; }
+/* Without the script: a still pattern of dots. */
+.sc-dcr__field::before {
+	content: ""; position: absolute; inset: 0;
+	background-image: radial-gradient(circle, var(--dcr-dim) 0 calc(var(--dcr-gap) * .2), transparent calc(var(--dcr-gap) * .2 + .5px));
+	background-size: var(--dcr-gap) var(--dcr-gap); background-position: center;
+}
+.sc-dcr.is-live .sc-dcr__field::before { display: none; }
+.sc-dcr__field canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.sc-dcr__bar, .sc-dcr__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+.sc-dcr__label, .sc-dcr__state, .sc-dcr__steps li {
+	display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.3;
+	border: 1px solid var(--dcr-fline); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .01em;
+}
+.sc-dcr__state { margin-left: auto; color: var(--dcr-lit); border-color: color-mix(in srgb, var(--dcr-lit) 45%, transparent); }
+.sc-dcr__state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.sc-dcr__state:empty { display: none; }
+.sc-dcr.is-alarm .sc-dcr__state { color: var(--dcr-alarm); border-color: color-mix(in srgb, var(--dcr-alarm) 50%, transparent); }
+.sc-dcr .sc-dcr__pct { margin: 0; font-size: 14px; opacity: .85; }
+.sc-dcr .sc-dcr__pct b { font-size: clamp(26px, 3vw, 38px); font-weight: 800; letter-spacing: -.02em; margin-right: 4px; font-variant-numeric: tabular-nums; opacity: 1; color: var(--dcr-ftext); }
+.sc-dcr .sc-dcr__steps { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.sc-dcr .sc-dcr__steps li { margin: 0; opacity: .55; transition: opacity .3s, color .3s, border-color .3s, background-color .3s; }
+.sc-dcr .sc-dcr__steps li.is-on { opacity: 1; color: var(--dcr-lit); border-color: color-mix(in srgb, var(--dcr-lit) 50%, transparent); background: color-mix(in srgb, var(--dcr-lit) 10%, transparent); }
+.sc-dcr.is-alarm .sc-dcr__steps li.is-on { color: var(--dcr-alarm); border-color: color-mix(in srgb, var(--dcr-alarm) 50%, transparent); background: color-mix(in srgb, var(--dcr-alarm) 10%, transparent); }
+
+@media (max-width: 760px) {
+	.sc-dcr { height: var(--dcr-hp); }
+	.sc-dcr.is-framed { padding: 12px; }
+}
