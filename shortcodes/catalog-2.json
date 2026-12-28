@@ -157,7 +157,7 @@
       "title": "Light Sweep",
       "description": "A full-screen before-and-after hero: a tilted bar of light sweeps across the picture as the page loads, and scrolling carries it the rest of the way, leaving the after picture behind it. With your heading, words and two buttons over it, corner labels and an optional readout.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -170,8 +170,8 @@
       "icon": "light-sweep/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM9 3h2v3h-2zM8 6h2v3h-2zM7 9h2v4h-2zM3 4h1v1h-1zM5 4h1v1h-1zM4 6h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM4 10h1v1h-1zM3 12h1v1h-1z\"/></svg>",
       "payload": "light-sweep/light-sweep.zip",
-      "sha256": "9d3b11f9480aa859c220fbaceba51e4c57cd4e5ea0672659aa7e048b022a31cf",
-      "bytes": 16734
+      "sha256": "072d9929536cd60badbc1cae6b17a516cb9a598143c66fb355fdaa40e5fce508",
+      "bytes": 16755
     },
     "line-stop": {
       "slug": "line-stop",
