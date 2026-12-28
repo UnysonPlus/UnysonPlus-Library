@@ -2,7 +2,7 @@
   "title": "Menu Book",
   "description": "Shop products as an open menu book: the categories are tabs and each one turns a page. The left page lists the category's products with their weight, price and an Add button that stamps the line; the right page shows the photo of the dish you point at.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

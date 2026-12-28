@@ -10,6 +10,7 @@
 	--wsc-scale: 420px;
 	--wsc-pile-w: 380px;
 	--wsc-pile-h: 440px;
+	--wsc-pile-min: 130px;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -17,6 +18,7 @@
 	container-type: inline-size;
 	width: 100%;
 	box-sizing: border-box;
+	overflow-anchor: none; /* the script keeps the scale in place itself (see room() in the JS) */
 }
 .sc-wsc__controls { flex: 1 1 320px; min-width: 0; }
 .sc-wsc__stage { flex: 1 1 var(--wsc-scale); min-width: 0; display: flex; flex-direction: column; align-items: center; position: relative; }
@@ -25,6 +27,8 @@
    Narrower: one column (the buttons, then the scale), so they never end up far apart. */
 @container (min-width: 820px) {
 	.sc-wsc__controls { align-self: flex-end; padding-bottom: calc(var(--wsc-scale) * .26 + 96px); }
+	/* Keep the status line's room, so the first tap does not lift the buttons. */
+	.sc-wsc .sc-wsc__result:empty { margin: 14px 0 0; min-height: 1.4em; }
 }
 @container (max-width: 819.98px) {
 	.sc-wsc__controls, .sc-wsc__stage { flex-basis: 100%; }
@@ -44,7 +48,7 @@
 .sc-wsc__pick:disabled { opacity: .45; cursor: not-allowed; }
 .sc-wsc__pick:active:not(:disabled) { transform: translateY(1px); }
 .sc-wsc .sc-wsc__thumb { width: 46px; height: 46px; flex: none; object-fit: contain; border-radius: 10px; background: var(--wsc-soft); padding: 3px; box-sizing: border-box; }
-.sc-wsc__thumb--none { display: block; }
+.sc-wsc__pick--text { padding-left: 14px; }
 .sc-wsc__pick-text b { display: block; font-size: 14px; line-height: 1.15; }
 .sc-wsc__pick-text > span { font-size: 12.5px; opacity: .72; font-variant-numeric: tabular-nums; }
 
@@ -61,7 +65,7 @@
 .sc-wsc__result a { margin-left: .4em; }
 
 /* The pile */
-.sc-wsc__pile { position: relative; width: var(--wsc-pile-w); max-width: 100%; height: var(--wsc-pile-h); z-index: 2; margin-bottom: -6px; }
+.sc-wsc__pile { position: relative; width: var(--wsc-pile-w); max-width: 100%; height: var(--wsc-pile-min); z-index: 2; margin-bottom: -6px; }
 .sc-wsc__pile-in { position: absolute; inset: 0; transform-origin: 50% 100%; transition: transform .6s var(--wsc-ease); }
 .sc-wsc__dish { position: absolute; height: auto; max-width: none; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .3)); transition: left .45s var(--wsc-ease), bottom .45s var(--wsc-ease); }
 .sc-wsc__dish.is-drop { animation: sc-wsc-fall .55s cubic-bezier(.55, 0, .9, .45) both; }
@@ -93,7 +97,7 @@
 
 /* Phones: the scale under the buttons */
 @media (max-width: 760px) {
-	.sc-wsc { --wsc-scale: 280px; --wsc-pile-w: 270px; --wsc-pile-h: 300px; flex-direction: column; align-items: stretch; }
+	.sc-wsc { --wsc-scale: 280px; --wsc-pile-w: 270px; --wsc-pile-h: 300px; --wsc-pile-min: 100px; flex-direction: column; align-items: stretch; }
 	.sc-wsc__controls, .sc-wsc__stage { flex: none; }
 	.sc-wsc__pick { padding-right: 10px; }
 	.sc-wsc__readout b { font-size: 44px; }

@@ -99,7 +99,8 @@
 	// Rows like a heap: the widest at the bottom, each row above a little narrower. Heavier dishes are drawn bigger (by area).
 	// Only the last 9 pictures are drawn; a pile taller than its box shrinks to fit.
 	Scale.prototype.lay = function (dropLast) {
-		var self = this, W = this.box.clientWidth, H = this.box.clientHeight, k = W / 380, ov = 14 * k;
+		var self = this, W = this.box.clientWidth, k = W / 380, ov = 14 * k, cs = getComputedStyle(this.box);
+		var H = parseFloat(cs.getPropertyValue('--wsc-pile-h')) || 440, H0 = parseFloat(cs.getPropertyValue('--wsc-pile-min')) || 0;
 		this.inner.textContent = '';
 		this.box.classList.toggle('is-empty', !this.pile.length);
 		var vis = this.pile.filter(function (i) { return self.items[i].img; }).slice(-9);
@@ -135,6 +136,22 @@
 			base += maxH * 0.5;
 		});
 		this.inner.style.transform = top > H ? 'scale(' + (H / top) + ')' : '';
+		this.room(Math.max(H0, Math.min(H, Math.ceil(top))));
+	};
+	// The pile's room starts small and grows with the heap, so an empty scale sits close to what is above it. While the
+	// scale is on screen beside the buttons, the page scrolls by the same amount, so both stay where the visitor is tapping.
+	Scale.prototype.room = function (h) {
+		var box = this.box, old = box.offsetHeight;
+		if (Math.abs(h - old) < 1) { return; }
+		// Stacked (buttons above the scale): leave the scroll alone, so the buttons stay under the visitor's thumb.
+		var r = this.scale.getBoundingClientRect(), c = this.root.querySelector('.sc-wsc__controls');
+		var stacked = c && c.getBoundingClientRect().bottom <= box.getBoundingClientRect().top + 1;
+		var keep = !stacked && r.top < window.innerHeight && r.bottom > 0;
+		box.style.height = h + 'px';
+		if (keep) {
+			var d = this.scale.getBoundingClientRect().top - r.top;
+			if (d) { window.scrollBy(0, d); }
+		}
 	};
 	Scale.prototype.thud = function () {
 		var s = this.scale; s.classList.remove('is-thud'); void s.offsetWidth; s.classList.add('is-thud');

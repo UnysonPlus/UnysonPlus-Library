@@ -59,8 +59,8 @@
 .sc-mbk__add.is-busy { opacity: .6; cursor: progress; }
 .sc-mbk__item.is-out { opacity: .5; }
 .sc-mbk__stamp {
-	position: absolute; right: 0; top: -6px; padding: 6px 10px 4px; border: 3px solid var(--mbk-accent); border-radius: 6px;
-	color: var(--mbk-accent); font-size: 24px; font-weight: 900; line-height: 1; letter-spacing: .04em; white-space: nowrap;
+	position: absolute; right: 0; top: -.85em; padding: 4px 8px 2px; border: 2px solid var(--mbk-accent); border-radius: 5px;
+	color: var(--mbk-accent); font-size: 16px; font-weight: 900; line-height: 1; letter-spacing: .04em; white-space: nowrap;
 	transform: rotate(-9deg); opacity: 0; pointer-events: none; mix-blend-mode: multiply;
 }
 .sc-mbk__stamp.is-on { animation: sc-mbk-stamp .45s cubic-bezier(.2, 1.4, .4, 1) forwards; }
@@ -97,7 +97,7 @@
 	.sc-mbk__gp em { font-size: 13px; }
 	.sc-mbk__item { gap: 12px; }
 	.sc-mbk__name { padding-right: 4px; }
-	.sc-mbk__stamp { top: -10px; font-size: 15px; padding: 4px 6px 2px; border-width: 2px; }
+	.sc-mbk__stamp { font-size: 13px; padding: 3px 6px 1px; }
 	.sc-mbk__tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
 	.sc-mbk__tab { flex: none; }
 }

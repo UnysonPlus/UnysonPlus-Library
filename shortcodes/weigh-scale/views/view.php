@@ -220,9 +220,9 @@ $upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_at
 					$weight,
 					wp_strip_all_tags( $it['money'] )
 				);
-				$thumb  = $it['thumb'] ? wp_get_attachment_image( $it['thumb'], 'thumbnail', false, array( 'class' => 'sc-wsc__thumb', 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '48px' ) ) : '<span class="sc-wsc__thumb sc-wsc__thumb--none"></span>';
+				$thumb  = $it['thumb'] ? wp_get_attachment_image( $it['thumb'], 'thumbnail', false, array( 'class' => 'sc-wsc__thumb', 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '48px' ) ) : '';
 				?>
-				<li><button type="button" class="sc-wsc__pick" data-i="<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr( $aria ); ?>"<?php echo $it['out'] ? ' disabled' : ''; ?>><?php echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup. ?><span class="sc-wsc__pick-text" aria-hidden="true"><b><?php echo esc_html( $it['name'] ); ?></b><span><?php echo esc_html( $weight ); ?><?php if ( $show_price ) : ?> &middot; <?php echo esc_html( wp_strip_all_tags( $it['money'] ) ); ?><?php endif; ?></span></span></button></li>
+				<li><button type="button" class="sc-wsc__pick<?php echo $thumb ? '' : ' sc-wsc__pick--text'; ?>" data-i="<?php echo (int) $i; ?>" aria-label="<?php echo esc_attr( $aria ); ?>"<?php echo $it['out'] ? ' disabled' : ''; ?>><?php echo $thumb; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup. ?><span class="sc-wsc__pick-text" aria-hidden="true"><b><?php echo esc_html( $it['name'] ); ?></b><span><?php echo esc_html( $weight ); ?><?php if ( $show_price ) : ?> &middot; <?php echo esc_html( wp_strip_all_tags( $it['money'] ) ); ?><?php endif; ?></span></span></button></li>
 			<?php endforeach; ?>
 		</ul>
 		<div class="sc-wsc__tools">
