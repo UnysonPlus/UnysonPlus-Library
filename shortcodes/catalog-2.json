@@ -476,7 +476,7 @@
       "title": "Seat Map",
       "description": "A seating plan for a play, a concert or a screening, drawn from a Shop performance. Visitors see which seats are free, pick theirs on the map or ask for the best seats together, and add them to the cart. Price bands, aisles, wheelchair spaces, restricted views and standing room come from the performance's Seating plan.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -490,8 +490,8 @@
       "icon": "seat-map/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M3 1h10v2h-10zM1 5h3v3h-3zM5 5h3v3h-3zM9 5h2v3h-2zM12 5h3v3h-3zM1 9h3v3h-3zM5 9h3v3h-3zM12 9h3v3h-3zM9 9h2v3h-2zM9 13h2v2h-2zM5 13h3v2h-3zM1 13h3v2h-3zM12 13h3v2h-3z\"/></svg>",
       "payload": "seat-map/seat-map.zip",
-      "sha256": "9a2baa9d678728fbc10cb3688e07597a49a682b216e4d8278c7aa88d24a8b1cf",
-      "bytes": 199288
+      "sha256": "787b305e0a48eaebd733d1372109d14b678d5abc73dccc1348feb4a0ff4aa328",
+      "bytes": 206742
     },
     "shade-picker": {
       "slug": "shade-picker",

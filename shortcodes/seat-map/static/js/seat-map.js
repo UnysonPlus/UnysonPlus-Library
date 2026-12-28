@@ -634,9 +634,14 @@
 				backdrop: r.backdrop,
 				curtains: r.curtains,
 				curve: r.curve,
+				look: r.look,
+				seats: r.seats,
+				light: r.light,
+				chandelier: r.chandelier,
+				boxes: r.boxes,
 				reduced: !!cfg.reducedMotion && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 				colours: {
-					wall: r.colours.wall, curtain: r.colours.curtain, trim: r.colours.trim,
+					wall: r.colours.wall, curtain: r.colours.curtain, trim: r.colours.trim, seat: r.colours.seat, free: r.colours.free,
 					pick: r.colours.pick || cs.getPropertyValue('--seats-pick').trim() || '#00b295'
 				},
 				state: function (id) { var s = self.byId[id]; return { state: s ? s.state : 'taken', picked: self.picked.indexOf(id) > -1 }; },

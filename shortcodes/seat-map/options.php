@@ -100,6 +100,37 @@ $options = array(
 		'title'   => __( '3D room', 'fw' ),
 		'options' => array(
 			'room'          => $switch( __( 'Show the room in 3D', 'fw' ), __( 'Above the plan: the stage, the stalls rising row by row and any balcony, the seats in their band colours. A click on a seat picks it and flies to it, to see the stage from there. The plan stays under it.', 'fw' ), 'yes' ),
+			'room_look'     => array(
+				'type'    => 'select',
+				'label'   => __( 'Look', 'fw' ),
+				'desc'    => __( 'Each look has its own room, light and materials. Your colours below still apply.', 'fw' ),
+				'value'   => 'theatre',
+				'choices' => array(
+					'theatre' => __( 'Theatre: velvet, gilt, a chandelier and boxes', 'fw' ),
+					'cinema'  => __( 'Cinema: a big screen and straight, steep rows', 'fw' ),
+					'hall'    => __( 'Hall: a flat floor and a platform, for talks and concerts', 'fw' ),
+				),
+			),
+			'room_seats'    => array(
+				'type'    => 'select',
+				'label'   => __( 'Seats', 'fw' ),
+				'value'   => 'band',
+				'choices' => array(
+					'band'   => __( 'In their price colours (like the plan)', 'fw' ),
+					'velvet' => __( 'All in the seat colour, free seats lit in gold', 'fw' ),
+				),
+			),
+			'room_light'    => array(
+				'type'    => 'select',
+				'label'   => __( 'Light', 'fw' ),
+				'value'   => 'lit',
+				'choices' => array(
+					'lit'  => __( 'Lit: lamps, a stage light and soft reflections', 'fw' ),
+					'flat' => __( 'Flat: even light and plain colours, like a painted model (lighter on slow devices)', 'fw' ),
+				),
+			),
+			'room_chandelier' => $switch( __( 'Chandelier', 'fw' ), __( 'Theatre look: a lit chandelier over the stalls.', 'fw' ), 'yes' ),
+			'room_boxes'    => $switch( __( 'Side boxes', 'fw' ), __( 'Theatre look: boxes on the side walls by the stage. They are part of the room, not seats to sell.', 'fw' ), 'yes' ),
 			'room_phone'    => array(
 				'type'    => 'select',
 				'label'   => __( 'On phones', 'fw' ),
@@ -111,18 +142,20 @@ $options = array(
 				),
 			),
 			'room_height'   => $slider( __( 'Height', 'fw' ), __( 'In % of the screen\'s height (at least 380 px).', 'fw' ), 62, 40, 90, 1 ),
-			'room_curve'    => $slider( __( 'Curve of the rows', 'fw' ), __( '0 = straight rows, like a cinema. More curves them round the stage.', 'fw' ), 60, 0, 100, 5 ),
+			'room_curve'    => $slider( __( 'Curve of the rows', 'fw' ), __( '0 = straight rows. More curves them round the stage. The cinema and hall looks keep their rows straight.', 'fw' ), 60, 0, 100, 5 ),
 			'room_backdrop' => array(
 				'type'        => 'upload',
 				'label'       => __( 'Backdrop', 'fw' ),
 				'desc'        => __( 'A picture on the stage, such as the show\'s artwork (16:9 suits it). Empty = a lit evening sky.', 'fw' ),
 				'images_only' => true,
 			),
-			'room_curtains' => $switch( __( 'Curtains', 'fw' ), __( 'Red curtains that part when the room has loaded.', 'fw' ), 'yes' ),
+			'room_curtains' => $switch( __( 'Curtains', 'fw' ), __( 'Theatre look: curtains that part when the room has loaded.', 'fw' ), 'yes' ),
 			'room_fly'      => $switch( __( 'Fly to a seat when it is picked', 'fw' ), __( 'Also when it is picked on the plan. Off: only the seat\'s colour changes.', 'fw' ), 'yes' ),
 			'room_wall'     => $colour( __( 'Walls', 'fw' ), '', '' ),
 			'room_curtain'  => $colour( __( 'Curtains and pelmet', 'fw' ), '', '' ),
-			'room_trim'     => $colour( __( 'Gilt trim', 'fw' ), __( 'The arch, the stage lip and the balcony rail.', 'fw' ), '' ),
+			'room_trim'     => $colour( __( 'Gilt trim', 'fw' ), __( 'The arch, the stage lip, the balcony rails and the chandelier.', 'fw' ), '' ),
+			'room_seat'     => $colour( __( 'Seat colour', 'fw' ), __( 'For "All in the seat colour". Empty = deep red velvet.', 'fw' ), '' ),
+			'room_free'     => $colour( __( 'Free seat light', 'fw' ), __( 'For "All in the seat colour". Empty = gold.', 'fw' ), '' ),
 		),
 	),
 	'tab_look'     => array(

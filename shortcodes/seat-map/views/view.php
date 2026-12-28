@@ -107,6 +107,11 @@ if ( $yes( 'room' ) && ! $editor ) {
 	$bd   = $atts['room_backdrop'] ?? array();
 	$room = array(
 		'phone'    => $phone,
+		'look'     => $pick( 'room_look', array( 'theatre', 'cinema', 'hall' ), 'theatre' ),
+		'seats'    => $pick( 'room_seats', array( 'band', 'velvet' ), 'band' ),
+		'light'    => $pick( 'room_light', array( 'lit', 'flat' ), 'lit' ),
+		'chandelier' => $yes( 'room_chandelier' ),
+		'boxes'    => $yes( 'room_boxes' ),
 		'curve'    => (int) $num( 'room_curve', 60, 0, 100 ),
 		'curtains' => $yes( 'room_curtains' ),
 		'fly'      => $yes( 'room_fly' ),
@@ -115,6 +120,8 @@ if ( $yes( 'room' ) && ! $editor ) {
 			'wall'    => $hue( 'room_wall' ),
 			'curtain' => $hue( 'room_curtain' ),
 			'trim'    => $hue( 'room_trim' ),
+			'seat'    => $hue( 'room_seat' ),
+			'free'    => $hue( 'room_free' ),
 			'pick'    => $hue( 'picked' ),
 		),
 	);
@@ -219,7 +226,7 @@ $upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_at
 	<?php if ( $room ) : ?>
 	<div class="sc-seats__room<?php echo 'tap' === $phone ? ' is-room-tap' : ''; ?><?php echo 'none' === $phone ? ' is-room-nophone' : ''; ?>" data-room style="--room-h:<?php echo esc_attr( (string) $num( 'room_height', 62, 40, 90 ) ); ?>vh">
 		<div class="sc-seats__room-stage" data-room-stage></div>
-		<div class="sc-seats__room-load" aria-hidden="true"><span><?php esc_html_e( 'Opening the theatre…', 'fw' ); ?></span><i><b data-room-bar></b></i></div>
+		<div class="sc-seats__room-load" aria-hidden="true"><span><?php echo esc_html( 'cinema' === $room['look'] ? __( 'Opening the cinema…', 'fw' ) : ( 'hall' === $room['look'] ? __( 'Opening the hall…', 'fw' ) : __( 'Opening the theatre…', 'fw' ) ) ); ?></span><i><b data-room-bar></b></i></div>
 		<div class="sc-seats__room-tip" data-room-tip hidden></div>
 		<div class="sc-seats__room-bar">
 			<p class="sc-seats__room-view" data-room-view aria-live="polite"></p>
