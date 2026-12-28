@@ -1,0 +1,14 @@
+{
+  "title": "Product Wall",
+  "description": "A wall of your Shop products, one picture each, edge to edge. Click one and its picture flies up to fill the screen, with a panel beside it: the name, the price, a short spec, the sizes or colours and Add to cart. Arrows step through the others; Back flies it home into the wall.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24",
+      "shop": "1.0.1"
+    }
+  },
+  "author": "UnysonPlus"
+}
