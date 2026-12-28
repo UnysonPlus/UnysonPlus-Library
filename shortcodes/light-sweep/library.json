@@ -1,0 +1,13 @@
+{
+  "title": "Light Sweep",
+  "description": "A full-screen before-and-after hero: a tilted bar of light sweeps across the picture as the page loads, and scrolling carries it the rest of the way, leaving the after picture behind it. With your heading, words and two buttons over it, corner labels and an optional readout.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

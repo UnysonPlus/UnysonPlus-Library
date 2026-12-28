@@ -557,6 +557,27 @@
       "payload": "xray-hover/xray-hover.zip",
       "sha256": "d4b5b32b52407d1d6b3ca459cb47a563e4780a76c3c869c2c7f07b49a5b7667b",
       "bytes": 13851
+    },
+    "light-sweep": {
+      "slug": "light-sweep",
+      "title": "Light Sweep",
+      "description": "A full-screen before-and-after hero: a tilted bar of light sweeps across the picture as the page loads, and scrolling carries it the rest of the way, leaving the after picture behind it. With your heading, words and two buttons over it, corner labels and an optional readout.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "light-sweep/thumb.svg",
+      "icon": "light-sweep/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM9 3h2v3h-2zM8 6h2v3h-2zM7 9h2v4h-2zM3 4h1v1h-1zM5 4h1v1h-1zM4 6h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM4 10h1v1h-1zM3 12h1v1h-1z\"/></svg>",
+      "payload": "light-sweep/light-sweep.zip",
+      "sha256": "9d3b11f9480aa859c220fbaceba51e4c57cd4e5ea0672659aa7e048b022a31cf",
+      "bytes": 16734
     }
   }
 }
