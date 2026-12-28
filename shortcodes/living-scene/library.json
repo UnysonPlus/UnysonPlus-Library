@@ -1,8 +1,8 @@
 {
   "title": "Living Scene",
-  "description": "A photo that comes alive: a koi pond, autumn leaves on a pond, cherry blossom over a lake that mirrors it, a rainy neon street, a snowy cabin or a tree swaying on a hill. Water, rain, snow, petals and leaves, and creatures that dart away from the pointer.",
+  "description": "A photo that comes alive: a koi pond, autumn leaves on a pond, cherry blossom over a lake that mirrors it, a rainy neon street, a snowy cabin, a tree swaying on a hill, and under the sea: a shoal of fish, a turtle, jellyfish, manta rays and a night shore with glowing waves. Creatures that dart away from the pointer.",
   "category": "Animation Engine",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "min_core": "",
   "requires": {
     "extensions": {

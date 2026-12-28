@@ -1,5 +1,5 @@
 /**
- * Living Scene — falling things: rain, snow, petals or leaves.
+ * Living Scene — falling things: rain, snow, petals or leaves; or, under water, bubbles that rise.
  *
  * Drawn in the scene's top layer (in front of everything). Each piece has a depth (0.35 near the back .. 1 in front)
  * that sets its size, speed and strength, so the fall has depth without any blur. The wind leans the fall; the pointer
@@ -29,6 +29,15 @@
 		var x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
 		g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.45, 'rgba(255,255,255,.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
 		x.fillStyle = g; x.fillRect(0, 0, 32, 32);
+		return c;
+	}
+	// A bubble: a thin bright rim, a clear middle and a small highlight.
+	function bubble() {
+		var c = document.createElement('canvas'); c.width = c.height = 48;
+		var x = c.getContext('2d'), g = x.createRadialGradient(24, 24, 10, 24, 24, 23);
+		g.addColorStop(0, 'rgba(210,240,255,.06)'); g.addColorStop(0.78, 'rgba(210,240,255,.16)'); g.addColorStop(0.95, 'rgba(235,250,255,.75)'); g.addColorStop(1, 'rgba(235,250,255,0)');
+		x.fillStyle = g; x.beginPath(); x.arc(24, 24, 23, 0, 6.283); x.fill();
+		x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.ellipse(17, 16, 5, 3, -0.7, 0, 6.283); x.fill();
 		return c;
 	}
 	function petal(rgb) {
@@ -81,13 +90,15 @@
 		var wind = typeof scene.cfg.wind === 'number' ? scene.cfg.wind : 0;
 		var pics = [];
 		if (kind === 'snow') { pics = [flake()]; }
+		else if (kind === 'bubbles') { pics = [bubble()]; }
 		else if (kind === 'petals') { var pc = hexRgb(o.colour, [247, 198, 212]); pics = [petal(pc), petal([Math.min(255, pc[0] + 6), Math.min(255, pc[1] + 20), Math.min(255, pc[2] + 16)])]; }
 		else if (kind === 'leaves') {
 			var cols = o.colour ? [o.colour, o.colour] : LEAF_COLOURS;
 			for (var li = 0; li < cols.length; li++) { pics.push(leaf(cols[li], li % 2)); }
 		}
-		var BASE = { rain: 300, snow: 170, petals: 34, leaves: 22 };
+		var BASE = { rain: 300, snow: 170, petals: 34, leaves: 22, bubbles: 36 };
 		var rainRgb = hexRgb(o.colour, [205, 220, 255]);
+		var vents = [0.12 + rnd() * 0.2, 0.45 + rnd() * 0.15, 0.72 + rnd() * 0.2];
 
 		function lineY() { return scene.lineY ? scene.lineY() : 0; }
 
@@ -96,6 +107,13 @@
 			p.z = 0.35 + rnd() * 0.65;
 			p.x = (rnd() * 1.3 - 0.15) * W;
 			p.y = first ? rnd() * H : -20 - rnd() * H * 0.2;
+			if (kind === 'bubbles') {
+				// Most rise in a few streams (from vents on the floor); the rest anywhere.
+				p.x = rnd() < 0.7 ? vents[Math.floor(rnd() * vents.length)] * W + (rnd() - 0.5) * scene.unit * 0.35 : rnd() * W;
+				p.y = first ? rnd() * H : H + 20 + rnd() * H * 0.15;
+				p.z = 0.3 + rnd() * 0.7;
+				p.r = (0.35 + Math.pow(rnd(), 2.5) * 1.3);
+			}
 			p.ph = rnd() * 6.283;
 			p.rot = rnd() * 6.283;
 			p.spin = (rnd() - 0.5) * 3;
@@ -128,6 +146,7 @@
 		function push(p, dt) {
 			var ptr = scene.pointer;
 			if (!ptr.on || kind === 'rain') { return; }
+			if (kind === 'bubbles') { var bx = p.x - ptr.x, by = p.y - ptr.y, bR = scene.unit * 0.8, b2 = bx * bx + by * by; if (b2 < bR * bR) { var bd = Math.sqrt(b2) + 0.01; p.vx += bx / bd * (1 - bd / bR) * 900 * dt; } return; }
 			var dx = p.x - ptr.x, dy = p.y - ptr.y, R = scene.unit * 1.1, d2 = dx * dx + dy * dy;
 			if (d2 > R * R) { return; }
 			var d = Math.sqrt(d2) + 0.01, f = (1 - d / R) * (60 + ptr.speed * 260) * dt * 8;
@@ -151,6 +170,13 @@
 				}
 				push(p, dt);
 				p.vx *= 0.95; p.vy *= 0.95;
+				if (kind === 'bubbles') {
+					// Rising, faster the bigger; wobbling from side to side.
+					p.x += (Math.sin(t * (2.2 + p.r) + p.ph) * 22 * p.r + wind * 20) * speed * dt + p.vx * dt;
+					p.y -= (45 + 70 * p.r) * (0.6 + p.z * 0.4) * speed * dt;
+					if (p.y < -30) { spawn(p, false); }
+					continue;
+				}
 				if (kind === 'rain') {
 					p.x += (wind * 320 * p.z) * speed * dt + p.vx * dt;
 					p.y += (900 + 500 * p.z) * speed * dt;
@@ -201,6 +227,12 @@
 			for (var j = 0; j < parts.length; j++) {
 				var q = parts[j];
 				if (!q.pic) { continue; }
+				if (kind === 'bubbles') {
+					var rb = (3 + 7 * q.r) * (0.55 + q.z * 0.45) * size;
+					c.globalAlpha = 0.35 + q.z * 0.55;
+					c.drawImage(q.pic, q.x - rb, q.y - rb * (1 + Math.sin(scene.t * 6 + q.ph) * 0.06), rb * 2, rb * 2);
+					continue;
+				}
 				if (kind === 'snow') {
 					var r2 = (1.2 + 2.6 * q.z) * size * 2;
 					c.globalAlpha = 0.45 + q.z * 0.5;

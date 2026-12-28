@@ -38,6 +38,12 @@ $designs = array(
 	'rainy_street' => array( 'image' => 'rainy-street.webp', 'tint' => '#2a2140', 'surface' => 'water', 'line' => 0.57, 'strength' => 0.45, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'rain', 'wind' => 0.15 ),
 	'snowy_cabin'  => array( 'image' => 'snowy-cabin.webp', 'tint' => '#1b2a3a', 'surface' => 'none', 'line' => 0, 'strength' => 1, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'snow', 'wind' => 0.25 ),
 	'hill_tree'    => array( 'image' => 'hill-tree.webp', 'tint' => '#2d6a3a', 'surface' => 'sway', 'line' => 0.74, 'strength' => 1, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'none', 'wind' => 0.35 ),
+	// Under water (1.0.5): light rays from above, bubbles, sea creatures and glowing waves at night.
+	'sea_shoal'    => array( 'image' => 'sea-shoal.webp', 'tint' => '#1b6d8f', 'surface' => 'underwater', 'line' => 0, 'strength' => 1, 'caustics' => false, 'rays' => true, 'creatures' => 'shoal', 'floaters' => 'none', 'falling' => 'bubbles', 'wind' => 0.1 ),
+	'sea_turtle'   => array( 'image' => 'sea-sand.webp', 'tint' => '#2f7a5f', 'surface' => 'water', 'line' => 0, 'strength' => 0.8, 'caustics' => true, 'creatures' => 'turtle', 'floaters' => 'none', 'falling' => 'none', 'wind' => 0.1 ),
+	'sea_jelly'    => array( 'image' => 'sea-deep.webp', 'tint' => '#0d3550', 'surface' => 'underwater', 'line' => 0, 'strength' => 0.8, 'caustics' => false, 'rays' => true, 'creatures' => 'jellyfish', 'floaters' => 'none', 'falling' => 'none', 'wind' => 0 ),
+	'sea_manta'    => array( 'image' => 'sea-open.webp', 'tint' => '#1a6b6b', 'surface' => 'underwater', 'line' => 0, 'strength' => 1, 'caustics' => false, 'rays' => true, 'creatures' => 'manta', 'floaters' => 'none', 'falling' => 'bubbles', 'wind' => -0.15 ),
+	'night_shore'  => array( 'image' => 'night-shore.webp', 'tint' => '#0f3a44', 'surface' => 'water', 'line' => 0.62, 'strength' => 0.5, 'caustics' => false, 'glow' => true, 'shore' => 0.8, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'none', 'wind' => 0 ),
 );
 $design  = $pick( 'design', array_keys( $designs ), 'koi_pond' );
 $d       = $designs[ $design ];
@@ -83,7 +89,7 @@ $mode   = ( isset( $atts['placement']['mode'] ) && 'background' === $atts['place
 $height = isset( $atts['placement']['inline']['height'] ) ? trim( (string) $atts['placement']['inline']['height'] ) : '560';
 $height = is_numeric( $height ) ? max( 160, min( 2000, (int) $height ) ) : 560;
 
-$creatures = $pick( 'creatures', array( 'design', 'koi', 'none' ), 'design' );
+$creatures = $pick( 'creatures', array( 'design', 'koi', 'shoal', 'turtle', 'jellyfish', 'manta', 'none' ), 'design' );
 $creatures = 'design' === $creatures ? $d['creatures'] : $creatures;
 $koi_pic   = '';
 if ( isset( $atts['koi_picture'] ) && is_array( $atts['koi_picture'] ) ) {
@@ -93,12 +99,12 @@ if ( isset( $atts['koi_picture'] ) && is_array( $atts['koi_picture'] ) ) {
 }
 $floaters  = $pick( 'floaters', array( 'design', 'lily_pads', 'none' ), 'design' );
 $floaters  = 'design' === $floaters ? $d['floaters'] : $floaters;
-$falling   = $pick( 'falling', array( 'design', 'rain', 'snow', 'petals', 'leaves', 'none' ), 'design' );
+$falling   = $pick( 'falling', array( 'design', 'rain', 'snow', 'petals', 'leaves', 'bubbles', 'none' ), 'design' );
 $falling   = 'design' === $falling ? $d['falling'] : $falling;
 
 // The surface. Pages saved before 1.0.2 have a Yes/No "water" switch instead.
 if ( isset( $atts['surface'] ) ) {
-	$surface = $pick( 'surface', array( 'design', 'water', 'reflection', 'shimmer', 'sway', 'none' ), 'design' );
+	$surface = $pick( 'surface', array( 'design', 'water', 'reflection', 'shimmer', 'sway', 'underwater', 'none' ), 'design' );
 } else {
 	$surface = ( isset( $atts['water'] ) && 'no' === $atts['water'] ) ? 'none' : 'design';
 }
@@ -106,6 +112,11 @@ $surface = 'design' === $surface ? $d['surface'] : $surface;
 $line    = isset( $atts['surface_line'] ) && is_numeric( trim( (string) $atts['surface_line'] ) ) ? max( 0, min( 95, (float) $atts['surface_line'] ) ) / 100 : $d['line'];
 $caus    = isset( $atts['caustics'] ) ? (string) $atts['caustics'] : 'design';
 $caus    = 'design' === $caus ? $d['caustics'] : 'yes' === $caus;
+$rays    = isset( $atts['rays'] ) ? (string) $atts['rays'] : 'design';
+$rays    = 'design' === $rays ? ! empty( $d['rays'] ) : 'yes' === $rays;
+$glow    = isset( $atts['glow'] ) ? (string) $atts['glow'] : 'design';
+$glow    = 'design' === $glow ? ! empty( $d['glow'] ) : 'yes' === $glow;
+$shore   = isset( $atts['glow_shore'] ) && is_numeric( trim( (string) $atts['glow_shore'] ) ) ? max( 0, min( 100, (float) $atts['glow_shore'] ) ) / 100 : ( $d['shore'] ?? 1 );
 $wind    = isset( $atts['wind'] ) && is_numeric( $atts['wind'] ) ? max( -1, min( 1, (float) $atts['wind'] ) ) : $d['wind'];
 
 $config = array(
@@ -127,6 +138,12 @@ $config = array(
 		'power' => $num( 'caustic_power', 1, 0, 2 ),
 		'scale' => $num( 'caustic_scale', 1, 0.4, 3 ),
 	) : null,
+	'rays'    => $rays ? array( 'power' => $num( 'ray_power', 1, 0, 2 ) ) : null,
+	'glow'    => $glow ? array(
+		'power'  => $num( 'glow_power', 1, 0, 2 ),
+		'colour' => $hex( 'glow_colour', '#38e8ff' ),
+		'shore'  => $shore,
+	) : null,
 	'tint'    => $hex( 'tint', $d['tint'] ),
 	'movers'  => 'none' === $creatures ? null : array(
 		'kind'    => $creatures,
@@ -134,6 +151,7 @@ $config = array(
 		'size'    => $num( 'size', 1, 0.4, 2.5 ),
 		'speed'   => $num( 'speed', 1, 0.2, 3 ),
 		'colours' => $pick( 'koi_colours', array( 'mixed', 'red', 'gold', 'white' ), 'mixed' ),
+		'colour'  => $hex( 'creature_colour', '' ),
 		'picture' => $koi_pic,
 		'depth'   => $num( 'depth', 0.4, 0, 1 ),
 		'shadow'  => $num( 'shadow', 0.6, 0, 1 ),

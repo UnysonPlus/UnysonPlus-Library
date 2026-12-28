@@ -4,7 +4,7 @@
  * A scene is made of optional layers. This file holds the ones every scene shares and draws them in ONE WebGL pass:
  *   picture (cover-fitted to a focal point) → surface (water waves + pointer ripples bend it) → shadows of what swims
  *   and floats → light (caustics) → what swims (drawn by a creature module into a 2D canvas, sampled as a texture so
- *   the water bends it too) → the glint of the surface.
+ *   the water bends it too) → rays of light from above, or glowing water at night → the glint of the surface.
  * What floats on the surface is drawn by a floater module into a 2D canvas above, unbent.
  *
  * Modules (ls-<name>.js) load only when a scene uses them, and register with window.upwLiving.define(name, factory).
@@ -26,8 +26,8 @@
 	};
 
 	var REDUCE = CFG.reducedMotion !== false && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-	var MOD_FILE = { koi: 'koi', lily_pads: 'pads', rain: 'fall', snow: 'fall', petals: 'fall', leaves: 'fall' };
-	var MODES = { water: 1, reflection: 2, shimmer: 3, sway: 4 };
+	var MOD_FILE = { koi: 'koi', lily_pads: 'pads', rain: 'fall', snow: 'fall', petals: 'fall', leaves: 'fall', bubbles: 'fall', shoal: 'sea', turtle: 'sea', jellyfish: 'sea', manta: 'sea' };
+	var MODES = { water: 1, reflection: 2, shimmer: 3, sway: 4, underwater: 5 };
 	var MAX_W = 30, MAX_R = 16;
 
 	function loadMod(kind, cb) {
@@ -82,8 +82,8 @@
 		'#endif',
 		'uniform sampler2D uImg,uUnder,uShadow,uShadow2;',
 		'uniform vec2 uRes,uImgS,uFocus,uPar,uShadowOff;',
-		'uniform float uTime,uNW,uDisp,uCaus,uCausScale,uShade,uUnit,uHasUnder,uSpec,uNR,uMode,uLine,uRY,uWind,uTintK,uPremul;',
-		'uniform vec3 uTint;',
+		'uniform float uTime,uNW,uDisp,uCaus,uCausScale,uShade,uUnit,uHasUnder,uSpec,uNR,uMode,uLine,uRY,uWind,uTintK,uPremul,uRays,uGlow,uShore;',
+		'uniform vec3 uTint,uGlowC;',
 		'uniform vec4 uW[' + MAX_W + '];',
 		'uniform vec4 uR[' + MAX_R + '];',
 		'vec2 cover(vec2 uv){',
@@ -107,6 +107,17 @@
 		'    g+=(d/dist)*cos(x*4.2)*env*1.6;',
 		'  }',
 		'  return g;',
+		'}',
+		// How strongly the pointer's rings stand at a point (for glowing water).
+		'float rings(vec2 p){',
+		'  float e=0.;',
+		'  for(int j=0;j<' + MAX_R + ';j++){',
+		'    if(float(j)>=uNR){break;}',
+		'    vec4 r=uR[j]; vec2 d=p-r.xy; d.y*=uRY; float dist=length(d)+.001;',
+		'    float x=(dist-r.z*uUnit*1.5)/(uUnit*.16);',
+		'    e+=exp(-x*x)*r.w/(1.+dist/(uUnit*3.));',
+		'  }',
+		'  return e;',
 		'}',
 		// Moving lines of light, as sun through a rippled surface draws on a floor.
 		'float caustic(vec2 p,float t){',
@@ -135,12 +146,18 @@
 		'    float a=sin(q.y*9.-uTime*5.+sin(q.x*3.1+uTime*1.3)*1.7)*sin(q.x*6.3-uTime*2.2+q.y*2.);',
 		'    float b=sin(q.y*13.-uTime*6.4+q.x*4.);',
 		'    off=vec2(a,b*.3)*uDisp*.35*w/uRes;',
-		'  } else if(uMode>3.5){',
+		'  } else if(uMode>3.5&&uMode<4.5){',
 		// Wind sway: what grows from the line bends more the higher it is; slow gusts and a quick flutter of leaves.
 		'    float h=uLine>0.?clamp((c0.y-ln)/max(1.-ln,.05),0.,1.):c0.y; float w=smoothstep(0.,.55,h);',
 		'    float gust=sin(uTime*.55)*.55+sin(uTime*1.37+c0.x*2.)*.3+sin(uTime*2.9+c0.y*9.+c0.x*5.)*.12;',
 		'    vec2 q=px/uUnit; float fl=sin(uTime*5.3+q.x*11.+q.y*7.)*sin(uTime*3.1-q.y*13.+q.x*5.)*.1;',
 		'    off=vec2(gust*(.5+abs(uWind))*sign(uWind+.001)+fl, gust*.1+fl*.6)*uDisp*1.2*w/uRes;',
+		'  } else if(uMode>4.5){',
+		// Under water: everything sways slowly, as seen through moving water.
+		'    vec2 q=px/uUnit;',
+		'    float a=sin(q.y*1.7+uTime*.9+sin(q.x*1.3+uTime*.6)*1.2);',
+		'    float b=cos(q.x*1.9-uTime*.7+sin(q.y*1.1-uTime*.5));',
+		'    off=vec2(a,b)*uDisp*.3/uRes;',
 		'  }',
 		'  vec2 pc=cover(uv+off+uPar);',
 		'  vec3 floorC=texture2D(uImg,clamp(pc,0.,1.)).rgb;',
@@ -163,6 +180,23 @@
 		'    vec2 uu=uv+off*.55+uPar*.45; vec4 u=texture2D(uUnder,clamp(uu,0.,1.));',
 		'    u.a*=step(0.,uu.x)*step(uu.x,1.)*step(0.,uu.y)*step(uu.y,1.);',
 		'    col=uPremul>.5?col*(1.-u.a)+u.rgb:mix(col,u.rgb,u.a);',
+		'  }',
+		// Rays of light from above, through the water: slow bands fanning out from a point over the top.
+		'  if(uRays>0.){',
+		'    vec2 d=uv-vec2(.5+uWind*.25,1.35); d.x*=uRes.x/uRes.y; float a=atan(d.x,-d.y);',
+		'    float r=(.5+.5*sin(a*19.+uTime*.31))*(.55+.45*sin(a*31.-uTime*.23+1.3))+.3*(.5+.5*sin(a*53.+uTime*.5));',
+		'    r=pow(clamp(r,0.,1.2),2.6); float f=smoothstep(.05,1.,uv.y);',
+		'    col+=vec3(.55,.85,1.)*r*f*f*.32*uRays;',
+		'  }',
+		// Glowing water at night: crests of light that roll in to the shore, and the pointer's rings lit up.
+		'  if(uGlow>0.&&m>0.){',
+		'    float sh=1.-uShore; float z=clamp(max(ln-c0.y,0.)/max(ln-sh,.02),0.,1.3);',
+		'    float ph=pow(z,.55)*5.-uTime*.28+sin(c0.x*6.+uTime*.2)*.12; float bd=fract(ph);',
+		'    float crest=smoothstep(.78,.96,bd)*(1.-smoothstep(.96,1.,bd));',
+		'    float seg=smoothstep(.25,.85,.5+.5*sin(c0.x*(11.+z*9.)+floor(ph)*2.7+sin(c0.x*4.3+uTime*.15)*2.));',
+		'    float wash=exp(-pow((z-.97-.05*sin(uTime*.45+c0.x*3.1))*18.,2.))*(.55+.45*sin(uTime*.9+c0.x*7.));',
+		'    float gl=(crest*seg*(.2+z*.9)+wash*.8)*smoothstep(1.2,.98,z)+rings(px)*.75;',
+		'    col+=uGlowC*gl*uGlow*m;',
 		'  }',
 		'  vec3 n=normalize(vec3(-g*.35,1.));',
 		'  vec3 L=normalize(vec3(-.45,.55,1.));',
@@ -245,7 +279,7 @@
 		gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
 
 		var U = {};
-		['uImg', 'uUnder', 'uShadow', 'uRes', 'uImgS', 'uFocus', 'uPar', 'uShadowOff', 'uTime', 'uNW', 'uDisp', 'uCaus', 'uCausScale', 'uShade', 'uUnit', 'uHasUnder', 'uSpec', 'uNR', 'uMode', 'uLine', 'uRY', 'uWind', 'uTintK', 'uPremul', 'uShadow2', 'uTint', 'uW', 'uR'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+		['uImg', 'uUnder', 'uShadow', 'uRes', 'uImgS', 'uFocus', 'uPar', 'uShadowOff', 'uTime', 'uNW', 'uDisp', 'uCaus', 'uCausScale', 'uShade', 'uUnit', 'uHasUnder', 'uSpec', 'uNR', 'uMode', 'uLine', 'uRY', 'uWind', 'uTintK', 'uPremul', 'uShadow2', 'uTint', 'uW', 'uR', 'uRays', 'uGlow', 'uShore', 'uGlowC'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 		this.gl = gl; this.U = U; this.canvas = gl_c;
 		this.tImg = tex(gl, 0); this.tUnder = tex(gl, 1); this.tShadow = tex(gl, 2); this.tNone = tex(gl, 3);
 		gl.uniform1i(U.uImg, 0); gl.uniform1i(U.uUnder, 1); gl.uniform1i(U.uShadow, 2); gl.uniform1i(U.uShadow2, 3);
@@ -592,7 +626,12 @@
 		gl.uniform1f(U.uShade, m ? 0.25 + m.shadow * 0.45 : 0.45);
 		gl.uniform1f(U.uUnit, this.unit * dpr);
 		gl.uniform1f(U.uHasUnder, hasUnder);
-		gl.uniform1f(U.uSpec, s && this.wet ? 0.22 * s.strength : 0);
+		var glow = cfg.glow, gc = hexRgb(glow && glow.colour ? glow.colour : '#38e8ff');
+		gl.uniform1f(U.uSpec, s && this.wet ? 0.22 * s.strength * (glow ? 0.25 : 1) : 0);
+		gl.uniform1f(U.uRays, cfg.rays ? cfg.rays.power : 0);
+		gl.uniform1f(U.uGlow, glow && this.wet ? glow.power : 0);
+		gl.uniform1f(U.uShore, glow && glow.shore ? glow.shore : 1);
+		gl.uniform3f(U.uGlowC, gc[0], gc[1], gc[2]);
 		gl.uniform1f(U.uMode, this.mode);
 		gl.uniform1f(U.uPremul, premul);
 		gl.uniform1f(U.uLine, s && s.line ? s.line : 0);
