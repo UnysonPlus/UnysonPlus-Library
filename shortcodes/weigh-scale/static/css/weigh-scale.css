@@ -14,9 +14,21 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: clamp(28px, 5vw, 72px);
+	container-type: inline-size;
+	width: 100%;
+	box-sizing: border-box;
 }
 .sc-wsc__controls { flex: 1 1 320px; min-width: 0; }
 .sc-wsc__stage { flex: 1 1 var(--wsc-scale); min-width: 0; display: flex; flex-direction: column; align-items: center; position: relative; }
+
+/* Wide enough for both side by side: the buttons sit level with the dial, so the needle stays in view while tapping.
+   Narrower: one column (the buttons, then the scale), so they never end up far apart. */
+@container (min-width: 820px) {
+	.sc-wsc__controls { align-self: flex-end; padding-bottom: calc(var(--wsc-scale) * .26 + 96px); }
+}
+@container (max-width: 819.98px) {
+	.sc-wsc__controls, .sc-wsc__stage { flex-basis: 100%; }
+}
 
 /* The product buttons */
 .sc-wsc__picker { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }

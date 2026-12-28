@@ -277,6 +277,28 @@
       "sha256": "a1bf03dc7556b4b1bde4580de4ff43976a6e663726ae74abb4eb48fadd3f53f5",
       "bytes": 18620
     },
+    "menu-book": {
+      "slug": "menu-book",
+      "title": "Menu Book",
+      "description": "Shop products as an open menu book: the categories are tabs and each one turns a page. The left page lists the category's products with their weight, price and an Add button that stamps the line; the right page shows the photo of the dish you point at.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24",
+          "shop": "1.0.8"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "menu-book/thumb.svg",
+      "icon": "menu-book/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 3h6v1h1v-1h7v11h-7v-1h-1v1h-6zM2 4v9h5v-9zM9 4v9h5v-9zM3 6h3v1h-3zM3 8h3v1h-3zM3 10h3v1h-3zM10 6h3v4h-3z\"/></svg>",
+      "payload": "menu-book/menu-book.zip",
+      "sha256": "67433d3e3253b4d31b9a9ce6239b2b1c18ca40c0ca42d8993ac7ea03e1681e23",
+      "bytes": 19886
+    },
     "photo-prints": {
       "slug": "photo-prints",
       "title": "Photo Prints",
@@ -477,7 +499,7 @@
       "title": "Weigh Scale",
       "description": "Shop products as buttons beside an old kitchen scale: each tap drops the dish onto the scale, the needle swings to the new weight and the grams and price count up. One button puts the whole pile in the cart.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -491,8 +513,8 @@
       "icon": "weigh-scale/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M3 1h10v1h-10zM7 2h2v2h-2zM2 4h12v10h-12zM4 6h8v6h-8zM7 8h2v3h-2zM9 7h1v1h-1z\"/></svg>",
       "payload": "weigh-scale/weigh-scale.zip",
-      "sha256": "05b8fb81413ee51d1ab79a138269b0a91a3a08ec71c4d048c0d2fe086d95e08b",
-      "bytes": 22521
+      "sha256": "6c21f2f8f63c62353c49e10ad4af94167330877ef4935fa57ad80d23cbc2374b",
+      "bytes": 22808
     },
     "wipe-reveal": {
       "slug": "wipe-reveal",
