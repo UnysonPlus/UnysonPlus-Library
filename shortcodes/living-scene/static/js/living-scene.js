@@ -7,6 +7,8 @@
  *   the water bends it too) → rays of light from above, or glowing water at night → the glint of the surface.
  * What floats on the surface is drawn by a floater module into a 2D canvas above, unbent, and so is what flies (birds,
  * butterflies, fireflies: the flyers slot), with any shadow it casts on the ground or the water.
+ * What falls (rain, snow, petals, leaves, bubbles, or golden dots that gather into a picture: ls-gold, which draws its
+ * dots on a small WebGL canvas of its own over the top layer) is drawn last, in front.
  *
  * Modules (ls-<name>.js) load only when a scene uses them, and register with window.upwLiving.define(name, factory).
  * factory(scene, opts) returns { update(dt), draw(ctx), shadow(ctx) } — every method optional.
@@ -27,7 +29,7 @@
 	};
 
 	var REDUCE = CFG.reducedMotion !== false && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-	var MOD_FILE = { koi: 'koi', lily_pads: 'pads', rain: 'fall', snow: 'fall', petals: 'fall', leaves: 'fall', bubbles: 'fall', shoal: 'sea', turtle: 'sea', jellyfish: 'sea', manta: 'sea', birds: 'air', butterflies: 'air', fireflies: 'air' };
+	var MOD_FILE = { koi: 'koi', lily_pads: 'pads', rain: 'fall', snow: 'fall', petals: 'fall', leaves: 'fall', bubbles: 'fall', shoal: 'sea', turtle: 'sea', jellyfish: 'sea', manta: 'sea', birds: 'air', butterflies: 'air', fireflies: 'air', gold: 'gold' };
 	var MODES = { water: 1, reflection: 2, shimmer: 3, sway: 4, underwater: 5, field: 6 };
 	var MAX_W = 30, MAX_R = 16;
 

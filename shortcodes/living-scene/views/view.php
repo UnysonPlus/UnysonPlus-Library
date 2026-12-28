@@ -47,6 +47,9 @@ $designs = array(
 	// In the air (1.0.6): a flock of birds, butterflies and fireflies; a field that waves in the wind.
 	'sunset_birds' => array( 'image' => 'sunset-lake.webp', 'tint' => '#5a3a2a', 'surface' => 'water', 'line' => 0.52, 'strength' => 0.45, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'none', 'flyers' => 'birds', 'wind' => 0.1 ),
 	'meadow'       => array( 'image' => 'meadow.webp', 'tint' => '#2d6a3a', 'surface' => 'field', 'line' => 0.46, 'strength' => 0.8, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'none', 'flyers' => 'butterflies', 'wind' => 0.3 ),
+	// A picture made of light (1.0.7): golden dots that gather into a face. 'still' is what shows first (and to visitors
+	// who ask for less motion): the face already gathered over the same dark picture.
+	'gold_face'    => array( 'image' => 'gold-dark.webp', 'still' => 'gold-face.webp', 'shape' => 'shape-face.webp', 'tint' => '#3a2a14', 'surface' => 'none', 'line' => 0, 'strength' => 1, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'gold', 'wind' => 0 ),
 	'lily_dusk'    => array( 'image' => 'lily-dusk.webp', 'tint' => '#16304a', 'surface' => 'water', 'line' => 0, 'strength' => 0.7, 'caustics' => false, 'creatures' => 'koi', 'floaters' => 'lily_pads', 'falling' => 'none', 'flyers' => 'fireflies', 'dusk' => 0.6, 'wind' => 0.1 ),
 );
 $design  = $pick( 'design', array_keys( $designs ), 'koi_pond' );
@@ -80,8 +83,11 @@ if ( $pid && wp_attachment_is_image( $pid ) ) {
 	}
 } else {
 	$src = '' !== $url ? $url : $img_dir . $d['image'];
+	// The design's still (its picture with the effect drawn in) shows first; the scene still draws on the plain picture.
+	$own_gold = isset( $atts['gold_picture'] ) && is_array( $atts['gold_picture'] ) && ! empty( $atts['gold_picture']['url'] );
+	$still    = '' === $url && ! empty( $d['still'] ) && ! $own_gold && ( ! isset( $atts['falling'] ) || in_array( $atts['falling'], array( 'design', 'gold' ), true ) ) ? $img_dir . $d['still'] : '';
 	unset( $img_attr['sizes'] );
-	$img_html = '<img src="' . esc_url( $src ) . '"';
+	$img_html = '<img src="' . esc_url( '' !== $still ? $still : $src ) . '"';
 	foreach ( $img_attr as $k => $v ) {
 		$img_html .= ' ' . $k . '="' . esc_attr( $v ) . '"';
 	}
@@ -103,8 +109,20 @@ if ( isset( $atts['koi_picture'] ) && is_array( $atts['koi_picture'] ) ) {
 }
 $floaters  = $pick( 'floaters', array( 'design', 'lily_pads', 'none' ), 'design' );
 $floaters  = 'design' === $floaters ? $d['floaters'] : $floaters;
-$falling   = $pick( 'falling', array( 'design', 'rain', 'snow', 'petals', 'leaves', 'bubbles', 'none' ), 'design' );
+$falling   = $pick( 'falling', array( 'design', 'rain', 'snow', 'petals', 'leaves', 'bubbles', 'gold', 'none' ), 'design' );
 $falling   = 'design' === $falling ? $d['falling'] : $falling;
+// Golden dots: the picture they gather into (your own, else the design's face, else the gold-face design's face).
+$gold_pic = '';
+if ( 'gold' === $falling ) {
+	if ( isset( $atts['gold_picture'] ) && is_array( $atts['gold_picture'] ) ) {
+		$gp_id    = (int) ( $atts['gold_picture']['attachment_id'] ?? 0 );
+		$gold_pic = $gp_id ? (string) wp_get_attachment_image_url( $gp_id, 'large' ) : (string) ( $atts['gold_picture']['url'] ?? '' );
+	}
+	if ( '' === $gold_pic ) {
+		$gold_pic = $img_dir . ( $d['shape'] ?? 'shape-face.webp' );
+	}
+	$gold_pic = esc_url_raw( $gold_pic );
+}
 $flyers    = $pick( 'flying', array( 'design', 'birds', 'butterflies', 'fireflies', 'none' ), 'design' );
 $flyers    = 'design' === $flyers ? ( $d['flyers'] ?? 'none' ) : $flyers;
 $light_k   = $pick( 'evening', array( 'design', 'day', 'dusk', 'night' ), 'design' );
@@ -172,14 +190,26 @@ $config = array(
 		'flowers' => $yes( 'flowers' ),
 		'flower'  => $hex( 'flower_colour', '#f6b8cf' ),
 	),
-	'falling' => 'none' === $falling ? null : array(
+	'falling' => 'none' === $falling ? null : ( 'gold' === $falling ? array(
+		'kind'   => 'gold',
+		'shape'  => $gold_pic,
+		'count'  => $num( 'fall_amount', 1, 0.2, 3 ) * 5,
+		'size'   => $num( 'fall_size', 1, 0.4, 2.5 ),
+		'speed'  => $num( 'fall_speed', 1, 0.2, 3 ),
+		'colour' => $hex( 'fall_colour', '#f2c46b' ),
+		'cycle'  => $pick( 'gold_cycle', array( 'loop', 'once' ), 'loop' ),
+		'read'   => $pick( 'gold_read', array( 'auto', 'light', 'shape' ), 'auto' ),
+		'x'      => $num( 'gold_x', 62, 0, 100 ) / 100,
+		'y'      => $num( 'gold_y', 50, 0, 100 ) / 100,
+		'height' => $num( 'gold_height', 86, 20, 100 ) / 100,
+	) : array(
 		'kind'   => $falling,
 		'amount' => $num( 'fall_amount', 1, 0.2, 3 ),
 		'size'   => $num( 'fall_size', 1, 0.4, 2.5 ),
 		'speed'  => $num( 'fall_speed', 1, 0.2, 3 ),
 		'colour' => $hex( 'fall_colour', '' ),
 		'land'   => $yes( 'fall_land' ),
-	),
+	) ),
 	'flyers'  => 'none' === $flyers ? null : array(
 		'kind'   => $flyers,
 		'count'  => (int) $num( 'fly_count', 5, 1, 12 ),

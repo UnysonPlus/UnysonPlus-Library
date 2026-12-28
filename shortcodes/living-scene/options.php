@@ -48,6 +48,7 @@ $options = array(
 					'sunset_birds' => __( 'Birds over a lake at sunset', 'fw' ),
 					'meadow'       => __( 'Meadow with butterflies', 'fw' ),
 					'lily_dusk'    => __( 'Lily pond at dusk, from above, with fireflies', 'fw' ),
+					'gold_face'    => __( 'A face of gold: golden dots that gather into a face', 'fw' ),
 				),
 			),
 			'image'     => array(
@@ -246,7 +247,7 @@ $options = array(
 			'falling'     => array(
 				'type'    => 'select',
 				'label'   => __( 'Falling', 'fw' ),
-				'desc'    => __( 'Drawn in front of the scene. The pointer pushes snow, petals and leaves aside.', 'fw' ),
+				'desc'    => __( 'Drawn in front of the scene. The pointer pushes snow, petals and leaves aside. Golden dots drift as dust, then gather into the picture set below, hold it and let go.', 'fw' ),
 				'value'   => 'design',
 				'choices' => $design_choice + array(
 					'rain'   => __( 'Rain', 'fw' ),
@@ -254,6 +255,7 @@ $options = array(
 					'petals' => __( 'Petals', 'fw' ),
 					'leaves'  => __( 'Autumn leaves', 'fw' ),
 					'bubbles' => __( 'Bubbles (rising)', 'fw' ),
+					'gold'    => __( 'Golden dots that gather into a picture', 'fw' ),
 					'none'    => __( 'Nothing', 'fw' ),
 				),
 			),
@@ -268,6 +270,34 @@ $options = array(
 				'value' => '',
 			),
 			'fall_land'   => $switch( __( 'Land on the water', 'fw' ), __( 'On a scene with water, petals and leaves land on it with a small ring, float a while and fade.', 'fw' ), 'yes' ),
+			'gold_picture' => array(
+				'type'        => 'upload',
+				'label'       => __( 'Golden dots: the picture they gather into', 'fw' ),
+				'desc'        => __( 'A face, a logo or a shape, best on a see-through or black background. A light picture is drawn by its light (more dots where it is bright, so a face keeps its shading); a dark logo on a see-through background is drawn by its shape. Empty = the design\'s face.', 'fw' ),
+				'images_only' => true,
+			),
+			'gold_cycle'   => array(
+				'type'    => 'select',
+				'label'   => __( 'Golden dots: how they gather', 'fw' ),
+				'value'   => 'loop',
+				'choices' => array(
+					'loop' => __( 'Again and again (drift, gather, hold, let go)', 'fw' ),
+					'once' => __( 'Once, then keep the picture', 'fw' ),
+				),
+			),
+			'gold_read'    => array(
+				'type'    => 'select',
+				'label'   => __( 'Golden dots: read the picture by', 'fw' ),
+				'value'   => 'auto',
+				'choices' => array(
+					'auto'  => __( 'Its look (decided for you)', 'fw' ),
+					'light' => __( 'Its light (photos, faces)', 'fw' ),
+					'shape' => __( 'Its shape (logos, any colour)', 'fw' ),
+				),
+			),
+			'gold_x'       => $slider( __( 'Golden dots: picture across (%)', 'fw' ), __( 'Where the middle of the picture sits. On a narrow scene (a phone) it is centred.', 'fw' ), 62, 0, 100, 1 ),
+			'gold_y'       => $slider( __( 'Golden dots: picture down (%)', 'fw' ), '', 50, 0, 100, 1 ),
+			'gold_height'  => $slider( __( 'Golden dots: picture height (% of the scene)', 'fw' ), '', 86, 20, 100, 1 ),
 		),
 	),
 	'tab_flying'   => array(
