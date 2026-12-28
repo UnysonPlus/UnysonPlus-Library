@@ -5,7 +5,8 @@
  *   picture (cover-fitted to a focal point) → surface (water waves + pointer ripples bend it) → shadows of what swims
  *   and floats → light (caustics) → what swims (drawn by a creature module into a 2D canvas, sampled as a texture so
  *   the water bends it too) → rays of light from above, or glowing water at night → the glint of the surface.
- * What floats on the surface is drawn by a floater module into a 2D canvas above, unbent.
+ * What floats on the surface is drawn by a floater module into a 2D canvas above, unbent, and so is what flies (birds,
+ * butterflies, fireflies: the flyers slot), with any shadow it casts on the ground or the water.
  *
  * Modules (ls-<name>.js) load only when a scene uses them, and register with window.upwLiving.define(name, factory).
  * factory(scene, opts) returns { update(dt), draw(ctx), shadow(ctx) } — every method optional.
@@ -26,8 +27,8 @@
 	};
 
 	var REDUCE = CFG.reducedMotion !== false && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-	var MOD_FILE = { koi: 'koi', lily_pads: 'pads', rain: 'fall', snow: 'fall', petals: 'fall', leaves: 'fall', bubbles: 'fall', shoal: 'sea', turtle: 'sea', jellyfish: 'sea', manta: 'sea' };
-	var MODES = { water: 1, reflection: 2, shimmer: 3, sway: 4, underwater: 5 };
+	var MOD_FILE = { koi: 'koi', lily_pads: 'pads', rain: 'fall', snow: 'fall', petals: 'fall', leaves: 'fall', bubbles: 'fall', shoal: 'sea', turtle: 'sea', jellyfish: 'sea', manta: 'sea', birds: 'air', butterflies: 'air', fireflies: 'air' };
+	var MODES = { water: 1, reflection: 2, shimmer: 3, sway: 4, underwater: 5, field: 6 };
 	var MAX_W = 30, MAX_R = 16;
 
 	function loadMod(kind, cb) {
@@ -82,7 +83,7 @@
 		'#endif',
 		'uniform sampler2D uImg,uUnder,uShadow,uShadow2;',
 		'uniform vec2 uRes,uImgS,uFocus,uPar,uShadowOff;',
-		'uniform float uTime,uNW,uDisp,uCaus,uCausScale,uShade,uUnit,uHasUnder,uSpec,uNR,uMode,uLine,uRY,uWind,uTintK,uPremul,uRays,uGlow,uShore;',
+		'uniform float uTime,uNW,uDisp,uCaus,uCausScale,uShade,uUnit,uHasUnder,uSpec,uNR,uMode,uLine,uRY,uWind,uTintK,uPremul,uRays,uGlow,uShore,uDusk;',
 		'uniform vec3 uTint,uGlowC;',
 		'uniform vec4 uW[' + MAX_W + '];',
 		'uniform vec4 uR[' + MAX_R + '];',
@@ -146,13 +147,13 @@
 		'    float a=sin(q.y*9.-uTime*5.+sin(q.x*3.1+uTime*1.3)*1.7)*sin(q.x*6.3-uTime*2.2+q.y*2.);',
 		'    float b=sin(q.y*13.-uTime*6.4+q.x*4.);',
 		'    off=vec2(a,b*.3)*uDisp*.35*w/uRes;',
-		'  } else if(uMode>3.5&&uMode<4.5){',
+		'  } else if((uMode>3.5&&uMode<4.5)||uMode>5.5){',
 		// Wind sway: what grows from the line bends more the higher it is; slow gusts and a quick flutter of leaves.
-		'    float h=uLine>0.?clamp((c0.y-ln)/max(1.-ln,.05),0.,1.):c0.y; float w=smoothstep(0.,.55,h);',
+		'    float h=uMode>5.5?clamp((ln-c0.y)/max(ln,.05),0.,1.):(uLine>0.?clamp((c0.y-ln)/max(1.-ln,.05),0.,1.):c0.y); float w=smoothstep(0.,.55,h);',
 		'    float gust=sin(uTime*.55)*.55+sin(uTime*1.37+c0.x*2.)*.3+sin(uTime*2.9+c0.y*9.+c0.x*5.)*.12;',
 		'    vec2 q=px/uUnit; float fl=sin(uTime*5.3+q.x*11.+q.y*7.)*sin(uTime*3.1-q.y*13.+q.x*5.)*.1;',
 		'    off=vec2(gust*(.5+abs(uWind))*sign(uWind+.001)+fl, gust*.1+fl*.6)*uDisp*1.2*w/uRes;',
-		'  } else if(uMode>4.5){',
+		'  } else if(uMode>4.5&&uMode<5.5){',
 		// Under water: everything sways slowly, as seen through moving water.
 		'    vec2 q=px/uUnit;',
 		'    float a=sin(q.y*1.7+uTime*.9+sin(q.x*1.3+uTime*.6)*1.2);',
@@ -179,7 +180,7 @@
 		'  if(uHasUnder>0.){',
 		'    vec2 uu=uv+off*.55+uPar*.45; vec4 u=texture2D(uUnder,clamp(uu,0.,1.));',
 		'    u.a*=step(0.,uu.x)*step(uu.x,1.)*step(0.,uu.y)*step(uu.y,1.);',
-		'    col=uPremul>.5?col*(1.-u.a)+u.rgb:mix(col,u.rgb,u.a);',
+		'    u.rgb*=1.-uDusk; col=uPremul>.5?col*(1.-u.a)+u.rgb:mix(col,u.rgb,u.a);',
 		'  }',
 		// Rays of light from above, through the water: slow bands fanning out from a point over the top.
 		'  if(uRays>0.){',
@@ -236,6 +237,7 @@
 		this.floaters = null;
 		this.movers = null;
 		this.falling = null;
+		this.flyers = null;
 		var sf = cfg.surface;
 		this.mode = sf ? (MODES[sf.kind] || 1) : 0;
 		this.wet = this.mode === 1 || this.mode === 2;
@@ -279,7 +281,7 @@
 		gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
 
 		var U = {};
-		['uImg', 'uUnder', 'uShadow', 'uRes', 'uImgS', 'uFocus', 'uPar', 'uShadowOff', 'uTime', 'uNW', 'uDisp', 'uCaus', 'uCausScale', 'uShade', 'uUnit', 'uHasUnder', 'uSpec', 'uNR', 'uMode', 'uLine', 'uRY', 'uWind', 'uTintK', 'uPremul', 'uShadow2', 'uTint', 'uW', 'uR', 'uRays', 'uGlow', 'uShore', 'uGlowC'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+		['uImg', 'uUnder', 'uShadow', 'uRes', 'uImgS', 'uFocus', 'uPar', 'uShadowOff', 'uTime', 'uNW', 'uDisp', 'uCaus', 'uCausScale', 'uShade', 'uUnit', 'uHasUnder', 'uSpec', 'uNR', 'uMode', 'uLine', 'uRY', 'uWind', 'uTintK', 'uPremul', 'uShadow2', 'uTint', 'uW', 'uR', 'uRays', 'uGlow', 'uShore', 'uGlowC', 'uDusk'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 		this.gl = gl; this.U = U; this.canvas = gl_c;
 		this.tImg = tex(gl, 0); this.tUnder = tex(gl, 1); this.tShadow = tex(gl, 2); this.tNone = tex(gl, 3);
 		gl.uniform1i(U.uImg, 0); gl.uniform1i(U.uUnder, 1); gl.uniform1i(U.uShadow, 2); gl.uniform1i(U.uShadow2, 3);
@@ -336,7 +338,7 @@
 		pic.onerror = function () { root.classList.add('is-living-still'); waiting = -1; };
 		pic.src = cfg.image;
 
-		[['movers', cfg.movers], ['floaters', cfg.floaters], ['falling', cfg.falling]].forEach(function (pair) {
+		[['movers', cfg.movers], ['floaters', cfg.floaters], ['falling', cfg.falling], ['flyers', cfg.flyers]].forEach(function (pair) {
 			if (!pair[1] || !pair[1].kind) { return; }
 			waiting++;
 			loadMod(pair[1].kind, function (factory) {
@@ -395,6 +397,7 @@
 		if (this.movers && this.movers.resize) { this.movers.resize(); }
 		if (this.floaters && this.floaters.resize) { this.floaters.resize(); }
 		if (this.falling && this.falling.resize) { this.falling.resize(); }
+		if (this.flyers && this.flyers.resize) { this.flyers.resize(); }
 	};
 
 	// The waves: their directions spread round the circle, lengths from a fifth of the scene to a twelfth.
@@ -544,6 +547,7 @@
 			if (this.movers && this.movers.update) { this.movers.update(dt); }
 			if (this.floaters && this.floaters.update) { this.floaters.update(dt); }
 			if (this.falling && this.falling.update) { this.falling.update(dt); }
+			if (this.flyers && this.flyers.update) { this.flyers.update(dt); }
 		}
 		this.drawnOnce = true;
 		this.pebbles.length = 0;
@@ -579,6 +583,13 @@
 		if (this.floaters) {
 			if (this.floaters.shadow) { this.floaters.shadow(sc); }
 			if (this.floaters.draw) { this.floaters.draw(tc); }
+			// In the evening light what floats is darker too (what flies, drawn next, keeps its own light).
+			if (cfg.dusk) { tc.save(); tc.setTransform(1, 0, 0, 1, 0, 0); tc.globalCompositeOperation = 'source-atop'; tc.fillStyle = 'rgba(8,16,30,' + cfg.dusk + ')'; tc.fillRect(0, 0, cw, ch); tc.restore(); }
+		}
+		// What flies is drawn in front, under anything falling; its shadow falls on the ground or the water.
+		if (this.flyers) {
+			if (this.flyers.shadow) { this.flyers.shadow(sc); }
+			if (this.flyers.draw) { this.flyers.draw(tc); }
 		}
 		if (this.falling && this.falling.draw) { this.falling.draw(tc); }
 		if (glMovers) {
@@ -633,6 +644,7 @@
 		gl.uniform1f(U.uShore, glow && glow.shore ? glow.shore : 1);
 		gl.uniform3f(U.uGlowC, gc[0], gc[1], gc[2]);
 		gl.uniform1f(U.uMode, this.mode);
+		gl.uniform1f(U.uDusk, cfg.dusk || 0);
 		gl.uniform1f(U.uPremul, premul);
 		gl.uniform1f(U.uLine, s && s.line ? s.line : 0);
 		gl.uniform1f(U.uRY, this.mode === 2 ? 2.6 : 1);

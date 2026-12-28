@@ -44,6 +44,10 @@ $designs = array(
 	'sea_jelly'    => array( 'image' => 'sea-deep.webp', 'tint' => '#0d3550', 'surface' => 'underwater', 'line' => 0, 'strength' => 0.8, 'caustics' => false, 'rays' => true, 'creatures' => 'jellyfish', 'floaters' => 'none', 'falling' => 'none', 'wind' => 0 ),
 	'sea_manta'    => array( 'image' => 'sea-open.webp', 'tint' => '#1a6b6b', 'surface' => 'underwater', 'line' => 0, 'strength' => 1, 'caustics' => false, 'rays' => true, 'creatures' => 'manta', 'floaters' => 'none', 'falling' => 'bubbles', 'wind' => -0.15 ),
 	'night_shore'  => array( 'image' => 'night-shore.webp', 'tint' => '#0f3a44', 'surface' => 'water', 'line' => 0.62, 'strength' => 0.5, 'caustics' => false, 'glow' => true, 'shore' => 0.8, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'none', 'wind' => 0 ),
+	// In the air (1.0.6): a flock of birds, butterflies and fireflies; a field that waves in the wind.
+	'sunset_birds' => array( 'image' => 'sunset-lake.webp', 'tint' => '#5a3a2a', 'surface' => 'water', 'line' => 0.52, 'strength' => 0.45, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'none', 'flyers' => 'birds', 'wind' => 0.1 ),
+	'meadow'       => array( 'image' => 'meadow.webp', 'tint' => '#2d6a3a', 'surface' => 'field', 'line' => 0.46, 'strength' => 0.8, 'caustics' => false, 'creatures' => 'none', 'floaters' => 'none', 'falling' => 'none', 'flyers' => 'butterflies', 'wind' => 0.3 ),
+	'lily_dusk'    => array( 'image' => 'lily-dusk.webp', 'tint' => '#16304a', 'surface' => 'water', 'line' => 0, 'strength' => 0.7, 'caustics' => false, 'creatures' => 'koi', 'floaters' => 'lily_pads', 'falling' => 'none', 'flyers' => 'fireflies', 'dusk' => 0.6, 'wind' => 0.1 ),
 );
 $design  = $pick( 'design', array_keys( $designs ), 'koi_pond' );
 $d       = $designs[ $design ];
@@ -101,10 +105,14 @@ $floaters  = $pick( 'floaters', array( 'design', 'lily_pads', 'none' ), 'design'
 $floaters  = 'design' === $floaters ? $d['floaters'] : $floaters;
 $falling   = $pick( 'falling', array( 'design', 'rain', 'snow', 'petals', 'leaves', 'bubbles', 'none' ), 'design' );
 $falling   = 'design' === $falling ? $d['falling'] : $falling;
+$flyers    = $pick( 'flying', array( 'design', 'birds', 'butterflies', 'fireflies', 'none' ), 'design' );
+$flyers    = 'design' === $flyers ? ( $d['flyers'] ?? 'none' ) : $flyers;
+$light_k   = $pick( 'evening', array( 'design', 'day', 'dusk', 'night' ), 'design' );
+$dusk      = 'design' === $light_k ? (float) ( $d['dusk'] ?? 0 ) : array( 'day' => 0, 'dusk' => 0.5, 'night' => 0.7 )[ $light_k ];
 
 // The surface. Pages saved before 1.0.2 have a Yes/No "water" switch instead.
 if ( isset( $atts['surface'] ) ) {
-	$surface = $pick( 'surface', array( 'design', 'water', 'reflection', 'shimmer', 'sway', 'underwater', 'none' ), 'design' );
+	$surface = $pick( 'surface', array( 'design', 'water', 'reflection', 'shimmer', 'sway', 'underwater', 'field', 'none' ), 'design' );
 } else {
 	$surface = ( isset( $atts['water'] ) && 'no' === $atts['water'] ) ? 'none' : 'design';
 }
@@ -145,6 +153,7 @@ $config = array(
 		'shore'  => $shore,
 	) : null,
 	'tint'    => $hex( 'tint', $d['tint'] ),
+	'dusk'    => $dusk,
 	'movers'  => 'none' === $creatures ? null : array(
 		'kind'    => $creatures,
 		'count'   => (int) $num( 'count', 5, 1, 12 ),
@@ -170,6 +179,13 @@ $config = array(
 		'speed'  => $num( 'fall_speed', 1, 0.2, 3 ),
 		'colour' => $hex( 'fall_colour', '' ),
 		'land'   => $yes( 'fall_land' ),
+	),
+	'flyers'  => 'none' === $flyers ? null : array(
+		'kind'   => $flyers,
+		'count'  => (int) $num( 'fly_count', 5, 1, 12 ),
+		'size'   => $num( 'fly_size', 1, 0.4, 2.5 ),
+		'speed'  => $num( 'fly_speed', 1, 0.2, 3 ),
+		'colour' => $hex( 'fly_colour', '' ),
 	),
 	'pointer' => array(
 		'ripples'  => $yes( 'ripples' ),

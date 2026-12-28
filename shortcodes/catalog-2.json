@@ -152,6 +152,27 @@
       "sha256": "a0bebfb27719608574e021fd046b60817929543f7dbd09ffef3801655051f4ff",
       "bytes": 22695
     },
+    "light-sweep": {
+      "slug": "light-sweep",
+      "title": "Light Sweep",
+      "description": "A full-screen before-and-after hero: a tilted bar of light sweeps across the picture as the page loads, and scrolling carries it the rest of the way, leaving the after picture behind it. With your heading, words and two buttons over it, corner labels and an optional readout.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "light-sweep/thumb.svg",
+      "icon": "light-sweep/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM9 3h2v3h-2zM8 6h2v3h-2zM7 9h2v4h-2zM3 4h1v1h-1zM5 4h1v1h-1zM4 6h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM4 10h1v1h-1zM3 12h1v1h-1z\"/></svg>",
+      "payload": "light-sweep/light-sweep.zip",
+      "sha256": "9d3b11f9480aa859c220fbaceba51e4c57cd4e5ea0672659aa7e048b022a31cf",
+      "bytes": 16734
+    },
     "line-stop": {
       "slug": "line-stop",
       "title": "Line Stop",
@@ -200,7 +221,7 @@
       "title": "Living Scene",
       "description": "A photo that comes alive: a koi pond, autumn leaves on a pond, cherry blossom over a lake that mirrors it, a rainy neon street, a snowy cabin, a tree swaying on a hill, and under the sea: a shoal of fish, a turtle, jellyfish, manta rays and a night shore with glowing waves. Creatures that dart away from the pointer.",
       "category": "Animation Engine",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -213,8 +234,8 @@
       "icon": "living-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M58 150c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M58 190c24-18 48-18 72 0s48 18 72 0\"/><path d=\"M84 92c14-22 48-30 72-12l20-16v40l-20-14c-24 18-58 10-72-12z\"/><circle cx=\"104\" cy=\"88\" r=\"3\" fill=\"#ffffff\"/></svg>",
       "payload": "living-scene/living-scene.zip",
-      "sha256": "1627fdcafe3566abf4a696e04487af0ea072bd309d6c967a3d5f159d79dd8268",
-      "bytes": 1780337
+      "sha256": "bf32b6d714a286b91274f6cc4e9906509908a883309608ce3d6ac4658f341611",
+      "bytes": 2308542
     },
     "load-up-scene": {
       "slug": "load-up-scene",
@@ -557,27 +578,6 @@
       "payload": "xray-hover/xray-hover.zip",
       "sha256": "d4b5b32b52407d1d6b3ca459cb47a563e4780a76c3c869c2c7f07b49a5b7667b",
       "bytes": 13851
-    },
-    "light-sweep": {
-      "slug": "light-sweep",
-      "title": "Light Sweep",
-      "description": "A full-screen before-and-after hero: a tilted bar of light sweeps across the picture as the page loads, and scrolling carries it the rest of the way, leaving the after picture behind it. With your heading, words and two buttons over it, corner labels and an optional readout.",
-      "category": "Animation Engine",
-      "version": "1.0.0",
-      "min_core": "",
-      "requires": {
-        "extensions": {
-          "animation-engine": "1.6.24"
-        }
-      },
-      "tab": "Animation Engine",
-      "author": "UnysonPlus",
-      "thumb": "light-sweep/thumb.svg",
-      "icon": "light-sweep/static/img/page_builder.svg",
-      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM9 3h2v3h-2zM8 6h2v3h-2zM7 9h2v4h-2zM3 4h1v1h-1zM5 4h1v1h-1zM4 6h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM4 10h1v1h-1zM3 12h1v1h-1z\"/></svg>",
-      "payload": "light-sweep/light-sweep.zip",
-      "sha256": "9d3b11f9480aa859c220fbaceba51e4c57cd4e5ea0672659aa7e048b022a31cf",
-      "bytes": 16734
     }
   }
 }

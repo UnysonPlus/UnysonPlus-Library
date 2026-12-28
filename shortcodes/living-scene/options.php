@@ -45,6 +45,9 @@ $options = array(
 					'sea_jelly'    => __( 'Under water: jellyfish', 'fw' ),
 					'sea_manta'    => __( 'Under water: manta rays', 'fw' ),
 					'night_shore'  => __( 'Night shore with glowing waves', 'fw' ),
+					'sunset_birds' => __( 'Birds over a lake at sunset', 'fw' ),
+					'meadow'       => __( 'Meadow with butterflies', 'fw' ),
+					'lily_dusk'    => __( 'Lily pond at dusk, from above, with fireflies', 'fw' ),
 				),
 			),
 			'image'     => array(
@@ -91,7 +94,7 @@ $options = array(
 			'surface'       => array(
 				'type'    => 'select',
 				'label'   => __( 'Surface', 'fw' ),
-				'desc'    => __( 'Water = slow waves bend the picture, as if seen through the surface (below the line, if there is one). Reflection = below the line, the picture above it mirrored as a rippling lake. Heat shimmer = the air wavers, most near the bottom. Wind sway = what grows above the line (a tree, grass) bends in the wind, more the higher it is. Under water = the whole picture sways slowly, as seen through the sea.', 'fw' ),
+				'desc'    => __( 'Water = slow waves bend the picture, as if seen through the surface (below the line, if there is one). Reflection = below the line, the picture above it mirrored as a rippling lake. Heat shimmer = the air wavers, most near the bottom. Wind sway = what grows above the line (a tree, grass) bends in the wind, more the higher it is. Under water = the whole picture sways slowly, as seen through the sea. Field = what grows below the line (grass, flowers) waves in the wind, more the nearer it is.', 'fw' ),
 				'value'   => 'design',
 				'choices' => $design_choice + array(
 					'water'      => __( 'Water', 'fw' ),
@@ -99,6 +102,7 @@ $options = array(
 					'shimmer'    => __( 'Heat shimmer', 'fw' ),
 					'sway'       => __( 'Wind sway', 'fw' ),
 					'underwater' => __( 'Under water', 'fw' ),
+					'field'      => __( 'Field in the wind', 'fw' ),
 					'none'       => __( 'None', 'fw' ),
 				),
 			),
@@ -264,6 +268,44 @@ $options = array(
 				'value' => '',
 			),
 			'fall_land'   => $switch( __( 'Land on the water', 'fw' ), __( 'On a scene with water, petals and leaves land on it with a small ring, float a while and fade.', 'fw' ), 'yes' ),
+		),
+	),
+	'tab_flying'   => array(
+		'type'    => 'tab',
+		'title'   => __( 'Flying', 'fw' ),
+		'options' => array(
+			'flying'     => array(
+				'type'    => 'select',
+				'label'   => __( 'Flying', 'fw' ),
+				'desc'    => __( 'Drawn in front of the scene, with whatever swims or floats. Birds keep above the surface line; butterflies settle on the field below it now and then.', 'fw' ),
+				'value'   => 'design',
+				'choices' => $design_choice + array(
+					'birds'       => __( 'A flock of birds', 'fw' ),
+					'butterflies' => __( 'Butterflies', 'fw' ),
+					'fireflies'   => __( 'Fireflies', 'fw' ),
+					'none'        => __( 'Nothing', 'fw' ),
+				),
+			),
+			'evening'    => array(
+				'type'    => 'select',
+				'label'   => __( 'Evening light', 'fw' ),
+				'desc'    => __( 'Darkens what swims and floats, for a scene at dusk or at night, while what flies keeps its light (fireflies glow). Use it with a dark picture.', 'fw' ),
+				'value'   => 'design',
+				'choices' => $design_choice + array(
+					'day'   => __( 'Day (as drawn)', 'fw' ),
+					'dusk'  => __( 'Dusk', 'fw' ),
+					'night' => __( 'Night', 'fw' ),
+				),
+			),
+			'fly_count'  => $slider( __( 'How many', 'fw' ), __( '5 = the usual number (about 46 birds, 7 butterflies, 34 fireflies). Phones show about 60% as many birds and fireflies.', 'fw' ), 5, 1, 12, 1 ),
+			'fly_size'   => $slider( __( 'Size', 'fw' ), '', 1, 0.4, 2.5, 0.05 ),
+			'fly_speed'  => $slider( __( 'Speed', 'fw' ), '', 1, 0.2, 3, 0.05 ),
+			'fly_colour' => array(
+				'type'  => 'color-picker',
+				'label' => __( 'Colour', 'fw' ),
+				'desc'  => __( 'Of the birds, the butterflies\' wings or the fireflies\' light. Empty = their own (dark birds, butterflies in mixed colours, yellow-green lights).', 'fw' ),
+				'value' => '',
+			),
 		),
 	),
 	'tab_pointer'  => array(
