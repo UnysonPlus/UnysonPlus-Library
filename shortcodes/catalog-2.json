@@ -406,6 +406,27 @@
       "sha256": "ba161763b9595b9fee1a8ba3307c6abfbbb520c3ff42d32836ff9202847e0594",
       "bytes": 29192
     },
+    "product-stage": {
+      "slug": "product-stage",
+      "title": "Product Stage",
+      "description": "A first screen for a product line: one big cut-out product on a stage, a huge faint word sliding behind it, and a pick for each product. Picking one swaps the product, the backdrop colour, the word, the words and price, and the garnish floating round it. Works with the Shop: the button adds the product to the cart.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "product-stage/thumb.svg",
+      "icon": "product-stage/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M6 1h2v2h-2zM5 3h4v10h-4zM6 6h2v2h-2zM1 13h11v1h-11zM12 2h3v3h-3zM12 6h3v3h-3zM12 10h3v3h-3zM13 3h1v1h-1zM2 5h1v1h-1zM10 4h1v1h-1zM2 9h1v1h-1z\"/></svg>",
+      "payload": "product-stage/product-stage.zip",
+      "sha256": "a73563faa33b5f08c1b4433a773cca010b178ffeac606e11c9728e210ae58625",
+      "bytes": 29799
+    },
     "scroll-counter": {
       "slug": "scroll-counter",
       "title": "Scroll Counter",
