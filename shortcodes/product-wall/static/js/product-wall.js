@@ -65,6 +65,10 @@
 		document.body.appendChild(this.stage);
 		if (this.still) { this.stage.classList.add('is-pwl-still'); }
 		this.box = this.stage.querySelector('.sc-pwall__box');
+		// The two pictures that crossfade up close are made here, not printed empty (an <img> with no source).
+		if (!this.box.querySelector('img')) {
+			for (var k = 0; k < 2; k++) { var im = document.createElement('img'); im.className = 'sc-pwall__im' + (k ? ' is-out' : ''); im.alt = ''; im.decoding = 'async'; this.box.appendChild(im); }
+		}
 		this.ims = [].slice.call(this.box.querySelectorAll('img'));
 		this.panel = this.stage.querySelector('.sc-pwall__panel');
 		this.q = function (s) { return self.stage.querySelector(s); };
@@ -135,6 +139,8 @@
 			return { x: f.w * 0.5 - b.w * s * 0.5, y: f.h * 0.29 - b.h * s * 0.5, w: b.w * s, h: b.h * s };
 		}
 		b = cover(0, 0, f.w, f.h, R); s = d.zoom || 1.06;
+		// Off centre, the picture still reaches both edges of the screen (no strip beside it).
+		s = Math.max(s, Math.min(s * 1.3, Math.max(2 * Math.max(d.x, 1 - d.x) * f.w / b.w, 2 * Math.max(d.y, 1 - d.y) * f.h / b.h)));
 		return { x: f.w * d.x - b.w * s * 0.5, y: f.h * d.y - b.h * s * 0.5, w: b.w * s, h: b.h * s };
 	};
 	Wall.prototype.fromTile = function (i, f) {

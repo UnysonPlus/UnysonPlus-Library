@@ -58,6 +58,9 @@ html.sc-pwall-locked, html.sc-pwall-locked body { overflow: hidden; }
 
 .sc-pwall__panel { position: absolute; z-index: 2; right: max(32px, calc((100vw - 1280px) / 2 + 32px)); top: 50%; transform: translateY(-50%); width: min(380px, 34vw); max-height: calc(100% - 140px); overflow: auto; display: grid; gap: 18px; scrollbar-width: thin; }
 .sc-pwall__stage--boxed .sc-pwall__panel { background: var(--pwl-panel); padding: 30px; border-radius: 6px; }
+.sc-pwall__stage--left .sc-pwall__panel { right: auto; left: max(32px, calc((100vw - 1280px) / 2 + 32px)); }
+.sc-pwall__stage--left .sc-pwall__shade { background: linear-gradient(0deg, rgba(5, 5, 6, .85), rgba(5, 5, 6, 0) 16%), linear-gradient(270deg, rgba(5, 5, 6, 0) 45%, rgba(5, 5, 6, .7) 68%, rgba(5, 5, 6, .88)); }
+.sc-pwall__stage--left.sc-pwall__stage--boxed .sc-pwall__shade { background: linear-gradient(0deg, rgba(5, 5, 6, .7), rgba(5, 5, 6, 0) 16%); }
 .sc-pwall__panel > * { margin: 0; opacity: 0; transform: translateY(14px); transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1); }
 .sc-pwall__panel > [hidden] { display: none; }
 .sc-pwall__stage.is-ready .sc-pwall__panel > * { opacity: 1; transform: none; }
@@ -130,7 +133,8 @@ html.sc-pwall-locked, html.sc-pwall-locked body { overflow: hidden; }
 	.sc-pwall__tag b { font-size: 12px; letter-spacing: .14em; }
 	.sc-pwall__panel { left: 20px; right: 20px; top: auto; bottom: 92px; transform: none; width: auto; max-height: calc(62% - 40px); gap: 12px; }
 	.sc-pwall__stage--boxed .sc-pwall__panel { padding: 20px; }
-	.sc-pwall__shade, .sc-pwall__stage--boxed .sc-pwall__shade { background: linear-gradient(180deg, rgba(5, 5, 6, 0) 22%, rgba(5, 5, 6, .88) 46%, rgba(5, 5, 6, .96)); }
+	.sc-pwall__stage--left .sc-pwall__panel { left: 20px; right: 20px; }
+	.sc-pwall__shade, .sc-pwall__stage--boxed .sc-pwall__shade, .sc-pwall__stage--left .sc-pwall__shade, .sc-pwall__stage--left.sc-pwall__stage--boxed .sc-pwall__shade { background: linear-gradient(180deg, rgba(5, 5, 6, 0) 22%, rgba(5, 5, 6, .88) 46%, rgba(5, 5, 6, .96)); }
 	.sc-pwall__spec { font-size: 11px; line-height: 1.7; padding-top: 10px; }
 	.sc-pwall__nav { left: 20px; right: 20px; bottom: 22px; }
 	.sc-pwall__count { display: none; }

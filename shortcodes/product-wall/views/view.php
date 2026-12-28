@@ -279,8 +279,8 @@ $arrow     = function ( $d ) {
 	<?php if ( '' !== $hint ) : ?><p class="sc-pwall__hint"><?php echo esc_html( $hint ); ?></p><?php endif; ?>
 
 	<?php if ( ! $editor ) : ?>
-	<div class="sc-pwall__stage<?php echo $yes( 'over_header', 'no' ) ? ' sc-pwall__stage--top' : ''; ?><?php echo '' !== $hue( 'panel_bg' ) ? ' sc-pwall__stage--boxed' : ''; ?>" id="<?php echo esc_attr( $uid ); ?>" role="dialog" aria-modal="true" aria-label="" style="<?php echo esc_attr( $skin ); ?>" hidden>
-		<div class="sc-pwall__box"><img class="sc-pwall__im" alt="" decoding="async"><img class="sc-pwall__im is-out" alt="" decoding="async"></div>
+	<div class="sc-pwall__stage<?php echo $yes( 'over_header', 'no' ) ? ' sc-pwall__stage--top' : ''; ?><?php echo $data['x'] > 0.5 ? ' sc-pwall__stage--left' : ''; ?><?php echo '' !== $hue( 'panel_bg' ) ? ' sc-pwall__stage--boxed' : ''; ?>" id="<?php echo esc_attr( $uid ); ?>" role="dialog" aria-modal="true" aria-label="" style="<?php echo esc_attr( $skin ); ?>" hidden>
+		<div class="sc-pwall__box"></div>
 		<div class="sc-pwall__shade" aria-hidden="true"></div>
 		<div class="sc-pwall__panel">
 			<p class="sc-pwall__kind"></p>
@@ -290,9 +290,9 @@ $arrow     = function ( $d ) {
 			<div class="sc-pwall__opts"></div>
 			<div class="sc-pwall__buy">
 				<button type="button" class="<?php echo esc_attr( implode( ' ', $btn_cls ) ); ?>"><?php echo esc_html( $data['label'] ); ?></button>
-				<a class="btn sc-pwall__see <?php echo esc_attr( '' !== $bs ? $bs : 'sc-pwall__add--plain' ); ?>" href="#" hidden><?php echo esc_html( $data['see'] ); ?></a>
+				<a class="btn sc-pwall__see <?php echo esc_attr( '' !== $bs ? $bs : 'sc-pwall__add--plain' ); ?>" hidden><?php echo esc_html( $data['see'] ); ?></a>
 			</div>
-			<?php if ( '' !== $details ) : ?><a class="sc-pwall__details" href="#"><?php echo esc_html( $details ); ?> <span aria-hidden="true">→</span></a><?php endif; ?>
+			<?php if ( '' !== $details ) : ?><a class="sc-pwall__details"><?php echo esc_html( $details ); ?> <span aria-hidden="true">→</span></a><?php endif; ?>
 			<p class="sc-pwall__note" role="status"></p>
 		</div>
 		<div class="sc-pwall__nav">

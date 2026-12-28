@@ -453,7 +453,7 @@
       "title": "Product Wall",
       "description": "A wall of your Shop products, one picture each, edge to edge. Click one and its picture flies up to fill the screen, with a panel beside it: the name, the price, a short spec, the sizes or colours and Add to cart. Arrows step through the others; Back flies it home into the wall.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -467,8 +467,8 @@
       "icon": "product-wall/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h4v3h-4zM6 2h4v3h-4zM11 2h4v3h-4zM1 6h4v3h-4zM11 6h4v3h-4zM1 10h4v3h-4zM6 10h4v3h-4zM11 10h4v3h-4zM6 6h4v3h-4zM7 7h2v1h-2z\"/></svg>",
       "payload": "product-wall/product-wall.zip",
-      "sha256": "993ccfac4d44b6d34376584efc460643c99d98ba1ce194e9004bcdee48be921d",
-      "bytes": 30533
+      "sha256": "d8dfa17a45b05f9a6968d0465e25ed1f869a7dbd7e9399fb32fc2ae587b88b15",
+      "bytes": 30995
     },
     "scroll-counter": {
       "slug": "scroll-counter",
