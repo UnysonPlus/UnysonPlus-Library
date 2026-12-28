@@ -3,6 +3,28 @@
   "base_url": "https://raw.githubusercontent.com/UnysonPlus/UnysonPlus-Library/master/shortcodes/",
   "generated": "",
   "shortcodes": {
+    "book-shelf": {
+      "slug": "book-shelf",
+      "title": "Book Shelf",
+      "description": "A bookcase of your Shop products: one shelf per category, each book standing turned so its cover and spine show. Hover turns a book face out; + pulls it off the shelf, opens it to its first line and drops it on a pile that is your cart.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24",
+          "shop": "1.0.1"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "book-shelf/thumb.svg",
+      "icon": "book-shelf/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M0 0h16v1h-16zM0 7h16v1h-16zM0 15h16v1h-16zM0 1h1v14h-1zM15 1h1v14h-1z\"/><path d=\"M2 2h2v5h-2zM5 3h2v4h-2zM8 2h1v5h-1zM10 3h3v1h-3zM10 4h1v3h-1zM2 9h1v6h-1zM4 10h2v5h-2zM7 9h2v6h-2zM10 11h2v4h-2zM13 10h1v5h-1z\"/></svg>",
+      "payload": "book-shelf/book-shelf.zip",
+      "sha256": "bf2a9b0ac89602fe7db3b15a82af2c00967510c6e548b80ad78a0046b6e7aa7a",
+      "bytes": 28039
+    },
     "brush-stroke": {
       "slug": "brush-stroke",
       "title": "Brush Stroke",
