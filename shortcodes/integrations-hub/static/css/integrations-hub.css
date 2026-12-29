@@ -1,0 +1,59 @@
+/* Integrations Hub. The stage is a container so tiles and type scale with its width (cqw). */
+.sc-ihub { width: 100%; max-width: var(--ihub-w, 640px); margin-inline: auto; box-sizing: border-box; color: var(--ihub-text, inherit); container-type: inline-size; }
+.sc-ihub__stage { position: relative; aspect-ratio: var(--ihub-ratio, 1 / 1); }
+.sc-ihub--names-always .sc-ihub__stage { margin-bottom: 26px; }
+.sc-ihub__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sc-ihub__lines--ring { display: none; }
+.sc-ihub__line { fill: none; stroke: var(--ihub-line, #cbd5e1); stroke-width: 2; vector-effect: non-scaling-stroke; transition: stroke .25s, stroke-dashoffset .9s cubic-bezier(.4,0,.2,1); }
+.sc-ihub__line.is-lit { stroke: var(--ihub-acc, #2563eb); }
+.sc-ihub__pulse { fill: none; stroke: var(--ihub-acc, #2563eb); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 7 200; stroke-dashoffset: 7; opacity: 0; }
+
+.sc-ihub .sc-ihub__apps { list-style: none; margin: 0; padding: 0; }
+.sc-ihub .sc-ihub__app { position: absolute; left: var(--x); top: var(--y); width: calc(var(--ihub-t, 15) * 1cqw); aspect-ratio: 1; margin: 0; padding: 0; transform: translate(-50%, -50%); transition: opacity .5s calc(var(--i) * 70ms + .15s), transform .6s cubic-bezier(.34,1.56,.64,1) calc(var(--i) * 70ms + .15s); }
+.sc-ihub .sc-ihub__app::before { content: none; }
+.sc-ihub .sc-ihub__tile { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 24%; background: var(--ihub-bg, #fff); box-shadow: 0 6px 18px rgba(15,23,42,.10), 0 0 0 1px rgba(15,23,42,.06); color: inherit; text-decoration: none; transition: transform .25s, box-shadow .25s; }
+.sc-ihub--circle .sc-ihub__tile, .sc-ihub--circle .sc-ihub__me { border-radius: 50%; }
+.sc-ihub--plain .sc-ihub__tile { background: none; box-shadow: none; }
+.sc-ihub .sc-ihub__tile:hover, .sc-ihub .sc-ihub__tile:focus-visible { transform: scale(1.07); box-shadow: 0 10px 26px rgba(15,23,42,.16), 0 0 0 2px var(--ihub-acc, #2563eb); }
+.sc-ihub--plain .sc-ihub__tile:hover, .sc-ihub--plain .sc-ihub__tile:focus-visible { box-shadow: none; }
+.sc-ihub .sc-ihub__tile:focus-visible { outline: none; }
+.sc-ihub__tile img, .sc-ihub__me img { width: 58%; height: 58%; object-fit: contain; display: block; }
+.sc-ihub--plain .sc-ihub__tile img { width: 86%; height: 86%; }
+.sc-ihub__ini { font-weight: 700; font-size: calc(var(--ihub-t, 15) * .32cqw); line-height: 1; letter-spacing: -.02em; color: var(--ihub-text, inherit); }
+.sc-ihub__me .sc-ihub__ini { font-size: calc(var(--ihub-t, 15) * .48cqw); color: var(--ihub-acc, #2563eb); }
+.sc-ihub .sc-ihub__name { position: absolute; left: 50%; top: calc(100% + 8px); transform: translate(-50%, 4px); white-space: nowrap; font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--ihub-text, inherit); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.sc-ihub--names-hover .sc-ihub__name { padding: 4px 9px; border-radius: 999px; background: #0f172a; color: #fff; z-index: 3; }
+.sc-ihub--names-always .sc-ihub__name, .sc-ihub__tile:hover .sc-ihub__name, .sc-ihub__tile:focus-visible .sc-ihub__name { opacity: 1; transform: translate(-50%, 0); }
+.sc-ihub__tile:hover, .sc-ihub__tile:focus-visible { z-index: 2; }
+.sc-ihub--names-always .sc-ihub__name { font-size: 12px; font-weight: 500; opacity: .8; }
+
+.sc-ihub__me { position: absolute; left: 50%; top: 50%; width: calc(var(--ihub-t, 15) * 1.55cqw); aspect-ratio: 1; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; border-radius: 26%; background: var(--ihub-cbg, var(--ihub-bg, #fff)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ihub-acc, #2563eb) 14%, transparent), 0 12px 32px rgba(15,23,42,.16); z-index: 1; }
+.sc-ihub__me::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 2px var(--ihub-acc, #2563eb); opacity: 0; pointer-events: none; }
+
+/* Two sides on a narrow column: the ring instead. */
+@container (max-width: 560px) {
+	.sc-ihub--sides .sc-ihub__stage { aspect-ratio: 1 / 1; }
+	.sc-ihub--sides .sc-ihub__lines--wide { display: none; }
+	.sc-ihub--sides .sc-ihub__lines--ring { display: block; }
+	.sc-ihub--sides .sc-ihub__app { left: var(--rx); top: var(--ry); width: calc(var(--ihub-rt, 15) * 1cqw); }
+	.sc-ihub--sides .sc-ihub__me { width: calc(var(--ihub-rt, 15) * 1.55cqw); }
+	.sc-ihub--sides .sc-ihub__ini { font-size: calc(var(--ihub-rt, 15) * .32cqw); }
+	.sc-ihub--sides .sc-ihub__me .sc-ihub__ini { font-size: calc(var(--ihub-rt, 15) * .48cqw); }
+}
+
+/* Motion (only with the script). */
+.sc-ihub--enter.is-js:not(.is-in) .sc-ihub__app { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
+.sc-ihub--enter.is-js .sc-ihub__line { stroke-dasharray: 100 100; stroke-dashoffset: -100; }
+.sc-ihub--enter.is-js.is-in .sc-ihub__line { stroke-dashoffset: 0; }
+.sc-ihub--pulses-loop.is-on .sc-ihub__pulse { animation: ihub-run 2.6s linear var(--d, 0s) infinite; }
+.sc-ihub--pulses-once.is-on .sc-ihub__pulse { animation: ihub-run 2.6s linear calc(var(--d, 0s) * .4 + .9s) 1; }
+.sc-ihub--pulses-loop.is-on .sc-ihub__me::after { animation: ihub-ring 2.6s ease-out 1.2s infinite; }
+.sc-ihub.is-paused .sc-ihub__pulse, .sc-ihub.is-paused .sc-ihub__me::after { animation-play-state: paused; }
+@keyframes ihub-run { 0% { stroke-dashoffset: 7; opacity: 0; } 6% { opacity: 1; } 52% { opacity: 1; } 58% { stroke-dashoffset: -100; opacity: 0; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+@keyframes ihub-ring { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.45); } }
+@media (prefers-reduced-motion: reduce) {
+	.sc-ihub .sc-ihub__app, .sc-ihub__line { transition: none; }
+	.sc-ihub--enter.is-js:not(.is-in) .sc-ihub__app { opacity: 1; transform: translate(-50%, -50%); }
+	.sc-ihub--enter.is-js .sc-ihub__line { stroke-dashoffset: 0; }
+	.sc-ihub.is-on .sc-ihub__pulse, .sc-ihub.is-on .sc-ihub__me::after { animation: none; }
+}

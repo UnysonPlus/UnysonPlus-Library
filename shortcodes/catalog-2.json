@@ -342,6 +342,27 @@
       "sha256": "a0bebfb27719608574e021fd046b60817929543f7dbd09ffef3801655051f4ff",
       "bytes": 22695
     },
+    "integrations-hub": {
+      "slug": "integrations-hub",
+      "title": "Integrations Hub",
+      "description": "Your logo in the middle and the apps it connects to around it, joined by lines. Small pulses run along the lines when it comes into view; hovering or focusing a logo names it and lights its line. Each logo can link to its own page. One ring, two rings for many apps, or two columns either side that turn into a ring on phones. Card, round or plain tiles; no motion for reduced motion.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "integrations-hub/thumb.svg",
+      "icon": "integrations-hub/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" aria-hidden=\"true\"><path d=\"M8 5.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2.5 1a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm11 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm-11 11a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm11 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z\"/><path d=\"M3.3 3.3l2.9 2.9M12.7 3.3 9.8 6.2M3.3 12.7l2.9-2.9M12.7 12.7 9.8 9.8\" stroke=\"#b3b3b3\" stroke-width=\"1.2\" fill=\"none\"/></svg>",
+      "payload": "integrations-hub/integrations-hub.zip",
+      "sha256": "3c9250d625f39d2ff5257197125eadf0bca943c646d1ce4719bf4dc068a5a614",
+      "bytes": 14394
+    },
     "light-sweep": {
       "slug": "light-sweep",
       "title": "Light Sweep",

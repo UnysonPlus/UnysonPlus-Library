@@ -1,0 +1,13 @@
+{
+  "title": "Integrations Hub",
+  "description": "Your logo in the middle and the apps it connects to around it, joined by lines. Small pulses run along the lines when it comes into view; hovering or focusing a logo names it and lights its line. Each logo can link to its own page. One ring, two rings for many apps, or two columns either side that turn into a ring on phones. Card, round or plain tiles; no motion for reduced motion.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}
