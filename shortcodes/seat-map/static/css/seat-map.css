@@ -9,6 +9,12 @@
 	font-size: 15px;
 	line-height: 1.45;
 }
+/* Themes colour paragraphs and links (".entry-content p", ".entry-content a:not(.btn)…"):
+   the element's own text follows its text colour instead. */
+.sc-seats .sc-seats__count,
+.sc-seats .sc-seats__picked,
+.sc-seats .sc-seats__total,
+.sc-seats .sc-seats__note { color: inherit; }
 .sc-seats--boxed {
 	background: var(--seats-bg);
 	border-radius: 14px;
@@ -44,7 +50,7 @@
 	font-weight: 600;
 	margin-right: 4px;
 }
-.sc-seats .sc-seats__show {
+.sc-seats .sc-seats__shows .sc-seats__show:not(.btn) {
 	display: inline-block;
 	padding: 6px 14px;
 	border-radius: 999px;
@@ -55,8 +61,8 @@
 	opacity: .78;
 	transition: background-color .2s, color .2s, opacity .2s;
 }
-.sc-seats .sc-seats__show:hover { opacity: 1; }
-.sc-seats .sc-seats__show.is-on {
+.sc-seats .sc-seats__shows .sc-seats__show:not(.btn):hover { opacity: 1; }
+.sc-seats .sc-seats__shows .sc-seats__show.is-on:not(.btn) {
 	background: var(--seats-pick);
 	border-color: var(--seats-pick);
 	color: #fff;
@@ -272,7 +278,7 @@
 .sc-seats .sc-seats__note.is-err { color: #c0392b; }
 .sc-seats--boxed .sc-seats__note.is-err { color: inherit; font-weight: 600; }
 .sc-seats .sc-seats__note.is-ok { font-weight: 600; }
-.sc-seats .sc-seats__note a { color: inherit; text-decoration: underline; }
+/* the note sits in the bar */ .sc-seats .sc-seats__bar .sc-seats__note a:not(.btn) { color: inherit; text-decoration: underline; }
 
 @media (max-width: 600px) {
 	.sc-seats__bar { grid-template-columns: 1fr; }
@@ -350,7 +356,7 @@
 	transition: opacity .3s, transform .3s;
 }
 .sc-seats__room.is-seat-view .sc-seats__room-bar { opacity: 1; pointer-events: auto; transform: none; }
-.sc-seats .sc-seats__room-view { margin: 0; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.sc-seats .sc-seats__room .sc-seats__room-view { margin: 0; color: #fff; font-weight: 600; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
 .sc-seats .sc-seats__room-back,
 .sc-seats .sc-seats__room-open {
 	padding: 9px 18px;
@@ -384,9 +390,9 @@
 }
 .sc-seats__room.is-room-closed { height: 140px; background: radial-gradient(ellipse at 50% 120%, #6b2230, #140c10 70%); }
 .sc-seats__room.is-room-closed .sc-seats__room-open { display: block; }
-.sc-seats__room-fail { display: none; position: absolute; inset: 0; margin: 0; padding: 24px; align-items: center; justify-content: center; text-align: center; color: rgba(255, 255, 255, .8); }
+.sc-seats .sc-seats__room .sc-seats__room-fail { display: none; position: absolute; inset: 0; margin: 0; padding: 24px; align-items: center; justify-content: center; text-align: center; color: rgba(255, 255, 255, .8); }
 .sc-seats__room.is-failed { height: 120px; }
-.sc-seats__room.is-failed .sc-seats__room-fail { display: flex; }
+.sc-seats .sc-seats__room.is-failed .sc-seats__room-fail { display: flex; }
 .sc-seats__room.is-failed .sc-seats__room-stage,
 .sc-seats__room.is-failed .sc-seats__room-load { display: none; }
 @media (max-width: 760px) {

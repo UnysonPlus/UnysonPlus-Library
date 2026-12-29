@@ -519,7 +519,7 @@
       "title": "Seat Map",
       "description": "A seating plan for a play, a concert or a screening, drawn from a Shop performance. Visitors see which seats are free, pick theirs on the map or ask for the best seats together, and add them to the cart. Price bands, aisles, wheelchair spaces, restricted views and standing room come from the performance's Seating plan.",
       "category": "Animation Engine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -533,15 +533,15 @@
       "icon": "seat-map/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M3 1h10v2h-10zM1 5h3v3h-3zM5 5h3v3h-3zM9 5h2v3h-2zM12 5h3v3h-3zM1 9h3v3h-3zM5 9h3v3h-3zM12 9h3v3h-3zM9 9h2v3h-2zM9 13h2v2h-2zM5 13h3v2h-3zM1 13h3v2h-3zM12 13h3v2h-3z\"/></svg>",
       "payload": "seat-map/seat-map.zip",
-      "sha256": "787b305e0a48eaebd733d1372109d14b678d5abc73dccc1348feb4a0ff4aa328",
-      "bytes": 206742
+      "sha256": "4dbf33ca4662070f34042debefaaddbddf4e22997116f2aa59e8451d604a518a",
+      "bytes": 206876
     },
     "shade-picker": {
       "slug": "shade-picker",
       "title": "Shade Picker",
       "description": "Show one product photo in every colour it comes in. Visitors pick a shade and the new colour spreads across the photo, with an optional second picture (a close-up, the product in use).",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -555,8 +555,8 @@
       "icon": "shade-picker/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M7 0h2v1h-2zM6 1h4v2h-4zM5 3h6v1h-6zM5 4h2v1h-2zM9 4h2v1h-2zM4 5h2v3h-2zM10 5h2v3h-2zM4 8h8v1h-8zM5 9h6v1h-6zM6 10h4v1h-4zM1 12h3v3h-3zM6 12h3v3h-3zM11 12h3v3h-3z\"/></svg>",
       "payload": "shade-picker/shade-picker.zip",
-      "sha256": "9c8cb0d2722f56d4de0561dd61fb2600369b9a012347e1c30adabb483e40bc73",
-      "bytes": 34299
+      "sha256": "62d8bf2da6917ffa6db126ea86bf74abe999ec420ce4460e617db532d7606bf9",
+      "bytes": 35111
     },
     "sports-court": {
       "slug": "sports-court",
