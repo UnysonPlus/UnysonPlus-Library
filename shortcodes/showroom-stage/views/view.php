@@ -197,10 +197,28 @@ $aria      = $label ? $label : wp_strip_all_tags( $title );
 			?>
 		<figure class="sc-shst__shot<?php echo 0 === $i ? ' is-on' : ''; ?>" id="<?php echo esc_attr( $pid ); ?>" data-i="<?php echo (int) $i; ?>">
 			<?php if ( $r['link'] ) : ?><a class="sc-shst__link" href="<?php echo esc_url( $r['link'] ); ?>"><?php endif; ?>
-			<picture>
-				<?php if ( $r['phone'] ) : ?><source media="(max-width: 820px)" srcset="<?php echo esc_attr( '' !== $r['phone']['set'] ? $r['phone']['set'] : esc_url( $r['phone']['url'] ) ); ?>"<?php echo '' !== $r['phone']['set'] ? ' sizes="' . esc_attr( $sz_phone ) . '"' : ''; ?><?php echo $r['phone']['w'] ? ' width="' . (int) $r['phone']['w'] . '" height="' . (int) $r['phone']['h'] . '"' : ''; ?>><?php endif; ?>
-				<img src="<?php echo esc_url( $r['img']['url'] ); ?>"<?php echo '' !== $r['img']['set'] ? ' srcset="' . esc_attr( $r['img']['set'] ) . '" sizes="' . esc_attr( $sz_img ) . '"' : ''; ?> alt="<?php echo esc_attr( $r['alt'] ); ?>"<?php echo $r['img']['w'] ? ' width="' . (int) $r['img']['w'] . '" height="' . (int) $r['img']['h'] . '"' : ''; ?><?php echo 0 === $i ? ' fetchpriority="high"' : ' loading="lazy"'; ?> decoding="async">
-			</picture>
+			<?php
+			// The first photo loads at once; the others wait in data- attributes until the script needs them (after the
+			// opening, on a pick's hover or focus, or just before the auto-advance), so a phone fetches one photo first.
+			// A <noscript> copy keeps every photo for visitors without the script (the pick links show them by :target).
+			$pic = '<picture>';
+			if ( $r['phone'] ) {
+				$pic .= '<source media="(max-width: 820px)" srcset="' . esc_attr( '' !== $r['phone']['set'] ? $r['phone']['set'] : esc_url( $r['phone']['url'] ) ) . '"'
+					. ( '' !== $r['phone']['set'] ? ' sizes="' . esc_attr( $sz_phone ) . '"' : '' )
+					. ( $r['phone']['w'] ? ' width="' . (int) $r['phone']['w'] . '" height="' . (int) $r['phone']['h'] . '"' : '' ) . '>';
+			}
+			$pic .= '<img src="' . esc_url( $r['img']['url'] ) . '"'
+				. ( '' !== $r['img']['set'] ? ' srcset="' . esc_attr( $r['img']['set'] ) . '" sizes="' . esc_attr( $sz_img ) . '"' : '' )
+				. ' alt="' . esc_attr( $r['alt'] ) . '"'
+				. ( $r['img']['w'] ? ' width="' . (int) $r['img']['w'] . '" height="' . (int) $r['img']['h'] . '"' : '' )
+				. ( 0 === $i ? ' fetchpriority="high"' : ' loading="lazy"' ) . ' decoding="async"></picture>';
+			if ( 0 === $i ) {
+				echo $pic; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part escaped above.
+			} else {
+				$wait = preg_replace( '/ (srcset|src|sizes)="/', ' data-$1="', $pic );
+				echo str_replace( '<picture>', '<picture data-defer>', $wait ) . '<noscript>' . $pic . '</noscript>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			}
+			?>
 			<?php if ( $r['link'] ) : ?></a><?php endif; ?>
 			<?php if ( $r['video'] ) : ?>
 			<video data-src="<?php echo esc_url( $r['video'] ); ?>" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>

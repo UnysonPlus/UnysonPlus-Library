@@ -33,6 +33,25 @@
 			el.classList.add('is-still');
 		}
 
+		// Photos after the first wait in data- attributes (so a phone fetches one photo first); put one in place.
+		function load(i) {
+			var s = shots[(i + shots.length) % shots.length];
+			var pic = s && s.querySelector('picture[data-defer]');
+			if (!pic) {
+				return;
+			}
+			[].forEach.call(pic.querySelectorAll('source, img'), function (m) {
+				['sizes', 'srcset', 'src'].forEach(function (a) {
+					var v = m.getAttribute('data-' + a);
+					if (v !== null) {
+						m.setAttribute(a, v);
+						m.removeAttribute('data-' + a);
+					}
+				});
+			});
+			pic.removeAttribute('data-defer');
+		}
+
 		// Tabs.
 		if (picker) {
 			picker.setAttribute('role', 'tablist');
@@ -45,6 +64,8 @@
 					shot.setAttribute('role', 'tabpanel');
 					shot.setAttribute('aria-labelledby', p.id);
 				}
+				p.addEventListener('pointerenter', function () { load(i); });
+				p.addEventListener('focus', function () { load(i); });
 				p.addEventListener('click', function (e) {
 					e.preventDefault();
 					hold();
@@ -78,6 +99,8 @@
 				return;
 			}
 			started = performance.now();
+			var next = idx + 1;
+			setTimeout(function () { load(next); }, Math.max(0, remain - 1000));
 			tid = setTimeout(function () { show(idx + 1); }, Math.max(0, remain));
 		}
 
@@ -114,6 +137,7 @@
 
 		function show(i) {
 			idx = (i + shots.length) % shots.length;
+			load(idx);
 			remain = T;
 			shots.forEach(function (s, k) {
 				var on = k === idx;
@@ -178,6 +202,8 @@
 		function go() {
 			el.classList.add('is-ready');
 			show(start);
+			// The rest once the stage has opened and the first photo is drawn.
+			setTimeout(function () { shots.forEach(function (s, k) { load(k); }); }, 1700);
 		}
 
 		var doors = el.classList.contains('sc-shst--doors');

@@ -27,6 +27,7 @@
 .sc-shst__shot.is-on { opacity: 1; pointer-events: auto; z-index: 1; }
 .sc-shst:not(.is-ready) .sc-shst__shot:target { opacity: 1; z-index: 2; }
 .sc-shst__shot picture, .sc-shst__link { display: block; position: absolute; inset: 0; }
+.sc-shst__shot picture[data-defer] { display: none; }
 .sc-shst__shot img,
 .sc-shst__shot video {
 	position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
