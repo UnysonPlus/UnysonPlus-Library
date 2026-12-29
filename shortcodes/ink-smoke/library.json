@@ -2,7 +2,7 @@
   "title": "Ink Smoke",
   "description": "Drifting ink that fills the section you drop it in: a fluid simulation that blooms open when the section comes into view, drifts slowly, and swirls where the visitor moves the pointer. Two ink colours, a printed grain, behind or over the content. Pauses off screen, settles into one still frame for reduced motion, and draws nothing where WebGL 2 is missing.",
   "category": "Animation Engine",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "min_core": "",
   "requires": {
     "extensions": {

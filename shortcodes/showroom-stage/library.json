@@ -2,7 +2,7 @@
   "title": "Showroom Stage",
   "description": "A first screen for a showroom: one room photographed with a different product in it each time, shown one at a time and changed from a frosted bar of named picks that moves on by itself until the visitor chooses. A muted clip can play for any pick, the page heading sits over the photo, and the page can open with a count to 100% and two glass doors sliding apart. For cars, boats, furniture, bikes, pianos: anything shown in a room.",
   "category": "Animation Engine",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "min_core": "",
   "requires": {
     "extensions": {

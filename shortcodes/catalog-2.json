@@ -199,7 +199,7 @@
       "title": "Dust to Form",
       "description": "A pinned 3D scroll scene: as the page scrolls, a cloud of pigment flies onto the surfaces of a model and turns to stone, leftover pigment settles as a ribbon of ink on the floor, the solid lit model fades in with soft shadows and fog, and the camera moves in, under up to three captions. A built-in stone colonnade, or your own .glb model. Fewer particles on phones, no swirl for reduced motion, and plain captions without the script.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -212,8 +212,8 @@
       "icon": "dust-form/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 3h12v2h-12zM3 6h2v7h-2zM7 6h2v7h-2zM11 6h2v7h-2zM1 14h14v1h-14z\"/><path d=\"M4 0h1v1h-1zM10 1h1v1h-1zM7 0h1v1h-1zM13 1h1v1h-1zM1 1h1v1h-1z\"/></svg>",
       "payload": "dust-form/dust-form.zip",
-      "sha256": "af61be41b805561191737de652a6cda95ade9a7d50a388aff347940802b8956b",
-      "bytes": 22619
+      "sha256": "3ca25b0e1ec840d575d8618953c948a5076ba72867c9f5a5c7d4862455cf76be",
+      "bytes": 23285
     },
     "explore-scene": {
       "slug": "explore-scene",
@@ -309,7 +309,7 @@
       "title": "Ink Smoke",
       "description": "Drifting ink that fills the section you drop it in: a fluid simulation that blooms open when the section comes into view, drifts slowly, and swirls where the visitor moves the pointer. Two ink colours, a printed grain, behind or over the content. Pauses off screen, settles into one still frame for reduced motion, and draws nothing where WebGL 2 is missing.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -322,8 +322,8 @@
       "icon": "ink-smoke/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" aria-hidden=\"true\"><path d=\"M8.5 1.5c2.6 0 4.3 1.6 4.3 3.6 0 1.5-1.1 2.4-2.3 2.4-.9 0-1.5-.6-1.5-1.3 0-.6.4-1 .9-1 .3 0 .5.1.6.3.1-.9-.7-1.8-2-1.8-1.8 0-3.2 1.5-3.2 3.6 0 2.4 1.9 4.2 4.4 4.2 1.9 0 3.4-.9 4.3-2.3l.9.6c-1.1 1.8-3 2.9-5.3 2.9-3.2 0-5.6-2.3-5.6-5.4 0-3.2 2.3-5.8 5.5-5.8z\"/></svg>",
       "payload": "ink-smoke/ink-smoke.zip",
-      "sha256": "2224dcaf87f5d508258bdaef856156b8f43429ecead07b50e13a3e29c3e93c47",
-      "bytes": 15868
+      "sha256": "c2b9192e74d3912fab1b5e235b75f0cde6930ae1e9a143b1418f2703dc897714",
+      "bytes": 16450
     },
     "instagram": {
       "slug": "instagram",
@@ -579,7 +579,7 @@
       "title": "Product Arc",
       "description": "Shop products on a big turning board: the middle one large, the others smaller towards the sides. Turn it with arrows, a drag or the keys; the panel underneath shows the middle product's options and price and adds it to the cart.",
       "category": "Animation Engine",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -593,8 +593,8 @@
       "icon": "product-arc/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 10h3v3h-3zM6 6h4v4h-4zM11 10h3v3h-3zM1 4h2v1h-2zM13 4h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM5 2h6v1h-6zM6 12h4v1h-4zM7 13h2v1h-2z\"/></svg>",
       "payload": "product-arc/product-arc.zip",
-      "sha256": "ae4e200d1833607a951f4722eb3f8fd60290a7da56a7eb94f32c3b8415c8b0b8",
-      "bytes": 26131
+      "sha256": "d5895ecf470bd03a02ab028ff4fedfd3b6632499327c4f041c6fe966d62d4f32",
+      "bytes": 26136
     },
     "product-builder": {
       "slug": "product-builder",
@@ -731,7 +731,7 @@
       "title": "Showroom Stage",
       "description": "A first screen for a showroom: one room photographed with a different product in it each time, shown one at a time and changed from a frosted bar of named picks that moves on by itself until the visitor chooses. A muted clip can play for any pick, the page heading sits over the photo, and the page can open with a count to 100% and two glass doors sliding apart. For cars, boats, furniture, bikes, pianos: anything shown in a room.",
       "category": "Animation Engine",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -744,8 +744,8 @@
       "icon": "showroom-stage/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 1h14v14h-14zM2 2v8h12v-8zM2 12v2h12v-2z\" fill-rule=\"evenodd\"/><path d=\"M4 8h8v1h-8zM5 6h6v2h-6zM3 12h3v1h-3z\"/></svg>",
       "payload": "showroom-stage/showroom-stage.zip",
-      "sha256": "4111f6e2283f50f247e92465a66c7960a947a6acee5ded9f5a8da0d9f7962e40",
-      "bytes": 22363
+      "sha256": "89e663598cb98e6c4799c7713a668ffb974882d2c8b2ca9a5d85b0cb52929c5f",
+      "bytes": 22370
     },
     "sports-court": {
       "slug": "sports-court",
@@ -860,7 +860,7 @@
       "title": "X-ray Hover",
       "description": "A window follows the pointer over a picture and shows a second picture lined up underneath: the inside of a machine, the frame behind a wall, the sketch under the finished work.",
       "category": "Animation Engine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -873,8 +873,8 @@
       "icon": "xray-hover/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM8 5h3v1h-3zM7 6h1v1h-1zM11 6h1v1h-1zM6 7h1v3h-1zM12 7h1v3h-1zM7 10h1v1h-1zM11 10h1v1h-1zM8 11h3v1h-3zM9 7h1v3h-1zM3 4h2v2h-2zM3 11h2v1h-2z\"/></svg>",
       "payload": "xray-hover/xray-hover.zip",
-      "sha256": "81a97bef4201175fa530f1d19b887353a39541d9ff9614848b126f97aa033eb3",
-      "bytes": 13887
+      "sha256": "7e9e9ce44dd970eac281e19fb6cf97dcd739fca5c37bd027dfb44359aa45da8a",
+      "bytes": 13895
     }
   }
 }

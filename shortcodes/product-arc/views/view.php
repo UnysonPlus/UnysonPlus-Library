@@ -207,7 +207,7 @@ unset( $upw_wrap['class'], $upw_wrap['id'], $upw_wrap['style'] );
 $upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_attr_to_html( $upw_wrap ) : '';
 ?>
 <div class="<?php echo esc_attr( implode( ' ', $classes ) ); ?><?php echo esc_attr( $upw_wcls ); ?>" id="<?php echo esc_attr( '' !== $upw_wid ? $upw_wid : $uid ); ?>" style="<?php echo esc_attr( $upw_wsty . $style ); ?>"<?php echo $upw_wrest; // phpcs:ignore WordPress.Security.EscapeOutput -- built by fw_attr_to_html(). ?> data-parc="<?php echo esc_attr( wp_json_encode( $data ) ); ?>">
-	<div class="sc-parc__board" tabindex="0" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Products. Use the left and right arrow keys to turn the board.', 'fw' ); ?>">
+	<div class="sc-parc__board" role="region" tabindex="0" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Products. Use the left and right arrow keys to turn the board.', 'fw' ); ?>">
 		<?php if ( $yes( 'path' ) ) : ?><i class="sc-parc__path" aria-hidden="true"></i><?php endif; ?>
 		<i class="sc-parc__ball" aria-hidden="true"></i>
 		<ul class="sc-parc__items">

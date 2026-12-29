@@ -61,17 +61,32 @@
 			clr: H + 'uniform sampler2D T;uniform float k;void main(){o=k*texture(T,v);}',
 			show: H + 'uniform sampler2D T;uniform vec3 a,b;uniform float cap,gr;float h(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}void main(){float d=texture(T,v).x;float n=h(floor(gl_FragCoord.xy/1.6));float m=h(floor(gl_FragCoord.xy/5.)+7.);float al=smoothstep(.02,.9,d);al*=mix(1.-gr,1.,n)*mix(1.-gr*.4,1.,m);al=clamp(al*1.02,0.,cap);vec3 col=mix(b,a,smoothstep(.2,1.3,d));o=vec4(col*al,al);}'
 		};
-		var bad = false;
-		function sh(t, s) { var x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { bad = true; } return x; }
-		var vs = sh(gl.VERTEX_SHADER, VS), P = {};
+		// Shaders: linked together, then waited for (in the background where the browser can), so setting up never
+		// holds the page in one long task.
+		var bad = false, par = gl.getExtension('KHR_parallel_shader_compile'), list = [], P = {};
+		function sh(t, src) { var x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; }
+		var vs = sh(gl.VERTEX_SHADER, VS);
 		Object.keys(FS).forEach(function (n) {
 			var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS[n])); gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr);
-			if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { bad = true; }
-			var u = {}, c = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS) || 0;
-			for (var i = 0; i < c; i++) { var nm = gl.getActiveUniform(pr, i).name; u[nm] = gl.getUniformLocation(pr, nm); }
-			P[n] = { p: pr, u: u };
+			list.push([n, pr]);
 		});
-		if (bad) { cv.classList.add('is-off'); return; }
+		function finish() {
+			list.forEach(function (e) {
+				var pr = e[1];
+				if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { bad = true; return; }
+				var u = {}, c = gl.getProgramParameter(pr, gl.ACTIVE_UNIFORMS) || 0;
+				for (var i = 0; i < c; i++) { var nm = gl.getActiveUniform(pr, i).name; u[nm] = gl.getUniformLocation(pr, nm); }
+				P[e[0]] = { p: pr, u: u };
+			});
+			if (bad) { cv.classList.add('is-off'); return; }
+			setTimeout(rest, 0);
+		}
+		(function wait() {
+			if (!par || list.every(function (e) { return gl.getProgramParameter(e[1], par.COMPLETION_STATUS_KHR); })) { setTimeout(finish, 0); }
+			else { setTimeout(wait, 40); }
+		})();
+
+		function rest() {
 		gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
 		gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(0);
 
@@ -174,11 +189,17 @@
 				}
 			}).observe(box);
 		}
+		}
 	}
 
-	function boot(root) {
+	// After the page has loaded and the browser is idle: the ink is decoration, so it never competes with the page.
+	function later(fn) {
+		function go() { if (window.requestIdleCallback) { requestIdleCallback(fn, { timeout: 1200 }); } else { setTimeout(fn, 200); } }
+		if (document.readyState === 'complete') { go(); } else { addEventListener('load', go, { once: true }); }
+	}
+		function boot(root) {
 		var list = (root || document).querySelectorAll('.sc-ink[data-ink]');
-		for (var i = 0; i < list.length; i++) { setup(list[i]); }
+		for (var i = 0; i < list.length; i++) { later(setup.bind(null, list[i])); }
 	}
 	window.UPWInkSmoke = { boot: boot };
 	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { boot(); }); } else { boot(); }

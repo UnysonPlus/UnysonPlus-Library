@@ -168,7 +168,7 @@ $label     = trim( (string) ( $atts['pick_label'] ?? '' ) );
 $brand     = trim( (string) ( $atts['brand'] ?? '' ) );
 $aria      = $label ? $label : wp_strip_all_tags( $title );
 ?>
-<section id="<?php echo esc_attr( ! empty( $atts['id'] ) ? $atts['id'] : $uid ); ?>" class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" style="<?php echo esc_attr( implode( ';', $style ) ); ?>" data-auto="<?php echo $yes( 'auto', 'yes' ) ? '1' : '0'; ?>" aria-roledescription="<?php esc_attr_e( 'showroom', 'fw' ); ?>"<?php echo $aria ? ' aria-label="' . esc_attr( $aria ) . '"' : ''; ?>>
+<section id="<?php echo esc_attr( ! empty( $atts['id'] ) ? $atts['id'] : $uid ); ?>" class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" style="<?php echo esc_attr( implode( ';', $style ) ); ?>" data-auto="<?php echo $yes( 'auto', 'yes' ) ? '1' : '0'; ?>"<?php echo $aria ? ' aria-roledescription="' . esc_attr__( 'showroom', 'fw' ) . '" aria-label="' . esc_attr( $aria ) . '"' : ''; ?>>
 	<?php
 	if ( 'doors' === $opening ) :
 		$mark = $brand;
@@ -239,7 +239,7 @@ $aria      = $label ? $label : wp_strip_all_tags( $title );
 	<?php endif; ?>
 
 	<?php if ( $picker ) : ?>
-	<div class="sc-shst__picker"<?php echo $label ? ' aria-label="' . esc_attr( $label ) . '"' : ''; ?>>
+	<div class="sc-shst__picker" role="group"<?php echo $label ? ' aria-label="' . esc_attr( $label ) . '"' : ''; ?>>
 		<?php foreach ( $rows as $i => $r ) : ?>
 		<a class="sc-shst__pick" href="#<?php echo esc_attr( $uid . '-p' . ( $i + 1 ) ); ?>" data-i="<?php echo (int) $i; ?>"><b><?php echo esc_html( $r['name'] ? $r['name'] : sprintf( /* translators: %d: pick number */ __( 'Pick %d', 'fw' ), $i + 1 ) ); ?></b><?php if ( $r['note'] ) : ?><span><?php echo esc_html( $r['note'] ); ?></span><?php endif; ?><i class="sc-shst__fill" aria-hidden="true"></i></a>
 		<?php endforeach; ?>

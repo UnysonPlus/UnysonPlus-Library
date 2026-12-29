@@ -51,6 +51,8 @@
 	};
 	var SUN = { 'upper-left': [-7, 11, 6], 'upper-right': [7, 11, 6], above: [1, 14, 2], 'front-left': [-8, 6, 11] };
 
+	// the next quiet moment, so each step of setting up is its own short task
+	function later(fn) { if (window.requestIdleCallback) { requestIdleCallback(fn, { timeout: 300 }); } else { setTimeout(fn, 16); } }
 	function fallback(el) { el.classList.remove('is-js', 'is-ready'); }
 
 	function setup(el) {
@@ -60,15 +62,22 @@
 		var cv = el.querySelector('.sc-dust__cv'), stick = el.querySelector('.sc-dust__stick');
 		if (!cv || !stick || !window.IntersectionObserver) { return; }
 		el.classList.add('is-js');
-		var started = false;
-		var near = new IntersectionObserver(function (es) {
-			if (started || !es[es.length - 1].isIntersecting) { return; }
-			started = true; near.disconnect();
+		// three.js is big, so it is fetched only when the section is near AND the visitor has started using the page
+		// (a scroll, tap, click or key) or the section is already on screen: nothing heavy runs while the page loads.
+		var started = false, near = false, seen = false, woke = false, EV = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+		function wake() { woke = true; go(); }
+		function go() {
+			if (started || !near || !(woke || seen)) { return; }
+			started = true; io.disconnect(); io2.disconnect();
+			EV.forEach(function (n) { removeEventListener(n, wake, true); });
 			three().then(function () { return o.model === 'glb' && o.glb && !THREE.GLTFLoader ? load(CFG.gltf) : null; })
-				.then(function () { build(el, o, cv, stick); })
+				.then(function () { later(function () { build(el, o, cv, stick); }); })
 				.catch(function () { fallback(el); });
-		}, { rootMargin: '120% 0px' });
-		near.observe(el);
+		}
+		var io = new IntersectionObserver(function (es) { near = es[es.length - 1].isIntersecting; go(); }, { rootMargin: '120% 0px' });
+		var io2 = new IntersectionObserver(function (es) { var e = es[es.length - 1]; seen = e.isIntersecting && e.intersectionRatio > 0; go(); }, { threshold: [0, 0.01] });
+		EV.forEach(function (n) { addEventListener(n, wake, { capture: true, passive: true }); });
+		io.observe(el); io2.observe(el);
 	}
 
 	function build(el, o, cv, stick) {
@@ -107,8 +116,10 @@
 			var ext = o.model === 'glb' ? radius * 1.5 : 12;
 			sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = o.model === 'glb' ? -ext : -14; sc.updateProjectionMatrix();
 			S.fog = o.model === 'glb' ? new T.Fog(hex(C.fog), 22, 64) : new T.Fog(hex(C.fog), 9, 34);
-			particles(mid);
-			run(pts);
+			later(function () {
+				particles(mid);
+				later(function () { if (R.compile) { R.compile(S, cam); } later(function () { run(pts); }); });
+			});
 		}
 
 		// ---- the built-in Colonnade ----
@@ -246,7 +257,7 @@
 			}).observe(el);
 		}
 
-		if (o.model === 'glb' && o.glb && T.GLTFLoader) { model(); } else { o.model = 'colonnade'; colonnade(); }
+		later(function () { if (o.model === 'glb' && o.glb && T.GLTFLoader) { model(); } else { o.model = 'colonnade'; colonnade(); } });
 	}
 
 	function boot(root) {

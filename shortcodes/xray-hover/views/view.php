@@ -102,7 +102,7 @@ unset( $upw_wrap['class'], $upw_wrap['id'], $upw_wrap['style'] );
 $upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_attr_to_html( $upw_wrap ) : '';
 ?>
 <figure<?php echo '' !== $upw_wid ? ' id="' . esc_attr( $upw_wid ) . '"' : ''; ?> class="sc-xray sc-xray--<?php echo esc_attr( $shape ); ?><?php echo '' === $aspect ? ' sc-xray--auto' : ''; ?><?php echo esc_attr( $upw_wcls ); ?>" style="<?php echo esc_attr( $upw_wsty . $style ); ?>"<?php echo $upw_wrest; // phpcs:ignore WordPress.Security.EscapeOutput -- built by fw_attr_to_html(). ?> data-xray="<?php echo esc_attr( wp_json_encode( $data ) ); ?>">
-	<div class="sc-xray__stage" tabindex="0" aria-label="<?php esc_attr_e( 'Move the window with the arrow keys', 'fw' ); ?>">
+	<div class="sc-xray__stage" role="group" tabindex="0" aria-label="<?php esc_attr_e( 'Move the window with the arrow keys', 'fw' ); ?>">
 		<?php echo $front; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup. ?>
 		<?php echo $under; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup. ?>
 		<?php if ( $ring ) : ?><i class="sc-xray__ring" aria-hidden="true"></i><?php endif; ?>
