@@ -39,7 +39,8 @@
 	padding: 46px clamp(14px, 2.4vw, 40px) 30px;
 	background: linear-gradient(90deg, var(--bks-cab-lo), var(--bks-cab) 1.2%, var(--bks-cab-hi) 2.2%, var(--bks-cab) 3.4%, var(--bks-cab) 96.6%, var(--bks-cab-hi) 97.8%, var(--bks-cab) 98.8%, var(--bks-cab-lo));
 	box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .8);
-	overflow-x: clip;
+	border-radius: var(--bks-radius, 14px);
+	overflow: clip;
 }
 .sc-bks__case::before {
 	content: "";

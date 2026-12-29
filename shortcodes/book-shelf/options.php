@@ -77,6 +77,7 @@ $options = array(
 			),
 			'labels'    => $switch( __( 'Shelf labels', 'fw' ), __( 'A brass plate with the category name on each shelf.', 'fw' ), 'yes' ),
 			'lights'    => $switch( __( 'Picture lights', 'fw' ), __( 'Three brass lamps along the top, with a warm glow.', 'fw' ), 'yes' ),
+			'radius'    => $slider( __( 'Corner rounding', 'fw' ), __( 'Rounds the bookcase\'s corners, in pixels. 0 = square, for a case that runs to the screen edges.', 'fw' ), 14, 0, 40, 1 ),
 			'across'    => $slider( __( 'Books across', 'fw' ), __( 'How many books fill the width; the books are sized to fit (on phones they keep a set size and the shelf scrolls sideways).', 'fw' ), 12, 5, 18, 1 ),
 			'angle_min' => $slider( __( 'Turn, least', 'fw' ), __( 'Degrees each book is turned to show its spine. Every book gets its own turn between the two.', 'fw' ), 36, 10, 60, 1 ),
 			'angle_max' => $slider( __( 'Turn, most', 'fw' ), '', 46, 10, 60, 1 ),

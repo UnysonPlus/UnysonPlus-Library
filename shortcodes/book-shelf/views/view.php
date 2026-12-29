@@ -201,6 +201,7 @@ if ( $yes( 'entrance' ) && ! $editor ) {
 	$classes[] = 'sc-bks--rise';
 }
 $vars  = '--bks-across:' . (int) $num( 'across', 12, 5, 18 ) . ';';
+$vars .= '--bks-radius:' . (int) $num( 'radius', 14, 0, 40 ) . 'px;';
 $vars .= '--bks-spine:' . $data['spine'] . ';';
 
 $upw_wrap  = function_exists( 'sc_build_wrapper_attr' ) ? (array) sc_build_wrapper_attr( $atts ) : array();

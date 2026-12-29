@@ -2,7 +2,7 @@
   "title": "Book Shelf",
   "description": "A bookcase of your Shop products: one shelf per category, each book standing turned so its cover and spine show. Hover turns a book face out; + pulls it off the shelf, opens it to its first line and drops it on a pile that is your cart.",
   "category": "Animation Engine",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "min_core": "",
   "requires": {
     "extensions": {
