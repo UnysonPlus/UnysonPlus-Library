@@ -116,15 +116,15 @@ $style = array(
 	'--chart-h:' . (int) $num( 'height', 300, 160, 600 ) . 'px',
 	'--chart-r:' . (int) $num( 'radius', 4, 0, 16 ) . 'px',
 );
-foreach ( array( 'color_1' => '--c1', 'color_2' => '--c2', 'color_3' => '--c3', 'text' => '--chart-ink' ) as $k => $var ) {
+foreach ( array( 'color_1' => '--c1', 'color_2' => '--c2', 'color_3' => '--c3', 'color_4' => '--c4', 'color_5' => '--c5', 'text' => '--chart-ink' ) as $k => $var ) {
 	if ( '' !== $hue( $k ) ) {
 		$style[] = $var . ':' . $hue( $k );
 	}
 }
-// Slice i of a donut: the three colours in turn, each round a little lighter.
+// Slice i of a donut: the five colours in turn, each round a little lighter.
 $slice = function ( $i ) {
-	$base = 'var(--c' . ( 1 + $i % 3 ) . ')';
-	$mix  = (int) floor( $i / 3 ) * 22;
+	$base = 'var(--c' . ( 1 + $i % 5 ) . ')';
+	$mix  = (int) floor( $i / 5 ) * 22;
 	return $mix ? 'color-mix(in srgb, ' . $base . ' ' . max( 20, 100 - $mix ) . '%, #fff)' : $base;
 };
 
@@ -332,7 +332,7 @@ $summary    = '' !== $summary ? $summary : $title;
 		<?php endif; ?>
 	</ul>
 	<?php endif; ?>
-	<table class="sc-chart__table">
+	<div class="sc-chart__sr"><table class="sc-chart__table">
 		<?php if ( '' !== $summary ) : ?><caption><?php echo esc_html( $summary ); ?></caption><?php endif; ?>
 		<thead><tr><td></td><?php foreach ( $data['names'] as $nm ) : ?><th scope="col"><?php echo esc_html( $nm ); ?></th><?php endforeach; ?></tr></thead>
 		<tbody>
@@ -340,6 +340,6 @@ $summary    = '' !== $summary ? $summary : $title;
 			<tr><th scope="row"><?php echo esc_html( $r[0] ); ?></th><?php foreach ( $r[1] as $c ) : ?><td><?php echo esc_html( $c ); ?></td><?php endforeach; ?></tr>
 			<?php endforeach; ?>
 		</tbody>
-	</table>
+	</table></div>
 	<?php if ( '' !== $note ) : ?><figcaption class="sc-chart__note"><?php echo esc_html( $note ); ?></figcaption><?php endif; ?>
 </figure>

@@ -27,6 +27,26 @@
 			fit();
 			if ('ResizeObserver' in window) { new ResizeObserver(fit).observe(root); }
 		}
+		// line and area labels: show every one that fits, every second, third... (measured, so long labels thin out sooner)
+		var xs = (this.d.type === 'line' || this.d.type === 'area') ? [].slice.call(root.querySelectorAll('.sc-chart__x span')) : [];
+		if (xs.length > 1) {
+			var thin = function () {
+				var w = xs.map(function (s) { return s.getBoundingClientRect().width; });
+				var gap = (xs[1].getBoundingClientRect().left + w[1] / 2) - (xs[0].getBoundingClientRect().left + w[0] / 2);
+				var step = 1;
+				for (; step < xs.length; step++) {
+					var ok = true;
+					for (var i = step; i < xs.length; i += step) {
+						if ((w[i - step] + w[i]) / 2 + 8 > gap * step) { ok = false; break; }
+					}
+					if (ok) { break; }
+				}
+				xs.forEach(function (s, i) { s.classList.toggle('is-skip', i % step !== 0); });
+				root.classList.add('is-fit');
+			};
+			thin();
+			if ('ResizeObserver' in window) { new ResizeObserver(thin).observe(root); }
+		}
 		if (reduce || this.d.still) { return; }
 
 		// to the start at once (not by running the transitions backwards), then draw in when seen

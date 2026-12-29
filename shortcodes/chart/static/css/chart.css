@@ -3,6 +3,8 @@
 	--c1: var(--color-primary, #00b295);
 	--c2: #8da2bb;
 	--c3: #e9a23b;
+	--c4: #8b7fd6;
+	--c5: #d9798a;
 	--chart-ease: cubic-bezier(.45, .05, .25, 1);
 	position: relative;
 	margin: 0;
@@ -90,7 +92,8 @@
 .sc-chart__tip[hidden] { display: none; }
 .sc-chart__tip strong { display: block; font-weight: 700; }
 .sc-chart__tip i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; background: var(--c); }
-.sc-chart__table { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* The table for screen readers: hidden by its wrapper, as a table grows to fit its contents whatever its width. */
+.sc-chart__sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 /* ---- the start state: set by the script until the chart comes into view */
 .sc-chart.is-js:not(.is-play) .sc-chart__svg { clip-path: inset(-12px 100% -12px -12px); }
@@ -101,9 +104,11 @@
 .sc-chart.is-js:not(.is-play) .sc-chart__slice { stroke-dasharray: 0 100; }
 .sc-chart.is-js:not(.is-play) .sc-chart__center { opacity: 0; }
 .sc-chart.is-instant *, .sc-chart.is-instant { transition: none !important; }
+/* Labels that would run into each other, measured by the script. */
+.sc-chart.is-fit .sc-chart__x .is-skip { visibility: hidden; }
 
 @media (max-width: 600px) {
-	.sc-chart.is-many .sc-chart__x .is-odd { visibility: hidden; }
+	.sc-chart.is-many:not(.is-fit) .sc-chart__x .is-odd { visibility: hidden; }
 	.sc-chart__group { gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {

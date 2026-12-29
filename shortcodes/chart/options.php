@@ -77,6 +77,8 @@ $options = array(
 			'color_1'   => $colour( __( 'First series', 'fw' ), __( 'Empty = the site\'s accent colour.', 'fw' ) ),
 			'color_2'   => $colour( __( 'Second series', 'fw' ), __( 'Empty = a soft grey-blue.', 'fw' ) ),
 			'color_3'   => $colour( __( 'Third series', 'fw' ), __( 'Empty = a warm amber.', 'fw' ) ),
+			'color_4'   => $colour( __( 'Fourth colour', 'fw' ), __( 'Donut only: the fourth slice. Empty = a soft violet.', 'fw' ) ),
+			'color_5'   => $colour( __( 'Fifth colour', 'fw' ), __( 'Donut only: the fifth slice. Empty = a muted rose. Past five, the colours repeat a little lighter.', 'fw' ) ),
 			'text'      => $colour( __( 'Text colour', 'fw' ), __( 'Labels, numbers and the key. Empty = the text colour around it.', 'fw' ) ),
 			'smooth'    => $switch( __( 'Smooth lines', 'fw' ), __( 'Line and area: curves through the points instead of straight lines.', 'fw' ), 'yes' ),
 			'dots'      => $switch( __( 'Dots on the line', 'fw' ), '', 'yes' ),

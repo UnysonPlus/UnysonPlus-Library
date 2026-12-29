@@ -94,7 +94,7 @@
       "title": "Chart",
       "description": "A line, area, bar or donut chart for the numbers a product page shows. Type the data into a small table, up to three series in your own colours; it draws in when it comes into view (the line traces, the bars grow, the donut sweeps) and shows each value on hover or tap. Sharp at any size, readable without the script, and read to screen readers as a table.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -107,8 +107,8 @@
       "icon": "chart/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 1h1v13h13v1h-14z\"/><path d=\"M4 9h2v4h-2zM7 6h2v7h-2zM10 8h2v5h-2zM13 4h1v9h-1z\"/></svg>",
       "payload": "chart/chart.zip",
-      "sha256": "63b61d630e84289c346f92d70075d728b74fd8594c6318429899388bd99a3178",
-      "bytes": 18662
+      "sha256": "c0c42dda9d384c6bd4de4635f92a0fdbc1bfa65cc09c67f091980106cb3319b8",
+      "bytes": 19399
     },
     "code-tabs": {
       "slug": "code-tabs",
