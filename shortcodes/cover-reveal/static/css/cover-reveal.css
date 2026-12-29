@@ -79,3 +79,10 @@
 	.sc-cvr.is-open .sc-cvr__caption { transform: none; transition: opacity .4s .3s; }
 	.sc-cvr.is-js .sc-cvr__caption { transform: none; }
 }
+
+/* Keep the caption colour under a theme's paragraph colour (.entry-content p). */
+.sc-cvr .sc-cvr__caption.sc-cvr__caption { color: var(--cvr-ink); }
+/* On phones a box with a ratio keeps that ratio, so the whole product shows: the smallest height is for wide screens. */
+@media (max-width: 600px) {
+	.sc-cvr:not(.sc-cvr--fill) { min-height: 0; }
+}

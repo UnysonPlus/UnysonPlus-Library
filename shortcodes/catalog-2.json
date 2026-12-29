@@ -115,7 +115,7 @@
       "title": "Cover Reveal",
       "description": "A product under a cover, with a pulsing button: \"Click to lift the cover\". One click and the cover lifts up and away (or slides off, or fades) while the product brightens and settles, then a caption appears. Two photos taken from the same place, covered and uncovered. For a launch, a new model or a limited edition. A real button, read out by screen readers; a plain crossfade for visitors who ask for less motion.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -128,8 +128,8 @@
       "icon": "cover-reveal/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 3h14v12h-14zM2 4v10h12v-10z\" fill-rule=\"evenodd\"/><path d=\"M3 10h10v3h-10zM4 9h8v1h-8zM6 8h4v1h-4zM7 5h2v2h-2z\"/></svg>",
       "payload": "cover-reveal/cover-reveal.zip",
-      "sha256": "7191d931df039b906f7207f66bef34c25f8eda4afe74a0ebd91a105f098eeb8f",
-      "bytes": 11756
+      "sha256": "bd388737e5a77234c1c9200b31b8bac54e90820c5426d8e19399d73e1442c1a2",
+      "bytes": 11921
     },
     "dot-crowd": {
       "slug": "dot-crowd",
@@ -626,7 +626,7 @@
       "title": "Showroom Stage",
       "description": "A first screen for a showroom: one room photographed with a different product in it each time, shown one at a time and changed from a frosted bar of named picks that moves on by itself until the visitor chooses. A muted clip can play for any pick, the page heading sits over the photo, and the page can open with a count to 100% and two glass doors sliding apart. For cars, boats, furniture, bikes, pianos: anything shown in a room.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -639,8 +639,8 @@
       "icon": "showroom-stage/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 1h14v14h-14zM2 2v8h12v-8zM2 12v2h12v-2z\" fill-rule=\"evenodd\"/><path d=\"M4 8h8v1h-8zM5 6h6v2h-6zM3 12h3v1h-3z\"/></svg>",
       "payload": "showroom-stage/showroom-stage.zip",
-      "sha256": "d007b5a60832be2601c7839b6690ea28c37188eb7da07abe638c1f5e2f57c74b",
-      "bytes": 20841
+      "sha256": "cabdc9e681d649320a5225d3a1945cf6a241b5bd00d4695b668868a06c0c8acd",
+      "bytes": 20979
     },
     "sports-court": {
       "slug": "sports-court",

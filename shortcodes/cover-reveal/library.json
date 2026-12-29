@@ -2,7 +2,7 @@
   "title": "Cover Reveal",
   "description": "A product under a cover, with a pulsing button: \"Click to lift the cover\". One click and the cover lifts up and away (or slides off, or fades) while the product brightens and settles, then a caption appears. Two photos taken from the same place, covered and uncovered. For a launch, a new model or a limited edition. A real button, read out by screen readers; a plain crossfade for visitors who ask for less motion.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

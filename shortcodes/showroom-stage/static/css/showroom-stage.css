@@ -176,3 +176,9 @@
 @media (prefers-reduced-motion: reduce) and (max-width: 820px) {
 	.sc-shst.is-wait .sc-shst__picker { transform: none; }
 }
+
+/* Keep the element's own text colours under a theme's heading, paragraph and link colours
+   (.entry-content h1 / p / a:not(.btn):not(...)). */
+.sc-shst .sc-shst__title.sc-shst__title,
+.sc-shst .sc-shst__kick.sc-shst__kick { color: inherit; }
+.sc-shst.sc-shst a.sc-shst__pick.sc-shst__pick { color: #fff; }
