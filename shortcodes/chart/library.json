@@ -1,0 +1,13 @@
+{
+  "title": "Chart",
+  "description": "A line, area, bar or donut chart for the numbers a product page shows. Type the data into a small table, up to three series in your own colours; it draws in when it comes into view (the line traces, the bars grow, the donut sweeps) and shows each value on hover or tap. Sharp at any size, readable without the script, and read to screen readers as a table.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}
