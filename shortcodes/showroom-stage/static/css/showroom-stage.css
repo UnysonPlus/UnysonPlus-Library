@@ -134,6 +134,8 @@
 .sc-shst__door--r .sc-shst__handle { left: 28px; }
 .sc-shst__veil.is-open .sc-shst__door--l { transform: translateX(-102%); }
 .sc-shst__veil.is-open .sc-shst__door--r { transform: translateX(102%); }
+/* The glass fades while the doors slide (from the moment they start), so the page shows sooner. */
+.sc-shst__veil.is-open .sc-shst__doors { opacity: 0; transition: opacity 1s cubic-bezier(.4, 0, .6, 1) .3s; }
 .sc-shst__veil.is-gone { display: none; }
 
 /* Phones: the whole photo, top to bottom, at about half the screen, fading into the background. */

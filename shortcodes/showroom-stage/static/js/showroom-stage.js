@@ -188,7 +188,7 @@
 			el.classList.remove('is-wait');
 			if (veil) {
 				veil.classList.add('is-open');
-				setTimeout(function () { veil.classList.add('is-gone'); }, 1900);
+				setTimeout(function () { veil.classList.add('is-gone'); }, 1650);
 			}
 		}
 
