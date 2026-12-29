@@ -75,9 +75,12 @@ if ( ! $ids ) {
 
 $shows = array();
 foreach ( $ids as $id ) {
+	// Shop 1.0.15+: a performance has a short label ("Fri 8 May, 7:30 pm") and belongs to a show; older Shops: the title.
+	$nm      = method_exists( 'FW_Shop_Seats', 'names' ) ? FW_Shop_Seats::names( $id ) : null;
 	$shows[] = array(
 		'id'    => $id,
-		'title' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+		'title' => $nm ? (string) $nm['label'] : html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+		'show'  => $nm ? (string) $nm['show'] : '',
 		'url'   => get_permalink( $id ),
 	);
 }
@@ -212,7 +215,7 @@ $upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_at
 ?>
 <div<?php echo '' !== $upw_wid ? ' id="' . esc_attr( $upw_wid ) . '"' : ''; ?> class="<?php echo esc_attr( implode( ' ', $classes ) ); ?><?php echo esc_attr( $upw_wcls ); ?>" style="<?php echo esc_attr( $upw_wsty . $vars ); ?>"<?php echo $upw_wrest; // phpcs:ignore WordPress.Security.EscapeOutput -- built by fw_attr_to_html(). ?> data-seats="<?php echo esc_attr( wp_json_encode( $data ) ); ?>">
 	<div class="sc-seats__head">
-		<<?php echo $h_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- one of h2, h3, p. ?> class="sc-seats__title"><?php echo esc_html( '' !== $heading ? $heading : $shows[0]['title'] ); ?></<?php echo $h_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- as above. ?>>
+		<<?php echo $h_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- one of h2, h3, p. ?> class="sc-seats__title"><?php echo esc_html( '' !== $heading ? $heading : ( '' !== $shows[0]['show'] ? $shows[0]['show'] : $shows[0]['title'] ) ); ?></<?php echo $h_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- as above. ?>>
 		<p class="sc-seats__count" aria-live="polite"><?php echo esc_html( sprintf( $data['t']['left'], $first['free'], $first['total'] ) ); ?></p>
 	</div>
 	<?php if ( count( $shows ) > 1 ) : ?>

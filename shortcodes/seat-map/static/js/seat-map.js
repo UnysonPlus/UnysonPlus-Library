@@ -500,7 +500,7 @@
 				self.draw(m);
 				self.mark(m.in_cart || []);
 				var title = self.root.querySelector('.sc-seats__title');
-				if (title && !d.heading) { title.textContent = m.title; }
+				if (title && !d.heading) { title.textContent = m.show || m.title; }
 				return;
 			}
 			self.update(m);
