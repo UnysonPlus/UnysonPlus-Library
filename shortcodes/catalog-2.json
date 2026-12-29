@@ -626,7 +626,7 @@
       "title": "Showroom Stage",
       "description": "A first screen for a showroom: one room photographed with a different product in it each time, shown one at a time and changed from a frosted bar of named picks that moves on by itself until the visitor chooses. A muted clip can play for any pick, the page heading sits over the photo, and the page can open with a count to 100% and two glass doors sliding apart. For cars, boats, furniture, bikes, pianos: anything shown in a room.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -639,8 +639,8 @@
       "icon": "showroom-stage/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 1h14v14h-14zM2 2v8h12v-8zM2 12v2h12v-2z\" fill-rule=\"evenodd\"/><path d=\"M4 8h8v1h-8zM5 6h6v2h-6zM3 12h3v1h-3z\"/></svg>",
       "payload": "showroom-stage/showroom-stage.zip",
-      "sha256": "8291c2310c9f16e13153c06bcf6cd7ea996fd2d2893bf5a5e6a607287c5b5302",
-      "bytes": 20484
+      "sha256": "d007b5a60832be2601c7839b6690ea28c37188eb7da07abe638c1f5e2f57c74b",
+      "bytes": 20841
     },
     "sports-court": {
       "slug": "sports-court",

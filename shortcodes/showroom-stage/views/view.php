@@ -53,6 +53,8 @@ $img = function ( $v ) {
 		'w'   => (int) $w,
 		'h'   => (int) $h,
 		'alt' => $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '',
+		// Every size WordPress made of it, so a phone does not fetch the full-size photo.
+		'set' => $id ? (string) wp_get_attachment_image_srcset( $id, 'full' ) : '',
 	);
 };
 $file = function ( $v ) {
@@ -100,6 +102,11 @@ $opening = $tag( 'opening', 'settle', array( 'none', 'settle', 'doors' ) );
 $first   = $rows[0];
 $ar      = ( $first['img']['w'] && $first['img']['h'] ) ? $first['img']['w'] . '/' . $first['img']['h'] : '16/9';
 $arp     = ( $first['phone'] && $first['phone']['w'] && $first['phone']['h'] ) ? $first['phone']['w'] . '/' . $first['phone']['h'] : $ar;
+// What the photo is drawn at: the full width on a computer; on phones (820px and under) the whole photo at
+// phone_photo % of the screen's height, in the first phone photo's shape (so it can be wider than the screen).
+$arp_n    = ( $first['phone'] && $first['phone']['w'] && $first['phone']['h'] ) ? $first['phone']['w'] / $first['phone']['h'] : ( ( $first['img']['w'] && $first['img']['h'] ) ? $first['img']['w'] / $first['img']['h'] : 16 / 9 );
+$sz_phone = 'calc(' . $num( 'phone_photo', 50, 30, 80 ) . 'vh * ' . round( $arp_n, 4 ) . ')';
+$sz_img   = '(max-width: 820px) ' . $sz_phone . ', 100vw';
 
 $ink   = $css( $atts['text_color'] ?? '#ffffff' );
 $em    = $css( $atts['em_color'] ?? '#f1d7c6' );
@@ -191,8 +198,8 @@ $aria      = $label ? $label : wp_strip_all_tags( $title );
 		<figure class="sc-shst__shot<?php echo 0 === $i ? ' is-on' : ''; ?>" id="<?php echo esc_attr( $pid ); ?>" data-i="<?php echo (int) $i; ?>">
 			<?php if ( $r['link'] ) : ?><a class="sc-shst__link" href="<?php echo esc_url( $r['link'] ); ?>"><?php endif; ?>
 			<picture>
-				<?php if ( $r['phone'] ) : ?><source media="(max-width: 820px)" srcset="<?php echo esc_url( $r['phone']['url'] ); ?>"<?php echo $r['phone']['w'] ? ' width="' . (int) $r['phone']['w'] . '" height="' . (int) $r['phone']['h'] . '"' : ''; ?>><?php endif; ?>
-				<img src="<?php echo esc_url( $r['img']['url'] ); ?>" alt="<?php echo esc_attr( $r['alt'] ); ?>"<?php echo $r['img']['w'] ? ' width="' . (int) $r['img']['w'] . '" height="' . (int) $r['img']['h'] . '"' : ''; ?><?php echo 0 === $i ? ' fetchpriority="high"' : ' loading="lazy"'; ?> decoding="async">
+				<?php if ( $r['phone'] ) : ?><source media="(max-width: 820px)" srcset="<?php echo esc_attr( '' !== $r['phone']['set'] ? $r['phone']['set'] : esc_url( $r['phone']['url'] ) ); ?>"<?php echo '' !== $r['phone']['set'] ? ' sizes="' . esc_attr( $sz_phone ) . '"' : ''; ?><?php echo $r['phone']['w'] ? ' width="' . (int) $r['phone']['w'] . '" height="' . (int) $r['phone']['h'] . '"' : ''; ?>><?php endif; ?>
+				<img src="<?php echo esc_url( $r['img']['url'] ); ?>"<?php echo '' !== $r['img']['set'] ? ' srcset="' . esc_attr( $r['img']['set'] ) . '" sizes="' . esc_attr( $sz_img ) . '"' : ''; ?> alt="<?php echo esc_attr( $r['alt'] ); ?>"<?php echo $r['img']['w'] ? ' width="' . (int) $r['img']['w'] . '" height="' . (int) $r['img']['h'] . '"' : ''; ?><?php echo 0 === $i ? ' fetchpriority="high"' : ' loading="lazy"'; ?> decoding="async">
 			</picture>
 			<?php if ( $r['link'] ) : ?></a><?php endif; ?>
 			<?php if ( $r['video'] ) : ?>

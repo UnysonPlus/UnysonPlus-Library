@@ -188,7 +188,7 @@
 			el.classList.remove('is-wait');
 			if (veil) {
 				veil.classList.add('is-open');
-				setTimeout(function () { veil.classList.add('is-gone'); }, 2600);
+				setTimeout(function () { veil.classList.add('is-gone'); }, 1900);
 			}
 		}
 
@@ -196,10 +196,13 @@
 			var count = veil && veil.querySelector('.sc-shst__count span');
 			var bar = veil && veil.querySelector('.sc-shst__bar i');
 			var img = shots[0] && shots[0].querySelector('img');
-			var ready = !img || img.complete;
-			if (!ready) {
-				img.addEventListener('load', function () { ready = true; });
-				img.addEventListener('error', function () { ready = true; });
+			// Ready once the first photo can be drawn (decoded), so the doors open on a finished picture at once.
+			var ready = !img;
+			if (img) {
+				var done = function () { ready = true; };
+				if (img.decode) { img.decode().then(done, done); }
+				else if (img.complete) { done(); }
+				else { img.addEventListener('load', done); img.addEventListener('error', done); }
 			}
 			var t0 = performance.now(), shown = 0;
 			(function tick(now) {
@@ -208,12 +211,12 @@
 					return;
 				}
 				var goal = ready ? 100 : Math.min(90, (now - t0) / 18);
-				shown += (goal - shown) * (ready ? 0.18 : 0.08);
+				shown += (goal - shown) * (ready ? 0.3 : 0.08);
 				var v = Math.min(100, Math.round(shown + (ready && goal - shown < 0.6 ? 1 : 0)));
 				if (count) { count.textContent = v; }
-				if (bar) { bar.style.width = v + '%'; }
-				if (v >= 100 && now - t0 > 900) {
-					setTimeout(function () { open(); go(); }, 200);
+				if (bar) { bar.style.transform = 'scaleX(' + v / 100 + ')'; }
+				if (v >= 100) {
+					open(); go();
 					return;
 				}
 				requestAnimationFrame(tick);
