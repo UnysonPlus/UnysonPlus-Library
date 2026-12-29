@@ -128,7 +128,7 @@ foreach ( $products as $p ) {
 	$alt     = trim( (string) get_post_meta( $tid, '_wp_attachment_image_alt', true ) );
 	$items[] = array(
 		'id'      => (int) $p['id'],
-		'name'    => $p['title'],
+		'name'    => html_entity_decode( $p['title'], ENT_QUOTES, 'UTF-8' ),
 		'url'     => $p['url'],
 		'kind'    => $kind_on && ! empty( $p['categories'][0] ) ? $p['categories'][0]->name : '',
 		'spec'    => $spec_on && '' !== $excerpt ? nl2br( wp_kses( $excerpt, array( 'br' => array(), 'em' => array(), 'strong' => array() ) ) ) : '',
@@ -138,7 +138,7 @@ foreach ( $products as $p ) {
 		'vars'    => $vars,
 		'buy'     => $selling && FW_Shop_Catalog_Mode::shows_price( $p ) && empty( $p['price_hidden'] ),
 		'tile'    => $tid,
-		'alt'     => '' !== $alt ? $alt : $p['title'],
+		'alt'     => '' !== $alt ? $alt : html_entity_decode( $p['title'], ENT_QUOTES, 'UTF-8' ),
 		'stage'   => array(
 			'src'    => (string) wp_get_attachment_url( $sid ),
 			'srcset' => (string) wp_get_attachment_image_srcset( $sid, 'full' ),

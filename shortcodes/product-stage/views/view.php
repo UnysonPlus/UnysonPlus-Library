@@ -94,7 +94,7 @@ foreach ( (array) ( $atts['items'] ?? array() ) as $it ) {
 	$name  = trim( (string) ( $it['name'] ?? '' ) );
 	$name2 = trim( (string) ( $it['name_2'] ?? '' ) );
 	if ( '' === $name && $p ) {
-		$name = $p['title'];
+		$name = html_entity_decode( $p['title'], ENT_QUOTES, 'UTF-8' );
 	}
 	$alt = trim( (string) ( $it['alt'] ?? '' ) );
 	if ( '' === $alt && $id ) {

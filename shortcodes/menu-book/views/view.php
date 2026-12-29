@@ -92,7 +92,7 @@ foreach ( $terms as $t ) {
 			}
 		}
 		$lines[] = array(
-			'name'    => $p['title'],
+			'name'    => html_entity_decode( $p['title'], ENT_QUOTES, 'UTF-8' ),
 			'url'     => $p['url'],
 			'text'    => wp_strip_all_tags( $p['excerpt'] ),
 			'g'       => is_numeric( $raw ) && (float) $raw > 0 ? (int) round( (float) $raw * $factor ) : 0,

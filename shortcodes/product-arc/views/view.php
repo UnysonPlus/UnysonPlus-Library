@@ -106,7 +106,7 @@ foreach ( $products as $p ) {
 	$buy     = $selling && FW_Shop_Catalog_Mode::shows_price( $p ) && empty( $p['price_hidden'] );
 	$items[] = array(
 		'id'      => (int) $p['id'],
-		'name'    => $p['title'],
+		'name'    => html_entity_decode( $p['title'], ENT_QUOTES, 'UTF-8' ),
 		'url'     => $p['url'],
 		'text'    => wp_strip_all_tags( $p['excerpt'] ),
 		'options' => $opts,
