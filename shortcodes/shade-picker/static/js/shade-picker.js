@@ -6,7 +6,8 @@
  * colour measured in the masked pixels, and put back together with the chosen colour, so folds, shadows and shine stay.
  * A new colour spreads from the spot that was picked. An optional second photo is reached by a cross-fade or a packed clip.
  *
- * Draws only while something changes. Without WebGL the photo and a plain list of the shades are left.
+ * Draws only while something changes, and makes its canvas on the visitor's first action on the page, not while the
+ * page loads. Without WebGL the photo and a plain list of the shades are left.
  * Event on the element: upw:shade-change { index, name }.
  */
 ( function () {
@@ -325,13 +326,11 @@
 			off.forEach( function ( f ) { f(); } );
 		}
 
-		// A fresh canvas each time: a lost one never gives its context back.
-		var canvas = $( '.sc-shade__canvas' ), gl = null;
-		try { gl = canvas.getContext( 'webgl', { antialias: false, alpha: true, premultipliedAlpha: true } ); } catch ( e ) {}
-		if ( ! gl || ! cfg.mask ) { plain(); return; }
-		// The shader compiles in the background where the browser can do that: asking whether it is done would make
-		// the page wait for the graphics driver. The plain photo shows until it is.
-		var built = build( gl ), par = gl.getExtension( 'KHR_parallel_shader_compile' );
+		// The drawing surface is made when the visitor first does something on the page (moves the pointer, touches,
+		// scrolls, presses a key), not while the page loads: the first frame of a WebGL canvas can hold a page up for a
+		// moment on a computer that draws it without a graphics card. Until then the starting picture shows the same view.
+		var canvas = $( '.sc-shade__canvas' ), gl = null, prog = null;
+		if ( ! cfg.mask || ! window.WebGLRenderingContext ) { plain(); return; }
 		// The photo and its mask are fetched meanwhile.
 		var ready = photo.complete && photo.naturalWidth ? Promise.resolve( photo ) : new Promise( function ( ok, no ) {
 			photo.addEventListener( 'load', function () { ok( photo ); }, { once: true } );
@@ -339,20 +338,12 @@
 		} );
 		var first = Promise.all( [ ready, load( cfg.mask ) ] ).then( pair );
 		first.catch( function () {} ); // reported where it is used, in begin()
-		var go = function () {
-			var prog = finish( gl, built );
-			if ( prog ) { begin( prog ); } else { plain(); }
-		};
-		// A browser that cannot say when it is done would make the page wait here. Send the work off and come back when
-		// the pictures are in: by then it is usually finished, and the wait is short.
-		if ( ! par ) { gl.flush(); first.then( go, go ); return; }
-		( function wait() {
-			if ( gl.isContextLost() ) { plain(); return; }
-			if ( gl.getProgramParameter( built, par.COMPLETION_STATUS_KHR ) ) { go(); } else { requestAnimationFrame( wait ); }
-		}() );
+		begin();
 
-		function begin( prog ) {
-		var u = prog.u, maxTex = Math.min( 4096, gl.getParameter( gl.MAX_TEXTURE_SIZE ) );
+		function begin() {
+		var u = null, maxTex = 4096;
+		// known: the photo is measured and the controls are shown. live: the canvas is drawing.
+		var known = false, woke = false, wanted = false, pend = null, onLive = [];
 
 		var shades = cfg.shades.map( function ( s ) {
 			return { name: s.name, color: rgb( s.color, root ), bg: rgb( s.bg, root ), ink: rgb( s.ink, root ) };
@@ -365,6 +356,9 @@
 			if ( s.ink && s.bg ) { s.on = readable( s.bg, s.ink ); }
 		} );
 
+		function setup() {
+		u = prog.u;
+		maxTex = Math.min( 4096, gl.getParameter( gl.MAX_TEXTURE_SIZE ) );
 		gl.useProgram( prog.p );
 		gl.bindBuffer( gl.ARRAY_BUFFER, gl.createBuffer() );
 		gl.bufferData( gl.ARRAY_BUFFER, new Float32Array( [ -1, -1, 3, -1, -1, 3 ] ), gl.STATIC_DRAW );
@@ -381,6 +375,7 @@
 			gl.texImage2D( gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array( 4 ) );
 			gl.uniform1i( u[ name ], i );
 		} );
+		}
 
 		var W = 1, H = 1, dpr = 1, fit = [ 0, 0, 1, 1 ], have = [ 0, 0 ];
 		var cur = cfg.start, base = shades[ cur ], rips = [], second = false, turning = false, live = false;
@@ -411,6 +406,7 @@
 		}
 		/** The card keeps the pictures it has until the larger ones are ready. */
 		function upload() {
+			if ( ! prog ) { return Promise.resolve( [] ); }
 			var need = Math.ceil( fit[ 2 ] * dpr / 256 ) * 256, jobs = [];
 			pics.forEach( function ( p, i ) {
 				if ( p && need > have[ i ] ) {
@@ -448,9 +444,11 @@
 			W = w;
 			H = h;
 			dpr = Math.min( window.devicePixelRatio || 1, 2 );
-			canvas.width = Math.round( W * dpr );
-			canvas.height = Math.round( H * dpr );
-			gl.viewport( 0, 0, canvas.width, canvas.height );
+			if ( prog ) {
+				canvas.width = Math.round( W * dpr );
+				canvas.height = Math.round( H * dpr );
+				gl.viewport( 0, 0, canvas.width, canvas.height );
+			}
 			var iw, x, y;
 			if ( cfg.over && tall.matches ) {
 				iw = W / cfg.pw;
@@ -470,7 +468,7 @@
 				frame( performance.now() ); // setting the size empties the canvas: draw now, or the bare photo shows until the next frame
 				kick();
 				upload().then( kick );
-			}
+			} else if ( known ) { words( false ); }
 		}
 
 		function words( speak ) {
@@ -482,7 +480,7 @@
 			picks.forEach( function ( b ) { b.setAttribute( 'aria-pressed', String( +b.getAttribute( 'data-i' ) === cur ) ); } );
 			if ( cfg.over ) {
 				// Over the photo's own backdrop the text follows the photo; under it, on a phone, the page.
-				var ink = s.bg || s.own ? s.ink : ( tall.matches || ! live ? null : inkOn( info.sb.slice( 0, 3 ) ) );
+				var ink = s.bg || s.own ? s.ink : ( tall.matches || ! known ? null : inkOn( info.sb.slice( 0, 3 ) ) );
 				root.classList.toggle( 'is-tinted', !! s.on );
 				[ [ '--shade-bg', s.bg ], [ '--shade-ink', ink ], [ '--shade-on', s.on ] ].forEach( function ( v ) {
 					if ( v[ 1 ] ) { root.style.setProperty( v[ 0 ], css( v[ 1 ] ) ); } else { root.style.removeProperty( v[ 0 ] ); }
@@ -502,20 +500,26 @@
 			}
 			root.dispatchEvent( new CustomEvent( 'upw:shade-change', { bubbles: true, detail: { index: i, name: shades[ i ].name } } ) );
 			if ( calm || ! live ) {
+				if ( ! live ) {
+					if ( ! calm ) { pend = { prev: pend ? pend.prev : base, from: from }; }
+					wake();
+				}
 				base = shades[ i ];
 				rips = [];
-			} else {
-				if ( rips.length === 4 ) { base = rips.shift().s; }
-				// From the middle of the spot, or of what is on screen.
-				var at = [ ( W / 2 - fit[ 0 ] ) / fit[ 2 ], Math.min( .6, ( H / 2 - fit[ 1 ] ) / fit[ 3 ] ) ];
-				if ( ! second && from && from.classList.contains( 'sc-shade__spot' ) ) {
-					at = [ ( parseFloat( from.style.left ) + parseFloat( from.style.width ) / 2 ) / 100, ( parseFloat( from.style.top ) + parseFloat( from.style.height ) / 2 ) / 100 ];
-				}
-				// Far enough to pass every corner, wherever it starts.
-				var far = Math.sqrt( Math.pow( Math.max( at[ 0 ], 1 - at[ 0 ] ), 2 ) + Math.pow( Math.max( at[ 1 ], Math.max( 1, ( H - fit[ 1 ] ) / fit[ 3 ] ) - at[ 1 ] ) * cfg.ratio, 2 ) ) + .18;
-				rips.push( { s: shades[ i ], at: at, far: far, t: performance.now(), k: 0 } );
-			}
+			} else { ripple( i, from ); }
 			kick();
+		}
+		/** The colour spreads from the spot that was picked. */
+		function ripple( i, from ) {
+			if ( rips.length === 4 ) { base = rips.shift().s; }
+			// From the middle of the spot, or of what is on screen.
+			var at = [ ( W / 2 - fit[ 0 ] ) / fit[ 2 ], Math.min( .6, ( H / 2 - fit[ 1 ] ) / fit[ 3 ] ) ];
+			if ( ! second && from && from.classList.contains( 'sc-shade__spot' ) ) {
+				at = [ ( parseFloat( from.style.left ) + parseFloat( from.style.width ) / 2 ) / 100, ( parseFloat( from.style.top ) + parseFloat( from.style.height ) / 2 ) / 100 ];
+			}
+			// Far enough to pass every corner, wherever it starts.
+			var far = Math.sqrt( Math.pow( Math.max( at[ 0 ], 1 - at[ 0 ] ), 2 ) + Math.pow( Math.max( at[ 1 ], Math.max( 1, ( H - fit[ 1 ] ) / fit[ 3 ] ) - at[ 1 ] ) * cfg.ratio, 2 ) ) + .18;
+			rips.push( { s: shades[ i ], at: at, far: far, t: performance.now(), k: 0 } );
 		}
 
 		function four( c ) { return c ? [ c[ 0 ], c[ 1 ], c[ 2 ], 1 ] : null; }
@@ -630,6 +634,7 @@
 		}
 		function turn( to ) {
 			if ( turning || second === !! to ) { return; }
+			if ( ! live ) { onLive.push( function () { turn( to ); } ); wake(); return; }
 			turning = true;
 			var focus = root.contains( document.activeElement );
 			getTwo().then( function () {
@@ -687,21 +692,61 @@
 			} );
 		}
 
+		/** Make the canvas and start drawing. Called on the visitor's first action, or by a pick. */
+		function wake() {
+			if ( woke || dead ) { return; }
+			if ( ! known ) { wanted = true; return; }
+			woke = true;
+			try { gl = canvas.getContext( 'webgl', { antialias: false, alpha: true, premultipliedAlpha: true } ); } catch ( e ) {}
+			if ( ! gl ) { plain(); return; }
+			// The shader compiles in the background where the browser can do that: asking whether it is done would make
+			// the page wait for the graphics driver. The starting picture shows until it is.
+			var built = build( gl ), par = gl.getExtension( 'KHR_parallel_shader_compile' );
+			var go = function () {
+				if ( dead ) { return; }
+				prog = finish( gl, built );
+				if ( ! prog ) { plain(); return; }
+				setup();
+				size();
+				upload().then( function () {
+					if ( dead ) { return; }
+					live = true;
+					words( false );
+					if ( pend ) { base = pend.prev; ripple( cur, pend.from ); }
+					pend = null;
+					frame( performance.now() );
+					root.classList.add( 'is-live' );
+					kick();
+					var q = onLive;
+					onLive = [];
+					q.forEach( function ( f ) { f(); } );
+				} ).catch( function () { plain(); } );
+			};
+			if ( ! par ) { gl.flush(); setTimeout( go, 0 ); return; }
+			( function wait() {
+				if ( dead || gl.isContextLost() ) { plain(); return; }
+				if ( gl.getProgramParameter( built, par.COMPLETION_STATUS_KHR ) ) { go(); } else { requestAnimationFrame( wait ); }
+			}() );
+		}
+		/** The visitor's first action anywhere on the page. */
+		function arm() {
+			var evs = [ 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll' ], opt = { passive: true, capture: true };
+			var stop = function () { evs.forEach( function ( ev ) { window.removeEventListener( ev, act, opt ); } ); };
+			var act = function () { stop(); wake(); };
+			evs.forEach( function ( ev ) { window.addEventListener( ev, act, opt ); } );
+			off.push( stop );
+		}
+
 		words( false );
 		first.then( function ( p ) {
 			return learn( 0, p );
 		} ).then( function () {
-			if ( dead ) { return null; }
+			if ( dead ) { return; }
+			known = true;
 			wide();
 			on( window, 'resize', wide );
 			size();
-			return upload();
-		} ).then( function ( sent ) {
-			if ( dead || ! sent ) { return; }
-			live = true;
 			words( false );
-			frame( performance.now() );
-			root.classList.add( 'is-live' );
 			if ( spots ) { spots.hidden = false; }
 			if ( toggle ) {
 				toggle.hidden = false;
@@ -714,6 +759,7 @@
 				ro.observe( media );
 				off.push( function () { ro.disconnect(); } );
 			} else { on( window, 'resize', size ); }
+			if ( wanted ) { wake(); } else { arm(); }
 		} ).catch( function ( e ) {
 			// A missing mask, or a picture from another site that the browser will not let us read.
 			if ( window.console ) { console.warn( 'Shade Picker: the photo or its mask could not be used.', e ); }

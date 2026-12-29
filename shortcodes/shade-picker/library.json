@@ -2,7 +2,7 @@
   "title": "Shade Picker",
   "description": "Show one product photo in every colour it comes in. Visitors pick a shade and the new colour spreads across the photo, with an optional second picture (a close-up, the product in use).",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {
