@@ -12,15 +12,6 @@
 	var phone = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
 	function still() { return CFG.reducedMotion !== false && mq && mq.matches; }
 
-	var noncePromise = null;
-	function nonce(ajax) {
-		if (!noncePromise) {
-			noncePromise = fetch(ajax + '?action=fw_shop_nonce', { credentials: 'same-origin' })
-				.then(function (r) { return r.json(); }).then(function (j) { return (j && j.nonce) || ''; })
-				.catch(function () { return ''; });
-		}
-		return noncePromise;
-	}
 
 	function Book(root) {
 		var self = this;
@@ -104,23 +95,18 @@
 		leaf.addEventListener('animationend', function () { leaf.className = 'sc-mbk__leaf'; }, { once: true });
 	};
 
+	// window.fwShopCart (Shop 1.0.16+) adds, counts, bumps the header's cart and opens it when asked. An older Shop: the
+	// line's own page.
 	Book.prototype.add = function (btn) {
-		var self = this, d = this.d, li = btn.closest('.sc-mbk__item'), v = +btn.getAttribute('data-variant');
+		var self = this, d = this.d, li = btn.closest('.sc-mbk__item'), v = +btn.getAttribute('data-variant'), cart = window.fwShopCart;
 		if (!d.api || btn.classList.contains('is-busy')) { return; }
+		if (!cart) { var a = li && li.querySelector('a[href]'); if (a) { location.href = a.href; } return; }
 		btn.classList.add('is-busy'); btn.setAttribute('aria-busy', 'true');
-		nonce(d.ajax).then(function (n) {
-			var h = { 'Content-Type': 'application/json' };
-			if (n) { h['X-WP-Nonce'] = n; }
-			return fetch(d.api + 'cart/add', { method: 'POST', headers: h, credentials: 'same-origin', body: JSON.stringify({ variant: v, qty: 1 }) });
-		}).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
+		cart.add({ variant: v, qty: 1 }, { from: li, open: d.after === 'open' }).then(function (j) {
 			btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy');
-			if (j && typeof j.count !== 'undefined') {
-				[].forEach.call(document.querySelectorAll('[data-fw-shop-count]'), function (c) { c.textContent = j.count; c.setAttribute('data-n', j.count); });
-				document.dispatchEvent(new CustomEvent('fw-shop-cart-changed', { detail: { count: j.count } }));
-			}
-			if (!j || !j.ok) {
+			if (!j.ok) {
 				self.result.className = 'sc-mbk__result is-error';
-				self.result.textContent = (j && j.message) || d.failed;
+				self.result.textContent = j.message || d.failed;
 				return;
 			}
 			var name = self.info(li).name || '';
@@ -130,20 +116,7 @@
 			st.classList.remove('is-on'); void st.offsetWidth; st.classList.add('is-on');
 			self.result.className = 'sc-mbk__result is-ok';
 			self.result.textContent = String(d.added).replace('%s', name);
-			li.dispatchEvent(new CustomEvent('fw-shop-cart-added', { bubbles: true, detail: { line: j.line || '', count: j.count, variant: v, picks: {} } }));
-			self.headerCart();
-		}).catch(function () {
-			btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy');
-			self.result.className = 'sc-mbk__result is-error'; self.result.textContent = d.failed;
 		});
-	};
-	Book.prototype.headerCart = function () {
-		var box = document.querySelector('[data-fw-shop-hcart]') || document.querySelector('.fw-shop-hcart');
-		if (!box) { return; }
-		box.classList.remove('is-bump'); void box.offsetWidth; box.classList.add('is-bump');
-		if (this.d.after !== 'open') { return; }
-		var b = box.querySelector('.fw-shop-hcart__btn'), r = b && b.getBoundingClientRect();
-		if (box.hasAttribute('data-fw-shop-hcart') && r && r.bottom > 0 && r.top < window.innerHeight && b.getAttribute('aria-expanded') !== 'true') { b.click(); }
 	};
 
 	Book.prototype.bind = function () {

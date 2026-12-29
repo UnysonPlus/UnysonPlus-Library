@@ -2,7 +2,7 @@
   "title": "Weigh Scale",
   "description": "Shop products as buttons beside an old kitchen scale: each tap drops the dish onto the scale, the needle swings to the new weight and the grams and price count up. One button puts the whole pile in the cart.",
   "category": "Animation Engine",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "min_core": "",
   "requires": {
     "extensions": {

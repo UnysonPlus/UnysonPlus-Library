@@ -16,15 +16,6 @@
 	function still() { return CFG.reducedMotion !== false && mq && mq.matches; }
 	function fmt(t) { var a = [].slice.call(arguments, 1); return String(t).replace(/%(\d)\$s/g, function (m, n) { return a[n - 1]; }); }
 
-	var noncePromise = null;
-	function nonce(ajax) {
-		if (!noncePromise) {
-			noncePromise = fetch(ajax + '?action=fw_shop_nonce', { credentials: 'same-origin' })
-				.then(function (r) { return r.json(); }).then(function (j) { return (j && j.nonce) || ''; })
-				.catch(function () { return ''; });
-		}
-		return noncePromise;
-	}
 
 	function Scale(root) {
 		this.root = root;
@@ -185,62 +176,34 @@
 		this.sync(true, fmt(this.d.sAdded, this.items[i].name));
 	};
 
-	// Every dish in the cart: one call per product, with how many of it are on the scale.
+	// Every dish in the cart through window.fwShopCart (Shop 1.0.16+): one line per product, with how many of it are on
+	// the scale, one after another; it sets the count, bumps the header's cart and opens it. An older Shop: the failed text.
 	Scale.prototype.toCart = function () {
-		var self = this, d = this.d, btn = this.addBtn, counts = {}, order = [];
+		var self = this, d = this.d, btn = this.addBtn, counts = {}, order = [], cart = window.fwShopCart;
 		if (!btn || !this.pile.length || !d.api) { return; }
+		this.result.className = 'sc-wsc__result'; this.result.textContent = '';
+		if (!cart) { this.result.className = 'sc-wsc__result is-error'; this.result.textContent = d.failed; return; }
 		this.pile.forEach(function (i) { var v = self.items[i].variant; if (!counts[v]) { counts[v] = 0; order.push(v); } counts[v]++; });
 		btn.disabled = true; btn.classList.add('is-busy'); btn.setAttribute('aria-busy', 'true');
-		this.result.className = 'sc-wsc__result'; this.result.textContent = '';
-		var last = null, ok = true;
-		var chain = nonce(d.ajax).then(function (n) {
-			var h = { 'Content-Type': 'application/json' };
-			if (n) { h['X-WP-Nonce'] = n; }
-			return order.reduce(function (p, v) {
-				return p.then(function () {
-					if (!ok) { return null; }
-					return fetch(d.api + 'cart/add', { method: 'POST', headers: h, credentials: 'same-origin', body: JSON.stringify({ variant: v, qty: counts[v] }) })
-						.then(function (r) { return r.json().catch(function () { return {}; }); })
-						.then(function (j) {
-							last = j;
-							if (!j || !j.ok) { ok = false; return; }
-							// What went in comes off the scale, so a failure part-way leaves only what is still to add.
-							self.pile = self.pile.filter(function (i) { return self.items[i].variant !== v; });
-						});
-				});
-			}, Promise.resolve());
-		});
-		chain.then(function () {
+		var lines = order.map(function (v) { return { variant: v, qty: counts[v] }; });
+		cart.add(lines, { from: this.root, open: d.after !== 'cart' }).then(function (j) {
 			btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy');
-			if (last && typeof last.count !== 'undefined') {
-				[].forEach.call(document.querySelectorAll('[data-fw-shop-count]'), function (c) { c.textContent = last.count; c.setAttribute('data-n', last.count); });
-				document.dispatchEvent(new CustomEvent('fw-shop-cart-changed', { detail: { count: last.count } }));
-			}
+			// What went in comes off the scale, so a failure part-way leaves only what is still to add.
+			(j.results || []).forEach(function (r, k) {
+				if (r && r.ok) { self.pile = self.pile.filter(function (i) { return self.items[i].variant !== order[k]; }); }
+			});
 			self.sync(false);
-			if (!ok) {
+			if (!j.ok) {
 				self.result.className = 'sc-wsc__result is-error';
-				self.result.textContent = (last && last.message) || d.failed;
+				self.result.textContent = j.message || d.failed;
 				return;
 			}
-			self.root.dispatchEvent(new CustomEvent('fw-shop-cart-added', { bubbles: true, detail: { count: last && last.count, variants: counts } }));
-			if (d.after === 'cart' && (last.cart_url || d.cart)) { window.location.href = last.cart_url || d.cart; return; }
+			if (d.after === 'cart' && (j.cart_url || d.cart)) { window.location.href = j.cart_url || d.cart; return; }
 			self.result.className = 'sc-wsc__result is-ok';
 			self.result.textContent = d.done;
-			var url = last.cart_url || d.cart;
-			if (url) { var a = document.createElement('a'); a.href = url; a.textContent = last.cart_label || d.view; self.result.appendChild(a); }
-			self.headerCart();
-		}).catch(function () {
-			btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy'); btn.disabled = !self.pile.length;
-			self.result.className = 'sc-wsc__result is-error'; self.result.textContent = d.failed;
+			var url = j.cart_url || d.cart;
+			if (url) { var a = document.createElement('a'); a.href = url; a.textContent = j.cart_label || d.view; self.result.appendChild(a); }
 		});
-	};
-	// Bump the header's Shop Cart and open it, only when its icon can be seen.
-	Scale.prototype.headerCart = function () {
-		var box = document.querySelector('[data-fw-shop-hcart]') || document.querySelector('.fw-shop-hcart');
-		if (!box) { return; }
-		box.classList.remove('is-bump'); void box.offsetWidth; box.classList.add('is-bump');
-		var b = box.querySelector('.fw-shop-hcart__btn'), r = b && b.getBoundingClientRect();
-		if (box.hasAttribute('data-fw-shop-hcart') && r && r.bottom > 0 && r.top < window.innerHeight && b.getAttribute('aria-expanded') !== 'true') { b.click(); }
 	};
 
 	Scale.prototype.bind = function () {

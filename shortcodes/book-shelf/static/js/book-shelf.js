@@ -25,15 +25,6 @@
 		return a.finished ? a.finished.catch(function () {}) : new Promise(function (r) { a.onfinish = r; });
 	}
 
-	var noncePromise = null;
-	function nonce(ajax) {
-		if (!noncePromise) {
-			noncePromise = fetch(ajax + '?action=fw_shop_nonce', { credentials: 'same-origin' })
-				.then(function (r) { return r.json(); }).then(function (j) { return (j && j.nonce) || ''; })
-				.catch(function () { return ''; });
-		}
-		return noncePromise;
-	}
 
 	/* ------------------------------------------------------------------ Colours */
 
@@ -156,7 +147,11 @@
 			};
 			if (!img || (img.complete && img.naturalWidth)) { paint(); } else { img.addEventListener('load', paint, { once: true }); img.addEventListener('error', paint, { once: true }); }
 			var btn = bk.querySelector('.sc-bks__add');
-			if (btn) { btn.addEventListener('click', function (e) { e.preventDefault(); self.pull(bk, it, btn); }); }
+			if (btn) { btn.addEventListener('click', function (e) { e.preventDefault();
+				// An older Shop (no window.fwShopCart): the book's page instead.
+				if (!window.fwShopCart) { var a = bk.querySelector('a[href]'); if (a) { location.href = a.href; } return; }
+				self.pull(bk, it, btn);
+			}); }
 		});
 
 		if (root.classList.contains('sc-bks--rise') && !reduce && 'IntersectionObserver' in window) {
@@ -176,14 +171,10 @@
 
 	Shelf.prototype.say = function (t) { if (this.live) { this.live.textContent = ''; var l = this.live; setTimeout(function () { l.textContent = t; }, 30); } };
 
+	// window.fwShopCart (Shop 1.0.16+) adds the book, sets the cart count, sends fw-shop-cart-added and bumps the cart.
 	Shelf.prototype.request = function (it) {
-		var d = this.d;
-		if (!d.api) { return Promise.resolve({ ok: false }); }
-		return nonce(d.ajax).then(function (n) {
-			var h = { 'Content-Type': 'application/json' };
-			if (n) { h['X-WP-Nonce'] = n; }
-			return fetch(d.api + 'cart/add', { method: 'POST', headers: h, credentials: 'same-origin', body: JSON.stringify({ variant: it.v, qty: 1 }) });
-		}).then(function (r) { return r.json().catch(function () { return {}; }); }).catch(function () { return { ok: false }; });
+		if (!this.d.api || !window.fwShopCart) { return Promise.resolve({ ok: false }); }
+		return window.fwShopCart.add({ variant: it.v, qty: 1 }, { from: this.root });
 	};
 
 	Shelf.prototype.pull = function (bk, it, btn) {
@@ -197,16 +188,11 @@
 		Promise.all([req, show]).then(function (res) {
 			var j = res[0] || {}, f = res[1];
 			btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy');
-			if (typeof j.count !== 'undefined') {
-				[].forEach.call(document.querySelectorAll('[data-fw-shop-count]'), function (c) { c.textContent = j.count; c.setAttribute('data-n', j.count); });
-				try { document.dispatchEvent(new CustomEvent('fw-shop-cart-changed', { detail: { count: j.count } })); } catch (e) {}
-			}
 			if (!j.ok) {
 				if (f) { f.back(); } else { bk.classList.remove('is-gone'); }
 				self.say(j.message || d.w.failed);
 				return;
 			}
-			try { self.root.dispatchEvent(new CustomEvent('fw-shop-cart-added', { bubbles: true, detail: { line: j.line || '', count: j.count, variant: it.v } })); } catch (e) {}
 			var spine = { t: it.title, c: it.col || d.spine, k: it.ink || '#fff' };
 			var done = function () {
 				if (pile) { pile.add(spine, it.price); }

@@ -118,10 +118,6 @@ html.sc-pwall-locked, html.sc-pwall-locked body { overflow: hidden; }
 .sc-pwall__nav button:focus-visible { outline: 2px solid var(--pwl-accent, var(--color-primary, #c9a56a)); outline-offset: 2px; }
 
 /* The flight to the cart, and the cart's bump. */
-.sc-pwall__fly { position: fixed; left: 0; top: 0; z-index: 100100; pointer-events: none; object-fit: cover; border-radius: 4px; }
-.sc-pwall__fly--icon { width: 46px; height: 36px; object-fit: contain; border-radius: 0; }
-.is-pwl-bump { animation: sc-pwall-bump .5s cubic-bezier(.22, 1, .36, 1); }
-@keyframes sc-pwall-bump { 40% { transform: scale(1.18); } }
 
 /* With less motion: no flight, no fades. */
 .sc-pwall__stage.is-pwl-still *, .sc-pwall.is-pwl-still * { transition-duration: .01ms !important; transition-delay: 0s !important; }

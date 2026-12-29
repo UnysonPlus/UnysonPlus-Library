@@ -29,7 +29,7 @@
       "title": "Book Shelf",
       "description": "A bookcase of your Shop products: one shelf per category, each book standing turned so its cover and spine show. Hover turns a book face out; + pulls it off the shelf, opens it to its first line and drops it on a pile that is your cart.",
       "category": "Animation Engine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -43,8 +43,8 @@
       "icon": "book-shelf/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M0 0h16v1h-16zM0 7h16v1h-16zM0 15h16v1h-16zM0 1h1v14h-1zM15 1h1v14h-1z\"/><path d=\"M2 2h2v5h-2zM5 3h2v4h-2zM8 2h1v5h-1zM10 3h3v1h-3zM10 4h1v3h-1zM2 9h1v6h-1zM4 10h2v5h-2zM7 9h2v6h-2zM10 11h2v4h-2zM13 10h1v5h-1z\"/></svg>",
       "payload": "book-shelf/book-shelf.zip",
-      "sha256": "9ddd42fdd9821d02be1e12f20be61d52e74e12b2b6370ad796b1568c2aad6489",
-      "bytes": 28247
+      "sha256": "703da1114e05a748154cbc9e3f0e27289b814304fe0a72647e835ab4857e9585",
+      "bytes": 27707
     },
     "brush-stroke": {
       "slug": "brush-stroke",
@@ -409,7 +409,7 @@
       "title": "Menu Book",
       "description": "Shop products as an open menu book: the categories are tabs and each one turns a page. The left page lists the category's products with their weight, price and an Add button that stamps the line; the right page shows the photo of the dish you point at.",
       "category": "Animation Engine",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -423,8 +423,8 @@
       "icon": "menu-book/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 3h6v1h1v-1h7v11h-7v-1h-1v1h-6zM2 4v9h5v-9zM9 4v9h5v-9zM3 6h3v1h-3zM3 8h3v1h-3zM3 10h3v1h-3zM10 6h3v4h-3z\"/></svg>",
       "payload": "menu-book/menu-book.zip",
-      "sha256": "cb625cf5cb70d94a3af8aa1eac8e2225624668e3510ecb1436af807446312835",
-      "bytes": 20150
+      "sha256": "adc60d6110ce43b18904c6a7f3e417867ed22ca6f032f076c0fbe4068f69e3a1",
+      "bytes": 19259
     },
     "photo-prints": {
       "slug": "photo-prints",
@@ -474,7 +474,7 @@
       "title": "Product Arc",
       "description": "Shop products on a big turning board: the middle one large, the others smaller towards the sides. Turn it with arrows, a drag or the keys; the panel underneath shows the middle product's options and price and adds it to the cart.",
       "category": "Animation Engine",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -488,8 +488,8 @@
       "icon": "product-arc/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 10h3v3h-3zM6 6h4v4h-4zM11 10h3v3h-3zM1 4h2v1h-2zM13 4h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM5 2h6v1h-6zM6 12h4v1h-4zM7 13h2v1h-2z\"/></svg>",
       "payload": "product-arc/product-arc.zip",
-      "sha256": "c0a9eedbacdf25a8fdf78500e0e7842f7cd9c4fe9c76485977659319b159c62e",
-      "bytes": 27399
+      "sha256": "4d4bed7840e51d320b2b4639a72dc55daa29121e70d7196b381903c390b0cfc0",
+      "bytes": 26100
     },
     "product-builder": {
       "slug": "product-builder",
@@ -517,7 +517,7 @@
       "title": "Product Stage",
       "description": "A first screen for a product line: one big cut-out product on a stage, a huge faint word sliding behind it, and a pick for each product. Picking one swaps the product, the backdrop colour, the word, the words and price, and the garnish floating round it. Works with the Shop: the button adds the product to the cart.",
       "category": "Animation Engine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -530,15 +530,15 @@
       "icon": "product-stage/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M6 1h2v2h-2zM5 3h4v10h-4zM6 6h2v2h-2zM1 13h11v1h-11zM12 2h3v3h-3zM12 6h3v3h-3zM12 10h3v3h-3zM13 3h1v1h-1zM2 5h1v1h-1zM10 4h1v1h-1zM2 9h1v1h-1z\"/></svg>",
       "payload": "product-stage/product-stage.zip",
-      "sha256": "a25f333e3a259376e293608103a3f1faa599a7cf7021282706d87dab29b2edf9",
-      "bytes": 31288
+      "sha256": "0eea105305644ffc429330dc472256c1fc92abca7b8ed4d6c62bf23344924fc2",
+      "bytes": 29824
     },
     "product-wall": {
       "slug": "product-wall",
       "title": "Product Wall",
       "description": "A wall of your Shop products, one picture each, edge to edge. Click one and its picture flies up to fill the screen, with a panel beside it: the name, the price, a short spec, the sizes or colours and Add to cart. Arrows step through the others; Back flies it home into the wall.",
       "category": "Animation Engine",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -552,8 +552,8 @@
       "icon": "product-wall/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h4v3h-4zM6 2h4v3h-4zM11 2h4v3h-4zM1 6h4v3h-4zM11 6h4v3h-4zM1 10h4v3h-4zM6 10h4v3h-4zM11 10h4v3h-4zM6 6h4v3h-4zM7 7h2v1h-2z\"/></svg>",
       "payload": "product-wall/product-wall.zip",
-      "sha256": "d13d6e5acf495e3f392b3cbcf4990451945e784a8a93d6f03e8ca6b6e2510bb6",
-      "bytes": 31234
+      "sha256": "9ef5b39a46e712392fb8fd4964bc3a8f28efe7100710af7bb6aaabcd1f744c28",
+      "bytes": 29289
     },
     "scroll-counter": {
       "slug": "scroll-counter",
@@ -582,7 +582,7 @@
       "title": "Seat Map",
       "description": "A seating plan for a play, a concert or a screening, drawn from a Shop performance. Visitors see which seats are free, pick theirs on the map or ask for the best seats together, and add them to the cart. Price bands, aisles, wheelchair spaces, restricted views and standing room come from the performance's Seating plan.",
       "category": "Animation Engine",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -596,8 +596,8 @@
       "icon": "seat-map/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M3 1h10v2h-10zM1 5h3v3h-3zM5 5h3v3h-3zM9 5h2v3h-2zM12 5h3v3h-3zM1 9h3v3h-3zM5 9h3v3h-3zM12 9h3v3h-3zM9 9h2v3h-2zM9 13h2v2h-2zM5 13h3v2h-3zM1 13h3v2h-3zM12 13h3v2h-3z\"/></svg>",
       "payload": "seat-map/seat-map.zip",
-      "sha256": "d0382019a1f4f205609ad9af2c58ffe1d1fe71de8d2b3c965bba7cc16f3f792d",
-      "bytes": 1100972
+      "sha256": "c8083e8fd74a50f7caf184cbc1713d996fff18bc1e09ee395977f3d72d2b44ba",
+      "bytes": 1101155
     },
     "shade-picker": {
       "slug": "shade-picker",
@@ -712,7 +712,7 @@
       "title": "Weigh Scale",
       "description": "Shop products as buttons beside an old kitchen scale: each tap drops the dish onto the scale, the needle swings to the new weight and the grams and price count up. One button puts the whole pile in the cart.",
       "category": "Animation Engine",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -726,8 +726,8 @@
       "icon": "weigh-scale/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M3 1h10v1h-10zM7 2h2v2h-2zM2 4h12v10h-12zM4 6h8v6h-8zM7 8h2v3h-2zM9 7h1v1h-1z\"/></svg>",
       "payload": "weigh-scale/weigh-scale.zip",
-      "sha256": "813d413a1a8a3c66fc3fc815c17a2361f7583de5ab40a3a1d27a2b6ebdae0e5f",
-      "bytes": 23612
+      "sha256": "02f1bf91b27488ed3da92beb919a03a5e8ba409ba5e07f18633d12686d52a82c",
+      "bytes": 22676
     },
     "wipe-reveal": {
       "slug": "wipe-reveal",

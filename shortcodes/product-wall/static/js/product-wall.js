@@ -31,15 +31,6 @@
 	function pad(n) { return (n < 10 ? '0' : '') + n; }
 
 	var EASE = 'cubic-bezier(.76,0,.24,1)';
-	var noncePromise = null;
-	function nonce(ajax) {
-		if (!noncePromise) {
-			noncePromise = fetch(ajax + '?action=fw_shop_nonce', { credentials: 'same-origin' })
-				.then(function (r) { return r.json(); }).then(function (j) { return (j && j.nonce) || ''; })
-				.catch(function () { return ''; });
-		}
-		return noncePromise;
-	}
 	// The box (in the picture's own shape) that covers a rectangle.
 	function cover(x, y, w, h, R) { var bw = Math.max(w, h * R), bh = bw / R; return { x: x + (w - bw) / 2, y: y + (h - bh) / 2, w: bw, h: bh }; }
 	function tf(b, ref) { return 'translate(' + b.x + 'px,' + b.y + 'px) scale(' + (b.w / ref.w) + ')'; }
@@ -267,85 +258,36 @@
 		var price = q('.sc-pwall__price'), add = q('.sc-pwall__add'), see = q('.sc-pwall__see');
 		price.innerHTML = v ? v.price : it.price; // the Shop's own price HTML
 		price.hidden = !price.textContent.trim();
-		var buy = it.buy && this.d.api;
+		var buy = it.buy && this.d.api && window.fwShopCart;
 		add.hidden = !buy;
 		add.disabled = !v || v.out;
 		add.textContent = v && v.out ? (v.stock || this.d.label) : this.d.label;
 		see.hidden = !!buy; see.href = it.url;
 	};
+	// window.fwShopCart (Shop 1.0.16+) adds, counts and flies to the header's cart: the picture shrinks into it, or the
+	// icon rides up. An older Shop: the panel shows "See the product" instead of the add button.
 	Wall.prototype.add = function () {
-		var self = this, d = this.d, i = this.cur, v = this.variant(i), q = this.q, st = this.stage;
+		var self = this, d = this.d, i = this.cur, v = this.variant(i), q = this.q, st = this.stage, cart = window.fwShopCart;
 		var btn = q('.sc-pwall__add'), note = q('.sc-pwall__note');
 		if (!v) { note.className = 'sc-pwall__note is-error'; note.textContent = d.choose; return; }
-		if (!d.api || btn.classList.contains('is-busy')) { return; }
+		if (!d.api || !cart || btn.classList.contains('is-busy')) { return; }
 		btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-busy');
-		nonce(d.ajax).then(function (n) {
-			var h = { 'Content-Type': 'application/json' };
-			if (n) { h['X-WP-Nonce'] = n; }
-			return fetch(d.api + 'cart/add', { method: 'POST', headers: h, credentials: 'same-origin', body: JSON.stringify({ variant: v.id, qty: 1 }) });
-		}).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
+		var opts = { from: st };
+		if (!this.still && d.fly !== 'none') {
+			if (d.fly === 'icon' && d.icon) { opts.icon = d.icon; opts.from = btn; }
+			else { opts.fly = this.shown(); opts.flyOpts = { part: 0.3, x: window.innerWidth <= 860 ? 0.5 : d.x }; }
+		}
+		cart.add({ variant: v.id, qty: 1 }, opts).then(function (j) {
 			btn.disabled = false; btn.removeAttribute('aria-busy'); btn.classList.remove('is-busy');
 			if (self.cur === i && !st.contains(document.activeElement)) { btn.focus({ preventScroll: true }); }
-			var count = function () {
-				if (typeof j.count === 'undefined') { return; }
-				[].forEach.call(document.querySelectorAll('[data-fw-shop-count]'), function (c) { c.textContent = j.count; c.setAttribute('data-n', j.count); });
-				try { document.dispatchEvent(new CustomEvent('fw-shop-cart-changed', { detail: { count: j.count } })); } catch (e) {}
-			};
 			note.className = 'sc-pwall__note ' + (j.ok ? 'is-ok' : 'is-error');
 			note.textContent = (j.message || d.failed) + ' ';
 			if (j.ok) {
 				if (j.cart_url) { var a = document.createElement('a'); a.href = j.cart_url; a.textContent = j.cart_label || ''; note.appendChild(a); }
 				btn.classList.add('is-added'); btn.textContent = d.added;
 				setTimeout(function () { if (self.cur === i) { btn.classList.remove('is-added'); self.price(); } }, 1800);
-				try { st.dispatchEvent(new CustomEvent('fw-shop-cart-added', { bubbles: true, detail: { line: j.line || '', count: j.count, variant: v.id } })); } catch (e) {}
-				self.fly(btn, count);
-			} else {
-				count();
 			}
-		}).catch(function () {
-			btn.disabled = false; btn.removeAttribute('aria-busy'); btn.classList.remove('is-busy');
-			note.className = 'sc-pwall__note is-error'; note.textContent = d.failed;
 		});
-	};
-	// To the header's cart (the first cart count that can be seen): the picture shrinks into it, or the icon rides up.
-	Wall.prototype.fly = function (btn, done) {
-		var to = null, d = this.d;
-		[].some.call(document.querySelectorAll('[data-fw-shop-count]'), function (c) {
-			var t = c.closest('a') || c, r = t.getBoundingClientRect();
-			if (r.width && r.height && r.bottom > 0 && r.top < window.innerHeight) { to = t; return true; }
-			return false;
-		});
-		var bump = function () {
-			done();
-			if (!to) { return; }
-			to.classList.remove('is-pwl-bump'); void to.offsetWidth; to.classList.add('is-pwl-bump');
-			setTimeout(function () { to.classList.remove('is-pwl-bump'); }, 520);
-		};
-		if (!to || this.still || d.fly === 'none' || !btn.animate) { bump(); return; }
-		var c = to.getBoundingClientRect(), f;
-		if (d.fly === 'icon' && d.icon) {
-			var a = btn.getBoundingClientRect(), x0 = a.left + a.width / 2 - 23, y0 = a.top - 40, x1 = c.left + c.width / 2 - 23, y1 = c.top + c.height / 2 - 18;
-			f = document.createElement('img'); f.src = d.icon; f.alt = ''; f.className = 'sc-pwall__fly sc-pwall__fly--icon';
-			document.body.appendChild(f);
-			f.animate([
-				{ transform: 'translate(' + x0 + 'px,' + (y0 + 30) + 'px)', opacity: 0 },
-				{ transform: 'translate(' + x0 + 'px,' + y0 + 'px)', opacity: 1, offset: 0.12 },
-				{ transform: 'translate(' + (x0 + 40) + 'px,' + y0 + 'px) rotate(-14deg)', offset: 0.3 },
-				{ transform: 'translate(' + ((x0 + x1) / 2) + 'px,' + (Math.min(y0, y1) - 60) + 'px) rotate(-8deg)', offset: 0.65 },
-				{ transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(.5)', opacity: 0 }
-			], { duration: 1300, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = function () { f.remove(); bump(); };
-			return;
-		}
-		var img = this.shown(), r = img.getBoundingClientRect(), w = Math.min(220, r.width * 0.3), h = w * (r.height / r.width);
-		var sx = r.left + r.width * this.d.x - w / 2, sy = r.top + r.height / 2 - h / 2;
-		if (window.innerWidth <= 860) { sx = r.left + r.width / 2 - w / 2; }
-		f = document.createElement('img'); f.src = img.currentSrc || img.src; f.alt = ''; f.className = 'sc-pwall__fly';
-		f.style.cssText = 'left:' + sx + 'px;top:' + sy + 'px;width:' + w + 'px;height:' + h + 'px';
-		document.body.appendChild(f);
-		f.animate([
-			{ transform: 'translate(0,0) scale(1)', opacity: 1 },
-			{ transform: 'translate(' + (c.left + c.width / 2 - sx - w / 2) + 'px,' + (c.top + c.height / 2 - sy - h / 2) + 'px) scale(.08)', opacity: 0.6 }
-		], { duration: 800, easing: 'cubic-bezier(.5,0,.75,0)' }).onfinish = function () { f.remove(); bump(); };
 	};
 
 	/* ---------------------------------------------------------------- Controls */

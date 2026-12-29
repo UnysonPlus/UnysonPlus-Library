@@ -549,9 +549,11 @@
 		btn.classList.add('is-busy');
 		var label = btn.textContent;
 		btn.textContent = t.adding;
-		this.headers(true).then(function (h) {
-			return fetch(d.api + 'seats/add', { method: 'POST', credentials: 'same-origin', headers: h, body: JSON.stringify({ product: d.map.product, seats: self.picked, standing: self.standing }) });
-		}).then(function (r) { return r.json(); }).then(function (j) {
+		// window.fwShopCart (Shop 1.0.16+) sends it with the Shop's key, sets the cart count and bumps the header's cart.
+		var cart = window.fwShopCart, body = { product: d.map.product, seats: self.picked, standing: self.standing };
+		(cart ? cart.post('seats/add', body) : this.headers(true).then(function (h) {
+			return fetch(d.api + 'seats/add', { method: 'POST', credentials: 'same-origin', headers: h, body: JSON.stringify(body) });
+		}).then(function (r) { return r.json(); })).then(function (j) {
 			btn.classList.remove('is-busy');
 			btn.textContent = label;
 			if (!j) { throw new Error('empty'); }
@@ -562,8 +564,10 @@
 				self.picked = [];
 				self.standing = 0;
 				picked.forEach(function (id) { if (self.byId[id]) { self.paint(self.byId[id]); } });
-				[].forEach.call(document.querySelectorAll('[data-fw-shop-count]'), function (c) { c.textContent = j.count; c.setAttribute('data-n', j.count); });
-				try { document.dispatchEvent(new CustomEvent('fw-shop-cart-changed', { detail: { count: j.count } })); } catch (e) {}
+				if (cart) { cart.count(j.count); cart.bump(); } else {
+					[].forEach.call(document.querySelectorAll('[data-fw-shop-count]'), function (c) { c.textContent = j.count; c.setAttribute('data-n', j.count); });
+					try { document.dispatchEvent(new CustomEvent('fw-shop-cart-changed', { detail: { count: j.count } })); } catch (e) {}
+				}
 				try { self.root.dispatchEvent(new CustomEvent('fw-shop-cart-added', { bubbles: true, detail: { line: '', count: j.count, variant: j.added[0] } })); } catch (e) {}
 			} else {
 				(j.taken || []).forEach(function (id) { var at = self.picked.indexOf(id); if (at > -1) { self.picked.splice(at, 1); } if (self.byId[id]) { self.paint(self.byId[id]); } });

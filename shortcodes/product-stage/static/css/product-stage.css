@@ -105,9 +105,6 @@
 .sc-pst__count b { color: var(--pst-ink); font-weight: 700; }
 
 /* the flying picture (to the cart) */
-.sc-pst__fly { position: fixed; z-index: 99999; pointer-events: none; object-fit: contain; transition: transform .8s cubic-bezier(.5, 0, .3, 1), opacity .8s; }
-.is-pst-bump { animation: pst-bump .35s var(--pst-ease, ease); }
-@keyframes pst-bump { 50% { transform: scale(1.25); } }
 
 /* the entrance, from 0.1 opacity (never from nothing: the first paint already shows it) */
 .sc-pst--in .sc-pst__copy > *, .sc-pst--in .sc-pst__picks { animation: pst-rise 1s var(--pst-ease) both; }

@@ -20,15 +20,6 @@
 		none: []
 	};
 
-	var noncePromise = null;
-	function nonce(ajax) {
-		if (!noncePromise) {
-			noncePromise = fetch(ajax + '?action=fw_shop_nonce', { credentials: 'same-origin' })
-				.then(function (r) { return r.json(); }).then(function (j) { return (j && j.nonce) || ''; })
-				.catch(function () { return ''; });
-		}
-		return noncePromise;
-	}
 	function pad(n) { return (n < 10 ? '0' : '') + n; }
 	function deepOf(it) { return it.deep || 'color-mix(in srgb,' + it.c + ' 32%,#000)'; }
 
@@ -300,48 +291,18 @@
 
 	/* ---------------------------------------------------------------- The Shop */
 
+	/* window.fwShopCart (Shop 1.0.16+) adds, counts and flies to the cart; an older Shop: the button opens the product. */
 	Stage.prototype.buy = function (e) {
-		var self = this, d = this.d, it = this.items[this.cur], btn = this.btn;
-		if (!it || !it.buy || !it.variant || !d.api || d.editor) { return; }
+		var self = this, d = this.d, it = this.items[this.cur], btn = this.btn, cart = window.fwShopCart;
+		if (!it || !it.buy || !it.variant || !d.api || d.editor || !cart) { return; }
 		e.preventDefault();
 		this.stopAuto();
 		btn.classList.add('is-busy'); btn.setAttribute('aria-busy', 'true');
-		var end = function () { btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy'); };
-		nonce(d.ajax).then(function (n) {
-			var h = { 'Content-Type': 'application/json' };
-			if (n) { h['X-WP-Nonce'] = n; }
-			return fetch(d.api + 'cart/add', { method: 'POST', headers: h, credentials: 'same-origin', body: JSON.stringify({ variant: it.variant, qty: 1 }) });
-		}).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (j) {
-			end();
-			if (typeof j.count !== 'undefined') {
-				[].forEach.call(document.querySelectorAll('[data-fw-shop-count]'), function (c) { c.textContent = j.count; });
-				document.dispatchEvent(new CustomEvent('fw-shop-cart-changed', { detail: { count: j.count } }));
-			}
+		cart.add({ variant: it.variant, qty: 1 }, { from: this.el, fly: this.img, flyOpts: { turn: 25, cut: true, max: 520 } }).then(function (j) {
+			btn.classList.remove('is-busy'); btn.removeAttribute('aria-busy');
 			if (self.note) { self.note.textContent = j.ok ? (j.message || d.added) : (j.message || d.failed); }
-			if (j.ok) {
-				self.el.dispatchEvent(new CustomEvent('fw-shop-cart-added', { bubbles: true, detail: { line: j.line, count: j.count, variant: it.variant } }));
-				if (!self.reduce) { self.fly(); }
-			} else if (!self.note) { window.alert(d.failed); }
-		}).catch(function () { end(); if (self.note) { self.note.textContent = d.failed; } });
-	};
-	Stage.prototype.fly = function () {
-		var to = null, img = this.img;
-		[].some.call(document.querySelectorAll('[data-fw-shop-count]'), function (c) {
-			var t = c.closest('a,button') || c, r = t.getBoundingClientRect();
-			if (r.width && r.height && r.bottom > 0 && r.top < window.innerHeight) { to = t; return true; }
-			return false;
+			else if (!j.ok) { window.alert(d.failed); }
 		});
-		if (!to || !img.animate) { return; }
-		var a = img.getBoundingClientRect(), b = to.getBoundingClientRect(), f = document.createElement('img');
-		f.className = 'sc-pst__fly'; f.src = img.currentSrc || img.src; f.alt = '';
-		f.style.cssText = 'left:' + a.left + 'px;top:' + a.top + 'px;width:' + a.width + 'px;height:' + a.height + 'px';
-		document.body.appendChild(f);
-		f.animate([
-			{ transform: 'translate(0,0) scale(1)', opacity: 1 },
-			{ transform: 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (b.top + b.height / 2 - a.top - a.height / 2) + 'px) scale(.06) rotate(25deg)', opacity: .5 }
-		], { duration: 800, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = function () {
-			f.remove(); to.classList.add('is-pst-bump'); setTimeout(function () { to.classList.remove('is-pst-bump'); }, 360);
-		};
 	};
 
 	function init() {
