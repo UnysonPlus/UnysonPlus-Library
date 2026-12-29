@@ -583,14 +583,16 @@
 
 	Seats.prototype.roomInit = function () {
 		var self = this, host = this.root.querySelector('[data-room]'), r = this.d.room, cfg = window.upwSeatCfg || {};
-		if (!host || !r || !cfg.room) { return; }
+		if (!host || !r || !cfg.room) { if (r) { this.fold(false, true); } return; }
 		var gl = false;
 		try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
-		if (!gl) { host.hidden = true; return; }
+		if (!gl) { host.hidden = true; this.fold(false, true); return; }
 		var phone = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
-		if (phone && r.phone === 'none') { host.hidden = true; return; }
+		if (phone && r.phone === 'none') { host.hidden = true; this.fold(false, true); return; }
 		this.roomHost = host;
 		host.classList.add('is-room-on');
+		var fb = this.root.querySelector('[data-fold]');
+		if (fb) { fb.addEventListener('click', function () { self.fold(fb.getAttribute('aria-expanded') === 'true'); }); }
 		var back = host.querySelector('[data-room-back]');
 		if (back) { back.addEventListener('click', function () { if (self.room) { self.room.overview(); } }); }
 		var start = function () { self.roomStart(); };
@@ -639,6 +641,10 @@
 				light: r.light,
 				chandelier: r.chandelier,
 				boxes: r.boxes,
+				finish: r.finish,
+				view: r.view,
+				curtainStart: r.curtainStart,
+				assets: String(cfg.three || '').replace(/js\/vendor\/[^\/?]*(\?.*)?$/, 'img/room/'),
 				reduced: !!cfg.reducedMotion && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 				colours: {
 					wall: r.colours.wall, curtain: r.colours.curtain, trim: r.colours.trim, seat: r.colours.seat, free: r.colours.free,
@@ -651,9 +657,24 @@
 					var v = host.querySelector('[data-room-view]');
 					if (v) { v.textContent = s ? fmt(self.t.viewFrom, s.label) : ''; }
 				},
-				onFail: function () { host.classList.add('is-failed'); }
+				onReady: function () { self.fold(true); },
+				onFail: function () { host.classList.add('is-failed'); self.fold(false, true); }
 			});
-		}).catch(function () { host.classList.remove('is-loading'); host.classList.add('is-failed'); });
+		}).catch(function () { host.classList.remove('is-loading'); host.classList.add('is-failed'); self.fold(false, true); });
+	};
+
+	/**
+	 * "The seating plan: behind a button": once the room is up, the plan folds away behind a button that opens it again.
+	 * It never folds while the room cannot be used (a phone that opens it on a tap, no 3D, an error): then it is the way in.
+	 */
+	Seats.prototype.fold = function (shut, gone) {
+		var btn = this.root.querySelector('[data-fold]'), plan = this.root.querySelector('[data-plan]');
+		if (!btn || !plan) { return; }
+		if (gone) { btn.parentNode.hidden = true; plan.hidden = false; this.root.classList.remove('is-plan-folded'); return; }
+		plan.hidden = !!shut;
+		btn.setAttribute('aria-expanded', shut ? 'false' : 'true');
+		btn.textContent = btn.getAttribute(shut ? 'data-open' : 'data-close');
+		this.root.classList.toggle('is-plan-folded', !!shut);
 	};
 
 	Seats.prototype.roomSync = function () {

@@ -117,7 +117,7 @@ $options = array(
 				'value'   => 'band',
 				'choices' => array(
 					'band'   => __( 'In their price colours (like the plan)', 'fw' ),
-					'velvet' => __( 'All in the seat colour, free seats lit in gold', 'fw' ),
+					'velvet' => __( 'Free seats in gold, taken ones in the seat colour', 'fw' ),
 				),
 			),
 			'room_light'    => array(
@@ -127,6 +127,45 @@ $options = array(
 				'choices' => array(
 					'lit'  => __( 'Lit: lamps, a stage light and soft reflections', 'fw' ),
 					'flat' => __( 'Flat: even light and plain colours, like a painted model (lighter on slow devices)', 'fw' ),
+				),
+			),
+			'room_finish'   => array(
+				'type'    => 'select',
+				'label'   => __( 'Finish', 'fw' ),
+				'desc'    => __( 'Rich adds about 0.9 MB of textures to load and asks more of the graphics card: best for a room that leads the page.', 'fw' ),
+				'value'   => 'simple',
+				'choices' => array(
+					'simple' => __( 'Simple: plain shaded materials (the lightest)', 'fw' ),
+					'rich'   => __( 'Rich: velvet, carpet, wood and carved gilt, soft shadows and glowing lamps', 'fw' ),
+				),
+			),
+			'room_view'     => array(
+				'type'    => 'select',
+				'label'   => __( 'First view', 'fw' ),
+				'value'   => 'close',
+				'choices' => array(
+					'close' => __( 'Over the seats, close to the stage', 'fw' ),
+					'house' => __( 'From the back of the house: the whole arch and every row', 'fw' ),
+				),
+			),
+			'room_curtain_start' => array(
+				'type'    => 'select',
+				'label'   => __( 'Curtain at the start', 'fw' ),
+				'desc'    => __( 'Theatre look, with Curtains on.', 'fw' ),
+				'value'   => 'part',
+				'choices' => array(
+					'part'   => __( 'Parts when the room has loaded', 'fw' ),
+					'closed' => __( 'Stays closed under a spotlight, and rises when a seat is picked', 'fw' ),
+				),
+			),
+			'room_plan'     => array(
+				'type'    => 'select',
+				'label'   => __( 'The seating plan', 'fw' ),
+				'desc'    => __( 'Behind a button, the room leads; the plan, which works with a keyboard and a screen reader, is one click away. It always shows when the room cannot (phones that open the room on a tap, no 3D, an error).', 'fw' ),
+				'value'   => 'below',
+				'choices' => array(
+					'below'  => __( 'Under the room', 'fw' ),
+					'button' => __( 'Behind a "See the seating plan" button', 'fw' ),
 				),
 			),
 			'room_chandelier' => $switch( __( 'Chandelier', 'fw' ), __( 'Theatre look: a lit chandelier over the stalls.', 'fw' ), 'yes' ),
@@ -154,8 +193,8 @@ $options = array(
 			'room_wall'     => $colour( __( 'Walls', 'fw' ), '', '' ),
 			'room_curtain'  => $colour( __( 'Curtains and pelmet', 'fw' ), '', '' ),
 			'room_trim'     => $colour( __( 'Gilt trim', 'fw' ), __( 'The arch, the stage lip, the balcony rails and the chandelier.', 'fw' ), '' ),
-			'room_seat'     => $colour( __( 'Seat colour', 'fw' ), __( 'For "All in the seat colour". Empty = deep red velvet.', 'fw' ), '' ),
-			'room_free'     => $colour( __( 'Free seat light', 'fw' ), __( 'For "All in the seat colour". Empty = gold.', 'fw' ), '' ),
+			'room_seat'     => $colour( __( 'Taken seat colour', 'fw' ), __( 'For "Free seats in gold". Empty = deep red velvet.', 'fw' ), '' ),
+			'room_free'     => $colour( __( 'Free seat colour', 'fw' ), __( 'For "Free seats in gold". Empty = gold.', 'fw' ), '' ),
 		),
 	),
 	'tab_look'     => array(

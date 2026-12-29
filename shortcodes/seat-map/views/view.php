@@ -118,6 +118,10 @@ if ( $yes( 'room' ) && ! $editor ) {
 		'curve'    => (int) $num( 'room_curve', 60, 0, 100 ),
 		'curtains' => $yes( 'room_curtains' ),
 		'fly'      => $yes( 'room_fly' ),
+		'finish'   => $pick( 'room_finish', array( 'simple', 'rich' ), 'simple' ),
+		'view'     => $pick( 'room_view', array( 'close', 'house' ), 'close' ),
+		'curtainStart' => $pick( 'room_curtain_start', array( 'part', 'closed' ), 'part' ),
+		'plan'     => $pick( 'room_plan', array( 'below', 'button' ), 'below' ),
 		'backdrop' => is_array( $bd ) && ! empty( $bd['url'] ) ? esc_url_raw( $bd['url'] ) : '',
 		'colours'  => array(
 			'wall'    => $hue( 'room_wall' ),
@@ -238,6 +242,9 @@ $upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_at
 		<button type="button" class="sc-seats__room-open" data-room-open><?php esc_html_e( 'See the room in 3D', 'fw' ); ?></button>
 		<p class="sc-seats__room-fail"><?php esc_html_e( 'The 3D room could not open on this device. The plan below has every seat.', 'fw' ); ?></p>
 	</div>
+	<?php if ( 'button' === $room['plan'] ) : ?>
+	<p class="sc-seats__fold"><button type="button" class="sc-seats__fold-btn" data-fold aria-expanded="true" aria-controls="<?php echo esc_attr( $uid ); ?>-plan" data-open="<?php esc_attr_e( 'See the seating plan', 'fw' ); ?>" data-close="<?php esc_attr_e( 'Hide the seating plan', 'fw' ); ?>"><?php esc_html_e( 'Hide the seating plan', 'fw' ); ?></button></p>
+	<?php endif; ?>
 	<?php endif; ?>
 	<?php if ( $yes( 'legend' ) ) : ?>
 	<ul class="sc-seats__key" aria-label="<?php esc_attr_e( 'Prices', 'fw' ); ?>">
@@ -248,7 +255,7 @@ $upw_wrest = ( $upw_wrap && function_exists( 'fw_attr_to_html' ) ) ? ' ' . fw_at
 		<li class="sc-seats__key-state"><i class="is-picked"></i><?php echo esc_html( $data['t']['picked'] ); ?></li>
 	</ul>
 	<?php endif; ?>
-	<div class="sc-seats__plan" data-plan>
+	<div class="sc-seats__plan" data-plan id="<?php echo esc_attr( $uid ); ?>-plan">
 		<noscript><p><?php esc_html_e( 'Choose your seats on the performance\'s page:', 'fw' ); ?> <?php foreach ( $shows as $s ) : ?><a href="<?php echo esc_url( $s['url'] ); ?>"><?php echo esc_html( $s['title'] ); ?></a> <?php endforeach; ?></p></noscript>
 	</div>
 	<div class="sc-seats__tip" role="tooltip" id="<?php echo esc_attr( $uid ); ?>-tip" hidden></div>
