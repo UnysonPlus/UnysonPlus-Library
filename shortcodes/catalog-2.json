@@ -199,7 +199,7 @@
       "title": "Dust to Form",
       "description": "A pinned 3D scroll scene: as the page scrolls, a cloud of pigment flies onto the surfaces of a model and turns to stone, leftover pigment settles as a ribbon of ink on the floor, the solid lit model fades in with soft shadows and fog, and the camera moves in, under up to three captions. A built-in stone colonnade, or your own .glb model. Fewer particles on phones, no swirl for reduced motion, and plain captions without the script.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -212,8 +212,8 @@
       "icon": "dust-form/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 3h12v2h-12zM3 6h2v7h-2zM7 6h2v7h-2zM11 6h2v7h-2zM1 14h14v1h-14z\"/><path d=\"M4 0h1v1h-1zM10 1h1v1h-1zM7 0h1v1h-1zM13 1h1v1h-1zM1 1h1v1h-1z\"/></svg>",
       "payload": "dust-form/dust-form.zip",
-      "sha256": "af61be41b805561191737de652a6cda95ade9a7d50a388aff347940802b8956b",
-      "bytes": 22619
+      "sha256": "548ee70e0506b4b6e6772be645e90e2f907c9b496fce91b539c042740c150581",
+      "bytes": 22617
     },
     "explore-scene": {
       "slug": "explore-scene",
@@ -309,7 +309,7 @@
       "title": "Ink Smoke",
       "description": "Drifting ink that fills the section you drop it in: a fluid simulation that blooms open when the section comes into view, drifts slowly, and swirls where the visitor moves the pointer. Two ink colours, a printed grain, behind or over the content. Pauses off screen, settles into one still frame for reduced motion, and draws nothing where WebGL 2 is missing.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -322,8 +322,8 @@
       "icon": "ink-smoke/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" aria-hidden=\"true\"><path d=\"M8.5 1.5c2.6 0 4.3 1.6 4.3 3.6 0 1.5-1.1 2.4-2.3 2.4-.9 0-1.5-.6-1.5-1.3 0-.6.4-1 .9-1 .3 0 .5.1.6.3.1-.9-.7-1.8-2-1.8-1.8 0-3.2 1.5-3.2 3.6 0 2.4 1.9 4.2 4.4 4.2 1.9 0 3.4-.9 4.3-2.3l.9.6c-1.1 1.8-3 2.9-5.3 2.9-3.2 0-5.6-2.3-5.6-5.4 0-3.2 2.3-5.8 5.5-5.8z\"/></svg>",
       "payload": "ink-smoke/ink-smoke.zip",
-      "sha256": "2224dcaf87f5d508258bdaef856156b8f43429ecead07b50e13a3e29c3e93c47",
-      "bytes": 15868
+      "sha256": "c8adfb36d655f1214bf16745b591ce4fb9d3f28bd28f73693655f20ec3ce0e88",
+      "bytes": 15821
     },
     "instagram": {
       "slug": "instagram",
