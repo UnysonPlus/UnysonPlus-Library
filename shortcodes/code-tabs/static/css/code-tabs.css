@@ -170,3 +170,9 @@
 @media (prefers-reduced-motion: reduce) {
 	.sc-ctb__caret { animation: none; }
 }
+
+/* No title bar and a single snippet: no bar at all. The copy button floats in the code's top-right corner, and the
+   language name stays for screen readers only. */
+.sc-ctb--bare .sc-ctb__bar { position: absolute; top: 8px; right: 8px; z-index: 2; min-height: 0; padding: 0; background: none; border: 0; }
+.sc-ctb--bare .sc-ctb__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sc-ctb--bare .sc-ctb__copy { background: var(--ctb-bar); }

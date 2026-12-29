@@ -46,6 +46,7 @@
 	overflow: hidden;
 	font-size: 13px;
 	line-height: 1.35;
+	container-type: inline-size; /* the A/B number is sized from the picture's width, not the window's */
 }
 .sc-apc__key { display: inline-flex; align-items: center; gap: 6px; color: var(--apc-mute); font-size: 12px; white-space: nowrap; }
 .sc-apc__key i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
@@ -66,7 +67,7 @@
 .sc-apc i.is-a { background: color-mix(in srgb, var(--apc-ink) 22%, transparent); }
 .sc-apc i.is-b { background: var(--apc-accent); }
 .sc-apc__stat { display: flex; flex-direction: column; gap: 3px; flex: none; max-width: 46%; }
-.sc-apc__stat b { font-size: clamp(26px, 2.4vw, 34px); line-height: 1; font-weight: 800; letter-spacing: -.02em; color: var(--apc-accent); font-variant-numeric: tabular-nums; }
+.sc-apc__stat b { font-size: clamp(26px, 2.4vw, 34px); font-size: clamp(18px, 11.5cqi, 34px); white-space: nowrap; line-height: 1; font-weight: 800; letter-spacing: -.02em; color: var(--apc-accent); font-variant-numeric: tabular-nums; }
 .sc-apc__stat small { margin-bottom: 8px; color: var(--apc-mute); font-size: 12px; }
 
 /* Switches */
@@ -169,3 +170,12 @@
 	.sc-apc__day { font-size: 10px; padding-right: 3px; }
 	.sc-apc__grid { gap: 3px; }
 }
+
+/* Settings: the picture keeps the card's picture height exactly, so a row of cards lines up. The rows share the
+   room that is left after the note: they shrink (down to the switch's own height) instead of growing the panel,
+   and stay at their usual size when there is room. Six rows need a picture height of about 220 px. */
+.sc-apc__pic:has(> .sc-apc__sw) { height: var(--apc-h, 170px); min-height: 0; box-sizing: border-box; }
+.sc-apc__sw { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 0; }
+.sc-apc__sw .sc-apc__rows { flex: 0 1 auto; min-height: 0; }
+.sc-apc__sw .sc-apc__rows li { flex: 1 1 38px; min-height: 22px; max-height: 38px; padding-top: 0; padding-bottom: 0; }
+.sc-apc__sw .sc-apc__note { flex: none; }

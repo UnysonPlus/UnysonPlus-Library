@@ -2,7 +2,7 @@
   "title": "Code Tabs",
   "description": "A code window with a tab per language, where the code types itself when it comes into view or when a tab is picked, with light syntax colours, a copy button and an optional cycle through the tabs. For SDK and API pages, install steps and developer-facing heroes. The code is in the page as text, so it reads without the script.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

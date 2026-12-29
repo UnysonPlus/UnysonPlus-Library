@@ -2,7 +2,7 @@
   "title": "App Card",
   "description": "A feature card with a small working picture of a product that plays when it comes into view: an A/B test whose bars grow and result counts up, a settings list where a switch flips on, a week grid where one slot lights up, or an activity log whose lines arrive one by one. For app and SaaS feature grids. Every picture reads without the script.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

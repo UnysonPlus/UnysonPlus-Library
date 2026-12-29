@@ -15,7 +15,8 @@
 	.sc-pwall--dim .sc-pwall__grid:hover .sc-pwall__tile:not(:hover) img.sc-pwall__img { filter: brightness(.62); }
 }
 
-.sc-pwall__tag { position: absolute; left: 6px; right: 6px; bottom: 3.2%; z-index: 2; text-align: center; font-size: 11px; font-weight: 500; letter-spacing: .22em; line-height: 1.4; text-transform: uppercase; color: rgba(239, 233, 223, .82); transition: opacity .4s; }
+/* The tag carries its own dark fade, so it reads on a light photo too, and the fade comes and goes with it. */
+.sc-pwall__tag { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 34px 6px max(10px, 3.2%); background: linear-gradient(0deg, rgba(5, 5, 6, .72), rgba(5, 5, 6, .38) 55%, rgba(5, 5, 6, 0)); text-shadow: 0 1px 8px rgba(5, 5, 6, .6); text-align: center; font-size: 11px; font-weight: 500; letter-spacing: .22em; line-height: 1.4; text-transform: uppercase; color: rgba(239, 233, 223, .82); transition: opacity .4s; }
 .sc-pwall__tag b { display: block; font-family: var(--fw-heading-font, inherit); font-size: 13px; font-weight: 600; letter-spacing: .2em; color: #efe9df; }
 .sc-pwall--tags-hover .sc-pwall__tag, .sc-pwall__tag.is-under { opacity: 0; }
 .sc-pwall__tile:hover .sc-pwall__tag.is-under, .sc-pwall__tile:focus-visible .sc-pwall__tag.is-under { opacity: 1; }

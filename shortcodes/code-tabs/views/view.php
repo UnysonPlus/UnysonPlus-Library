@@ -77,6 +77,9 @@ foreach ( $tabs as $t ) {
 }
 
 $cls = array( 'sc-ctb', 'sc-ctb--' . $theme, 'sc-ctb--chrome-' . $chrome );
+if ( 'none' === $chrome && count( $tabs ) < 2 ) {
+	$cls[] = 'sc-ctb--bare'; // no title bar and no tabs: the code alone, with the copy button in its corner
+}
 if ( $yes( 'numbers', 'no' ) ) {
 	$cls[] = 'sc-ctb--numbers';
 }
