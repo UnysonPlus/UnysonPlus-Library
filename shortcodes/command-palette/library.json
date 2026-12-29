@@ -1,0 +1,13 @@
+{
+  "title": "Command Palette",
+  "description": "A quick-search window like an app's. It types a few queries by itself and shows the matching results one by one, with their keyboard keys and the matched letters lit; it steps down the results, clears and types the next. Visitors can type into it to filter the list, move with the arrow keys and open a result with Enter; each result can be a link. Light or dark, grouped results, icons. Without the script it is a still window with every result.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}
