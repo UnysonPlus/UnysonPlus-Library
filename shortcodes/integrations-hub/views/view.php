@@ -111,10 +111,24 @@ $sides = function () use ( $n ) {
 	return array( $pts, $h );
 };
 // ---- a line from an app to the middle (the pulses run app -> middle) ----
-$path = function ( $p, $c, $kind ) use ( $curved ) {
+$path = function ( $p, $c, $kind, $trim = 0 ) use ( $curved ) {
 	$f = function ( $v ) {
 		return round( $v, 1 );
 	};
+	// Plain tiles: start the line at the logo's edge, so it never shows through an outline icon.
+	if ( $trim > 0 ) {
+		if ( ! $curved ) {
+			$to = $c;
+		} elseif ( 'sides' === $kind ) {
+			$to = array( $c[0], $p[1] );
+		} else {
+			$to = array( ( $p[0] + $c[0] ) / 2 - ( $c[1] - $p[1] ) / 6, ( $p[1] + $c[1] ) / 2 + ( $c[0] - $p[0] ) / 6 );
+		}
+		$len = hypot( $to[0] - $p[0], $to[1] - $p[1] );
+		if ( $len > $trim * 2 ) {
+			$p = array( $p[0] + ( $to[0] - $p[0] ) / $len * $trim, $p[1] + ( $to[1] - $p[1] ) / $len * $trim );
+		}
+	}
 	if ( ! $curved ) {
 		return 'M' . $f( $p[0] ) . ' ' . $f( $p[1] ) . 'L' . $f( $c[0] ) . ' ' . $f( $c[1] );
 	}
@@ -129,10 +143,10 @@ $path = function ( $p, $c, $kind ) use ( $curved ) {
 	$dy = $c[1] - $p[1];
 	return 'M' . $f( $p[0] ) . ' ' . $f( $p[1] ) . 'Q' . $f( $mx - $dy / 6 ) . ' ' . $f( $my + $dx / 6 ) . ' ' . $f( $c[0] ) . ' ' . $f( $c[1] );
 };
-$svg = function ( $pts, $c, $w, $h, $kind, $class ) use ( $path ) {
+$svg = function ( $pts, $c, $w, $h, $kind, $class, $trim = 0 ) use ( $path ) {
 	$o = '<svg class="sc-ihub__lines ' . $class . '" viewBox="0 0 ' . $w . ' ' . round( $h ) . '" preserveAspectRatio="none" aria-hidden="true" focusable="false">';
 	foreach ( $pts as $i => $p ) {
-		$d  = $path( $p, $c, $kind );
+		$d  = $path( $p, $c, $kind, $trim );
 		$o .= '<path class="sc-ihub__line" data-i="' . $i . '" d="' . $d . '" pathLength="100"/>';
 		$o .= '<path class="sc-ihub__pulse" data-i="' . $i . '" d="' . $d . '" pathLength="100" style="--d:' . round( fmod( $i * 0.53, 2.4 ), 2 ) . 's"/>';
 	}
@@ -140,20 +154,21 @@ $svg = function ( $pts, $c, $w, $h, $kind, $class ) use ( $path ) {
 };
 
 list( $rp, $rt ) = $ring();
+$tile_style = $tag( 'tile', 'card', array( 'card', 'circle', 'plain' ) );
+$cut        = 'plain' === $tile_style ? 4.6 : 0; // x tile % = half the logo, in viewBox units
 if ( 'sides' === $layout ) {
 	list( $sp, $sh ) = $sides();
 	$main  = $sp;
 	$box_h = $sh;
 	$tile  = 9; // % of the width
-	$draw  = $svg( $sp, array( 500, $sh / 2 ), 1000, $sh, 'sides', 'sc-ihub__lines--wide' ) . $svg( $rp, array( 500, 500 ), 1000, 1000, 'orbit', 'sc-ihub__lines--ring' );
+	$draw  = $svg( $sp, array( 500, $sh / 2 ), 1000, $sh, 'sides', 'sc-ihub__lines--wide', 9 * $cut ) . $svg( $rp, array( 500, 500 ), 1000, 1000, 'orbit', 'sc-ihub__lines--ring', $rt * $cut );
 } else {
 	$main  = $rp;
 	$box_h = 1000;
 	$tile  = $rt;
-	$draw  = $svg( $rp, array( 500, 500 ), 1000, 1000, 'orbit', '' );
+	$draw  = $svg( $rp, array( 500, 500 ), 1000, 1000, 'orbit', '', $rt * $cut );
 }
 
-$tile_style = $tag( 'tile', 'card', array( 'card', 'circle', 'plain' ) );
 $classes    = array( 'sc-ihub', 'sc-ihub--' . $layout, 'sc-ihub--' . $tile_style, 'sc-ihub--names-' . $tag( 'names', 'hover', array( 'hover', 'always' ) ) );
 $pulses     = $tag( 'pulses', 'loop', array( 'loop', 'once', 'off' ) );
 $classes[]  = 'sc-ihub--pulses-' . $pulses;
