@@ -82,7 +82,7 @@
 	Stage.prototype.place = function (it, entering) {
 		var self = this, g = it.g || [];
 		if (!g.length || !this.slots.length) { return; }
-		var s = this.el.getBoundingClientRect(), r = this.prod.getBoundingClientRect();
+		var s = this.el.getBoundingClientRect(), r = lay(this.prod, this.el, s);
 		if (!r.height) { return; }
 		// The picture as drawn inside its box (object-fit: contain).
 		var nw = this.img.naturalWidth || it.w || 1, nh = this.img.naturalHeight || it.h || 1, nr = nw / nh, br = r.width / r.height;
@@ -90,8 +90,10 @@
 		var cx = r.left - s.left + r.width / 2, cy = r.top - s.top + r.height / 2;
 		var u = Math.max(h, w * .75), yu = Math.max(h, u * .6);
 		var phone = window.innerWidth <= 760, k = this.d.gsize * (phone ? .6 : 1);
-		var pr = this.picks ? this.picks.getBoundingClientRect() : null, cr = this.copy.getBoundingClientRect();
+		var pr = this.picks ? lay(this.picks, this.el, s) : null, cr = lay(this.copy, this.el, s);
 		var picksOverlapX = pr && pr.left < r.right && pr.right > r.left;
+		var obst = [];
+		[pr, cr].forEach(function (b) { if (b && b.width && b.height) { obst.push({ l: b.left - s.left, t: b.top - s.top, r: b.right - s.left, b: b.bottom - s.top }); } });
 		var out = [];
 		this.slots.forEach(function (sl, i) {
 			var gw = sl[2] * u * k, sx = sl[0] > 0 ? 1 : -1;
@@ -102,6 +104,12 @@
 			if (cr.left >= r.right - 4) { x = Math.min(x, cr.left - s.left - gw * .2); }
 			if (pr && picksOverlapX && pr.top >= r.bottom - 20) { y = Math.min(y, pr.top - s.top - gw * .55); }
 			if (cr.top >= r.bottom - 20) { y = Math.min(y, cr.top - s.top - gw * .55); }
+			// Then, whatever the layout: no piece on the picks or the words. A piece that still touches one (with room
+			// for its float and the pointer drift) moves out by the shortest way that stays on the stage and clear of
+			// the other; one that cannot is left out.
+			var pt = avoid(x, y, gw, sl[4], obst, s);
+			if (!pt) { return; }
+			x = pt[0]; y = pt[1];
 			var len = Math.hypot(sl[0], sl[1]) || 1;
 			var el = document.createElement('div');
 			el.className = 'sc-pst__gar' + (sl[5] ? ' is-front' : '') + (sl[6] ? ' is-blur' : '') + (entering ? ' is-off' : '');
@@ -121,6 +129,42 @@
 		}
 		this.parallax();
 	};
+	// A box where the layout puts it, in page pixels like getBoundingClientRect(), but without the entrance's moves
+	// (the first garnish is placed while the words, the picks and the product are still rising in).
+	function lay(e, root, s) {
+		var x = 0, y = 0, n = e;
+		while (n && n !== root) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+		if (n !== root) { return e.getBoundingClientRect(); }
+		var l = s.left + root.clientLeft + x, t = s.top + root.clientTop + y, w = e.offsetWidth, h = e.offsetHeight;
+		return { left: l, top: t, right: l + w, bottom: t + h, width: w, height: h };
+	}
+
+	// Keeps a garnish piece (centre x, y; width gw) off the given boxes, all in stage coordinates. Returns the new centre,
+	// or null when no short move clears every box while staying on the stage.
+	function avoid(x, y, gw, depth, obst, s) {
+		var m = 10 + (+depth || 0) * 22, hx = gw * .5 + m, hy = gw * .58 + m;
+		function hits(px, py) {
+			for (var i = 0; i < obst.length; i++) {
+				var o = obst[i];
+				if (px + hx > o.l && px - hx < o.r && py + hy > o.t && py - hy < o.b) { return true; }
+			}
+			return false;
+		}
+		if (!hits(x, y)) { return [x, y]; }
+		var cand = [];
+		obst.forEach(function (o) {
+			cand.push([o.l - hx, y], [o.r + hx, y], [x, o.t - hy], [x, o.b + hy]);
+		});
+		cand.sort(function (a, b) { return Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y); });
+		for (var k = 0; k < cand.length; k++) {
+			var c = cand[k];
+			if (c[0] - gw * .3 < 0 || c[0] + gw * .3 > s.width || c[1] - gw * .3 < 0 || c[1] + gw * .3 > s.height) { continue; }
+			if (Math.hypot(c[0] - x, c[1] - y) > Math.max(gw * 3, 260)) { break; }
+			if (!hits(c[0], c[1])) { return c; }
+		}
+		return null;
+	}
+
 	Stage.prototype.parallax = function () {
 		if (this.reduce || !this.d.drift) { return; }
 		var mx = this.mx, my = this.my;
