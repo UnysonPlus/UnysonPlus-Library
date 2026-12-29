@@ -1,0 +1,67 @@
+/* Release Notes Feed. Selectors are doubled where the theme styles lists, links and paragraphs. */
+.sc-rnf { width: 100%; max-width: var(--rnf-w, 560px); margin-inline: auto; box-sizing: border-box; color: var(--rnf-text, inherit); font-size: 15px; line-height: 1.5; }
+.sc-rnf *, .sc-rnf *::before, .sc-rnf *::after { box-sizing: border-box; }
+.sc-rnf .sc-rnf__heading { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rnf-acc, #2563eb); }
+.sc-rnf .sc-rnf__list { list-style: none; margin: 0; padding: 0; }
+.sc-rnf .sc-rnf__entry { position: relative; margin: 0; padding: 0; }
+.sc-rnf .sc-rnf__entry::before { content: none; }
+.sc-rnf .sc-rnf__card { display: block; color: inherit; text-decoration: none; border-radius: 10px; transition: background .2s, box-shadow .2s, transform .2s; }
+.sc-rnf a.sc-rnf__card:hover, .sc-rnf a.sc-rnf__card:focus-visible { color: inherit; text-decoration: none; }
+.sc-rnf a.sc-rnf__card:focus-visible { outline: 2px solid var(--rnf-acc, #2563eb); outline-offset: 2px; }
+.sc-rnf__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; }
+.sc-rnf__tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; --t: var(--rnf-acc, #2563eb); color: var(--t); background: color-mix(in srgb, var(--t) 12%, transparent); }
+.sc-rnf__tag--improved { --t: #7c3aed; }
+.sc-rnf__tag--fixed { --t: #059669; }
+.sc-rnf__tag--security { --t: #c2410c; }
+.sc-rnf__ver { font-weight: 700; font-variant-numeric: tabular-nums; }
+.sc-rnf__date { opacity: .62; }
+.sc-rnf__title { display: block; margin-top: 4px; font-size: 16.5px; font-weight: 650; line-height: 1.35; }
+.sc-rnf__text { display: block; margin-top: 4px; opacity: .78; }
+.sc-rnf a.sc-rnf__card .sc-rnf__title::after { content: " →"; opacity: 0; transition: opacity .2s; }
+.sc-rnf a.sc-rnf__card:hover .sc-rnf__title::after, .sc-rnf a.sc-rnf__card:focus-visible .sc-rnf__title::after { opacity: .7; }
+.sc-rnf .sc-rnf__all { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--rnf-acc, #2563eb); text-decoration: none; }
+.sc-rnf .sc-rnf__all:hover { text-decoration: underline; }
+
+/* Timeline: dots on a line. */
+.sc-rnf--timeline .sc-rnf__list { padding-left: 30px; }
+.sc-rnf--timeline .sc-rnf__entry { padding-bottom: 22px; }
+.sc-rnf--timeline .sc-rnf__entry:last-child { padding-bottom: 0; }
+.sc-rnf--timeline .sc-rnf__entry::after { content: ""; position: absolute; left: -26px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--rnf-card, #fff); box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 30%, transparent); }
+.sc-rnf--timeline .sc-rnf__entry--first::after { background: var(--rnf-acc, #2563eb); box-shadow: 0 0 0 4px color-mix(in srgb, var(--rnf-acc, #2563eb) 18%, transparent); }
+.sc-rnf--timeline .sc-rnf__list { background: linear-gradient(color-mix(in srgb, currentColor 18%, transparent), color-mix(in srgb, currentColor 18%, transparent)) 9px 10px / 1px calc(100% - 20px) no-repeat; }
+.sc-rnf--timeline .sc-rnf__card { margin: -6px -10px; padding: 6px 10px; }
+.sc-rnf--timeline a.sc-rnf__card:hover { background: color-mix(in srgb, currentColor 5%, transparent); }
+
+/* Cards. */
+.sc-rnf--cards .sc-rnf__entry { padding-bottom: 12px; }
+.sc-rnf--cards .sc-rnf__entry:last-child { padding-bottom: 0; }
+.sc-rnf--cards .sc-rnf__card { padding: 16px 18px; background: var(--rnf-card, #fff); box-shadow: 0 0 0 1px rgba(15, 23, 42, .07), 0 6px 18px -8px rgba(15, 23, 42, .16); }
+.sc-rnf--cards .sc-rnf__entry--first .sc-rnf__card { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--rnf-acc, #2563eb) 45%, transparent), 0 10px 26px -10px rgba(15, 23, 42, .22); }
+.sc-rnf--cards a.sc-rnf__card:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(15, 23, 42, .09), 0 12px 26px -10px rgba(15, 23, 42, .24); }
+
+/* Compact: one line each. */
+.sc-rnf--compact .sc-rnf__card { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 2px; border-radius: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+.sc-rnf--compact .sc-rnf__entry:last-child .sc-rnf__card { border-bottom: 0; }
+.sc-rnf--compact .sc-rnf__title { margin: 0; font-size: 15px; order: 2; flex: 1 1 12em; }
+.sc-rnf--compact .sc-rnf__meta { order: 1; }
+
+/* The pulsing dot on the newest. */
+.sc-rnf--live .sc-rnf__entry--first .sc-rnf__ver::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; vertical-align: .1em; background: var(--rnf-acc, #2563eb); animation: rnf-live 2s ease-out infinite; }
+.sc-rnf--live.sc-rnf--timeline .sc-rnf__entry--first .sc-rnf__ver::before { display: none; }
+.sc-rnf--live.sc-rnf--timeline .sc-rnf__entry--first::after { animation: rnf-live-ring 2s ease-out infinite; }
+@keyframes rnf-live { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rnf-acc, #2563eb) 55%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
+@keyframes rnf-live-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rnf-acc, #2563eb) 50%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+
+/* The arrival: the older releases start moved up into the newest one's place and slide down as it fades in. Only
+   transforms move, so the list keeps its height and nothing below it shifts. */
+.sc-rnf--slide.is-js .sc-rnf__entry { transition: transform .75s cubic-bezier(.2, .8, .2, 1); }
+.sc-rnf--slide.is-js .sc-rnf__entry--first .sc-rnf__card { transition: opacity .45s .3s, transform .6s .25s cubic-bezier(.2, .8, .2, 1); }
+.sc-rnf--slide.is-js .sc-rnf__entry--first::after { transition: transform .4s .45s cubic-bezier(.34, 1.56, .64, 1); }
+.sc-rnf--slide.is-js:not(.is-in) .sc-rnf__entry:not(.sc-rnf__entry--first) { transform: translateY(calc(-1 * var(--rnf-shift, 0px))); }
+.sc-rnf--slide.is-js:not(.is-in) .sc-rnf__entry--first .sc-rnf__card { opacity: 0; transform: translateY(-14px); }
+.sc-rnf--slide.is-js:not(.is-in) .sc-rnf__entry--first::after { transform: scale(0); }
+
+@media (prefers-reduced-motion: reduce) {
+	.sc-rnf--live .sc-rnf__entry--first .sc-rnf__ver::before, .sc-rnf--live.sc-rnf--timeline .sc-rnf__entry--first::after { animation: none; }
+	.sc-rnf .sc-rnf__card, .sc-rnf--slide.is-js .sc-rnf__entry, .sc-rnf--slide.is-js .sc-rnf__entry--first .sc-rnf__card { transition: none; }
+}

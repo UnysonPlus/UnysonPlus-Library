@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+<rect width="320" height="200" fill="#f5f7fb"/>
+<text x="56" y="34" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1" fill="#2563eb">WHAT’S NEW</text>
+<path d="M62 54v118" stroke="#d6dbe5" stroke-width="1.5"/>
+<circle cx="62" cy="56" r="10" fill="#2563eb" opacity=".16"/><circle cx="62" cy="56" r="5.5" fill="#2563eb"/>
+<rect x="80" y="47" width="30" height="13" rx="6.5" fill="#dbe6fd"/><text x="95" y="56.5" text-anchor="middle" font-family="Arial" font-size="8" font-weight="700" fill="#2563eb">New</text>
+<text x="118" y="57" font-family="Arial" font-size="10" font-weight="700" fill="#1d2330">2.4</text><text x="138" y="57" font-family="Arial" font-size="9" fill="#8a93a3">30 Dec</text>
+<text x="80" y="76" font-family="Arial" font-size="12.5" font-weight="700" fill="#1d2330">Shared dashboards</text>
+<rect x="80" y="83" width="170" height="5" rx="2.5" fill="#dfe3ea"/>
+<circle cx="62" cy="108" r="4.5" fill="#fff" stroke="#c3c9d4" stroke-width="1.5"/>
+<rect x="80" y="100" width="44" height="13" rx="6.5" fill="#ece4fd"/><text x="102" y="109.5" text-anchor="middle" font-family="Arial" font-size="8" font-weight="700" fill="#7c3aed">Improved</text>
+<text x="132" y="110" font-family="Arial" font-size="10" font-weight="700" fill="#1d2330">2.3.2</text>
+<text x="80" y="128" font-family="Arial" font-size="12" font-weight="700" fill="#1d2330">Faster exports</text>
+<circle cx="62" cy="154" r="4.5" fill="#fff" stroke="#c3c9d4" stroke-width="1.5"/>
+<rect x="80" y="146" width="34" height="13" rx="6.5" fill="#d9f2e8"/><text x="97" y="155.5" text-anchor="middle" font-family="Arial" font-size="8" font-weight="700" fill="#059669">Fixed</text>
+<text x="122" y="156" font-family="Arial" font-size="10" font-weight="700" fill="#1d2330">2.3.1</text>
+<text x="80" y="174" font-family="Arial" font-size="12" font-weight="700" fill="#1d2330">Time zones in reports</text>
+</svg>

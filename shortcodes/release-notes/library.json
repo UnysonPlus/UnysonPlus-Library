@@ -1,0 +1,13 @@
+{
+  "title": "Release Notes Feed",
+  "description": "A short list of your recent releases: version, date, a tag such as New, Improved, Fixed or Security, a title and a line of text, each linking to its changelog if you like. When it comes into view the newest release slides in at the top and pushes the others down, with a pulsing dot, so the product looks active. Timeline, cards or compact rows. A plain list without the script.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

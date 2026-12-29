@@ -681,6 +681,27 @@
       "sha256": "52cb29769eb54e47419596299b38ee60828a6e20a32b4dbb3ef647ea3575ef28",
       "bytes": 29299
     },
+    "release-notes": {
+      "slug": "release-notes",
+      "title": "Release Notes Feed",
+      "description": "A short list of your recent releases: version, date, a tag such as New, Improved, Fixed or Security, a title and a line of text, each linking to its changelog if you like. When it comes into view the newest release slides in at the top and pushes the others down, with a pulsing dot, so the product looks active. Timeline, cards or compact rows. A plain list without the script.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "release-notes/thumb.svg",
+      "icon": "release-notes/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#b3b3b3\" stroke-width=\"1.3\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M3 2.5v11\"/><circle cx=\"3\" cy=\"3.5\" r=\"1.4\" fill=\"#b3b3b3\"/><circle cx=\"3\" cy=\"8\" r=\"1.2\"/><circle cx=\"3\" cy=\"12.5\" r=\"1.2\"/><path d=\"M6.5 3.5h7M6.5 8h5.5M6.5 12.5h6\"/></svg>",
+      "payload": "release-notes/release-notes.zip",
+      "sha256": "7e9f508a62c7301a69e6889b6778b5b7598047c8cd7573d650a852245e65d549",
+      "bytes": 12825
+    },
     "scroll-counter": {
       "slug": "scroll-counter",
       "title": "Scroll Counter",
