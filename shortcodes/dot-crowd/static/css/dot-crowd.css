@@ -30,7 +30,7 @@
 .sc-dcr__state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .sc-dcr__state:empty { display: none; }
 .sc-dcr.is-alarm .sc-dcr__state { color: var(--dcr-alarm); border-color: color-mix(in srgb, var(--dcr-alarm) 50%, transparent); }
-.sc-dcr .sc-dcr__pct { margin: 0; font-size: 14px; opacity: .85; }
+.sc-dcr .sc-dcr__pct { margin: 0; font-size: 14px; color: inherit; opacity: .85; }
 .sc-dcr .sc-dcr__pct b { font-size: clamp(26px, 3vw, 38px); font-weight: 800; letter-spacing: -.02em; margin-right: 4px; font-variant-numeric: tabular-nums; opacity: 1; color: var(--dcr-ftext); }
 .sc-dcr .sc-dcr__steps { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
 .sc-dcr .sc-dcr__steps li { margin: 0; opacity: .55; transition: opacity .3s, color .3s, border-color .3s, background-color .3s; }

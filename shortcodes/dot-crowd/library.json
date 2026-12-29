@@ -2,7 +2,7 @@
   "title": "Dot Crowd",
   "description": "A crowd of dots, your users, that light up in a ranked and slightly clustered order up to a percentage: on a loop through stages (1%, 10%, 50%, everyone), once when it comes into view, or with the scroll. With an optional frame: a label, a state, the percentage and step chips. For rollouts, people reached, seats filling and capacity.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

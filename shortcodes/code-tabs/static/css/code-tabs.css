@@ -1,0 +1,172 @@
+/* Code Tabs: a code window with a tab per language; the code types itself. */
+.sc-ctb {
+	--ctb-accent: var(--color-primary, #00b295);
+	--ctb-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+	--ctb-lh: 1.65;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	border-radius: var(--ctb-radius, 12px);
+	background: var(--ctb-bg);
+	color: var(--ctb-ink);
+	overflow: hidden;
+	text-align: left;
+}
+.sc-ctb--dark {
+	--ctb-bg: #12161f;
+	--ctb-ink: #e6e9ef;
+	--ctb-bar: rgba(255, 255, 255, .05);
+	--ctb-line: rgba(255, 255, 255, .08);
+	--ctb-mute: rgba(230, 233, 239, .52);
+	--ctb-str: #9fdcab;
+	--ctb-num: #f5c07a;
+	--ctb-fn: #8cc4ff;
+	--ctb-type: #f2a7d6;
+}
+.sc-ctb--light {
+	--ctb-bg: #f7f7f5;
+	--ctb-ink: #23262d;
+	--ctb-bar: rgba(0, 0, 0, .035);
+	--ctb-line: rgba(0, 0, 0, .08);
+	--ctb-mute: rgba(35, 38, 45, .55);
+	--ctb-str: #2c7a3f;
+	--ctb-num: #a35a00;
+	--ctb-fn: #1f5fbf;
+	--ctb-type: #a33a85;
+}
+.sc-ctb--light { border: 1px solid var(--ctb-line); }
+.sc-ctb--shadow { box-shadow: 0 24px 48px -24px rgba(12, 16, 24, .45), 0 2px 6px rgba(12, 16, 24, .12); }
+
+/* The bar: dots, tabs, the file name, copy */
+.sc-ctb__bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 6px 10px 6px 14px;
+	background: var(--ctb-bar);
+	border-bottom: 1px solid var(--ctb-line);
+	font: 500 13px/1.2 var(--ctb-mono);
+}
+.sc-ctb--chrome-none .sc-ctb__bar { padding-left: 8px; }
+.sc-ctb__dots { display: inline-flex; gap: 7px; flex: none; }
+.sc-ctb__dots i { width: 11px; height: 11px; border-radius: 50%; background: currentColor; opacity: .22; }
+.sc-ctb__tabs { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.sc-ctb__tabs::-webkit-scrollbar { display: none; }
+.sc-ctb .sc-ctb__tab,
+.sc-ctb .sc-ctb__copy {
+	appearance: none;
+	margin: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--ctb-mute);
+	font: inherit;
+	line-height: 1.2;
+	letter-spacing: 0;
+	text-transform: none;
+	box-shadow: none;
+	cursor: pointer;
+	transition: color .2s, background-color .2s;
+}
+.sc-ctb .sc-ctb__tab { flex: none; padding: 7px 11px; white-space: nowrap; }
+.sc-ctb .sc-ctb__tab:hover { color: var(--ctb-ink); background: var(--ctb-bar); }
+.sc-ctb .sc-ctb__tab.is-on { color: var(--ctb-ink); background: var(--ctb-line); box-shadow: inset 0 -2px 0 var(--ctb-accent); }
+.sc-ctb .sc-ctb__tab:focus-visible,
+.sc-ctb .sc-ctb__copy:focus-visible { outline: 2px solid var(--ctb-accent); outline-offset: 1px; }
+.sc-ctb:not(.is-js) .sc-ctb__tab:not(.is-on) { display: none; }
+.sc-ctb__name { color: var(--ctb-ink); }
+.sc-ctb__file { margin-left: auto; color: var(--ctb-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sc-ctb .sc-ctb__copy { display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 7px 10px; }
+.sc-ctb .sc-ctb__copy[hidden] { display: none; }
+.sc-ctb .sc-ctb__file + .sc-ctb__copy { margin-left: 0; }
+.sc-ctb .sc-ctb__tabs + .sc-ctb__copy,
+.sc-ctb .sc-ctb__name + .sc-ctb__copy,
+.sc-ctb .sc-ctb__dots + .sc-ctb__copy { margin-left: auto; }
+.sc-ctb .sc-ctb__copy:hover { color: var(--ctb-ink); background: var(--ctb-bar); }
+.sc-ctb .sc-ctb__copy.is-copied { color: var(--ctb-accent); }
+
+/* The code: every panel in one cell, so the window is as tall as the longest tab */
+.sc-ctb__body {
+	display: grid;
+	min-height: calc(var(--ctb-lines, 4) * var(--ctb-size, 14px) * var(--ctb-lh) + 40px);
+	max-height: var(--ctb-max, none);
+	overflow: auto;
+}
+.sc-ctb__panel { grid-area: 1 / 1; min-width: 0; }
+.sc-ctb__panel[hidden] { display: block; visibility: hidden; }
+.sc-ctb .sc-ctb__code {
+	margin: 0;
+	padding: 20px 22px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: inherit;
+	font: 400 var(--ctb-size, 14px) / var(--ctb-lh) var(--ctb-mono);
+	tab-size: 4;
+	white-space: pre;
+	overflow: visible;
+	box-shadow: none;
+}
+.sc-ctb .sc-ctb__code code { display: block; padding: 0; background: none; color: inherit; font: inherit; white-space: inherit; border: 0; }
+.sc-ctb__ln { display: block; min-height: calc(var(--ctb-size, 14px) * var(--ctb-lh)); }
+.sc-ctb--numbers .sc-ctb__code code { counter-reset: ctb; }
+.sc-ctb--numbers .sc-ctb__ln { counter-increment: ctb; }
+.sc-ctb--numbers .sc-ctb__ln::before {
+	content: counter(ctb);
+	display: inline-block;
+	width: 2.4ch;
+	margin-right: 1.6ch;
+	text-align: right;
+	color: var(--ctb-mute);
+	opacity: .7;
+	user-select: none;
+}
+.sc-ctb__sr,
+.sc-ctb__live {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0 0 0 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+/* Colours (added by the script) */
+.sc-ctb .tk-k { color: var(--ctb-accent); }
+.sc-ctb .tk-s { color: var(--ctb-str); }
+.sc-ctb .tk-c { color: var(--ctb-mute); font-style: italic; }
+.sc-ctb .tk-n { color: var(--ctb-num); }
+.sc-ctb .tk-f { color: var(--ctb-fn); }
+.sc-ctb .tk-t { color: var(--ctb-type); }
+.sc-ctb .tk-p { color: var(--ctb-mute); }
+.sc-ctb__caret {
+	display: inline-block;
+	width: .55em;
+	height: 1.15em;
+	margin-left: 1px;
+	vertical-align: text-bottom;
+	background: var(--ctb-accent);
+	animation: sc-ctb-blink 1.05s steps(1) infinite;
+}
+.sc-ctb.is-typing .sc-ctb__caret { animation: none; }
+@keyframes sc-ctb-blink { 50% { opacity: 0; } }
+
+.sc-ctb--empty { padding: 18px; border: 1px dashed #c3c8d0; border-radius: 8px; color: #5b6b7b; font-size: 14px; }
+
+@media (max-width: 760px) {
+	.sc-ctb { --ctb-size-phone: calc(var(--ctb-size, 14px) - 1px); }
+	.sc-ctb .sc-ctb__code { padding: 16px; font-size: var(--ctb-size-phone); }
+	.sc-ctb__ln { min-height: calc(var(--ctb-size-phone) * var(--ctb-lh)); }
+	.sc-ctb__body { min-height: calc(var(--ctb-lines, 4) * var(--ctb-size-phone) * var(--ctb-lh) + 32px); }
+	.sc-ctb__file { display: none; }
+	.sc-ctb .sc-ctb__copy span { display: none; }
+	.sc-ctb .sc-ctb__copy { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.sc-ctb__caret { animation: none; }
+}
