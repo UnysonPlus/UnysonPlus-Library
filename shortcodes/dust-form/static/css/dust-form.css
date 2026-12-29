@@ -1,0 +1,21 @@
+/* Dust to Form. Without the script: the captions one after the other on the background colour. */
+.sc-dust { position: relative; background: var(--dust-bg, #e6e9f3); color: var(--dust-text, inherit); }
+.sc-dust__stick { position: relative; padding: 12vh 0; }
+.sc-dust__cv { display: none; }
+.sc-dust .sc-dust__cap { margin: 0 0 .5em; font-weight: 560; font-size: clamp(2.4rem, 5.6vw, 5.4rem); line-height: .95; letter-spacing: -.04em; color: var(--dust-text, inherit); }
+.sc-dust .sc-dust__cap b, .sc-dust .sc-dust__cap strong { font-weight: inherit; color: var(--dust-acc, #2330e6); }
+.sc-dust__bar { display: none; }
+
+/* With the script: a tall track and a stage pinned under the header. */
+.sc-dust.is-js { height: calc(var(--dust-len, 360vh) + 100vh - var(--dust-top, 0px)); height: calc(var(--dust-len, 360vh) + 100svh - var(--dust-top, 0px)); }
+.sc-dust.is-js .sc-dust__stick { position: sticky; top: var(--dust-top, 0px); height: calc(100vh - var(--dust-top, 0px)); height: calc(100svh - var(--dust-top, 0px)); padding: 0; overflow: hidden; }
+.sc-dust.is-js .sc-dust__cv { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
+.sc-dust.is-js.is-ready .sc-dust__cv { opacity: 1; }
+.sc-dust--fade.is-js .sc-dust__cv { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 70%, rgba(0,0,0,.35) 86%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 70%, rgba(0,0,0,.35) 86%, transparent 100%); }
+.sc-dust { --dust-side: max(20px, calc((100% - var(--dust-wrap, 1280px)) / 2)); }
+.sc-dust.is-js .sc-dust__caps { position: absolute; left: var(--dust-side); right: var(--dust-side); bottom: 11vh; min-height: 3em; }
+.sc-dust.is-js .sc-dust__cap { position: absolute; left: 0; bottom: 0; margin: 0; opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .8s cubic-bezier(.16,1,.3,1); }
+.sc-dust.is-js .sc-dust__cap.is-on { opacity: 1; transform: none; }
+.sc-dust.is-js .sc-dust__bar { display: block; position: absolute; left: var(--dust-side); bottom: 6vh; width: 220px; max-width: 40%; height: 2px; background: rgba(18,19,23,.12); }
+.sc-dust__bar i { display: block; height: 100%; width: 0; background: var(--dust-acc, #2330e6); }
+@media (prefers-reduced-motion: reduce) { .sc-dust.is-js .sc-dust__cap { transition: opacity .3s; transform: none; } }

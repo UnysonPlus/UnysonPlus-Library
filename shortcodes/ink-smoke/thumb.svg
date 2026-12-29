@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <defs>
+    <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .5"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+  </defs>
+  <rect width="320" height="200" fill="#f4f4f1"/>
+  <g filter="url(#b)" opacity=".85">
+    <path d="M120 120c-30-40 10-80 50-70s70 50 40 80-60 30-90-10z" fill="#3847ff"/>
+    <path d="M150 112c-10-22 14-40 34-30s24 34 4 44-30 6-38-14z" fill="#141ab8"/>
+    <path d="M200 70c30-20 70-10 80 20" stroke="#3847ff" stroke-width="10" fill="none"/>
+  </g>
+  <rect x="34" y="48" width="120" height="16" rx="3" fill="#121317"/>
+  <rect x="34" y="72" width="90" height="16" rx="3" fill="#2330e6"/>
+  <rect x="34" y="150" width="140" height="6" rx="3" fill="#50535c" opacity=".5"/>
+</svg>

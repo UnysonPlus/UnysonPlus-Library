@@ -1,0 +1,1 @@
+.sc-ink{height:0;overflow:hidden;position:absolute;width:0}.sc-ink-host{isolation:isolate}.sc-ink__cv{display:block;height:100%;inset:0;pointer-events:none;position:absolute;width:100%}.sc-ink-host--behind>.sc-ink__cv{z-index:-1}.sc-ink-host--over>.sc-ink__cv{z-index:50}.sc-ink__cv.is-off{display:none}

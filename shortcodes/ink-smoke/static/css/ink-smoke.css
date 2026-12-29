@@ -1,0 +1,7 @@
+/* Ink Smoke: the marker takes no room; its canvas is moved into the section (or column) and fills it. */
+.sc-ink { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sc-ink-host { isolation: isolate; }
+.sc-ink__cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.sc-ink-host--behind > .sc-ink__cv { z-index: -1; }
+.sc-ink-host--over > .sc-ink__cv { z-index: 50; }
+.sc-ink__cv.is-off { display: none; }
