@@ -139,6 +139,18 @@
 .sc-shst__veil.is-open .sc-shst__doors { opacity: 0; transition: opacity 1s cubic-bezier(.4, 0, .6, 1) .3s; }
 .sc-shst__veil.is-gone { display: none; }
 
+/* Quick opening: over about a second after the first photo is ready (the doors move off by .8 s, the glass and the
+   loading screen fade by .75 s, the words arrive by about 1 s). */
+.sc-shst--quick.sc-shst--settle .sc-shst__stage, .sc-shst--quick.sc-shst--doors .sc-shst__stage { transition-duration: 1s; }
+.sc-shst--quick.sc-shst--doors.is-open .sc-shst__stage { transition-delay: 0s; }
+.sc-shst--quick.is-open .sc-shst__copy > *, .sc-shst--quick.is-open .sc-shst__picker { transition: opacity .55s var(--shst-ease), transform .6s var(--shst-ease); }
+.sc-shst--quick.is-open .sc-shst__kick { transition-delay: .15s; }
+.sc-shst--quick.is-open .sc-shst__title { transition-delay: .25s; }
+.sc-shst--quick.is-open .sc-shst__picker { transition-delay: .4s; }
+.sc-shst__veil--quick .sc-shst__loader { transition-duration: .25s; }
+.sc-shst__veil--quick .sc-shst__door { transition: transform .75s var(--shst-ease) .05s; }
+.sc-shst__veil--quick.is-open .sc-shst__doors { transition: opacity .7s cubic-bezier(.4, 0, .6, 1) .05s; }
+
 /* Phones: the whole photo, top to bottom, at about half the screen, fading into the background. */
 @media (max-width: 820px) {
 	.sc-shst__shot img,

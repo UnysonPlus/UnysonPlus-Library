@@ -1,0 +1,13 @@
+{
+  "title": "Device Tour",
+  "description": "Real screenshots of your app in a laptop, browser or phone frame. As the page scrolls, the screen scrolls inside the frame and numbered callouts light up one by one, each explained in a list beside it; several screens follow each other. It can also scroll by itself, or let visitors scroll the frame. For app and SaaS sites. Reads without the script as a frame you can scroll.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

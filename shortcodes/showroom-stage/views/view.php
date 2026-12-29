@@ -150,6 +150,9 @@ if ( 'doors' === $opening ) {
 }
 
 $classes = array( 'sc-shst', 'sc-shst--' . $opening );
+if ( 'none' !== $opening && 'quick' === $tag( 'speed', 'normal', array( 'normal', 'quick' ) ) ) {
+	$classes[] = 'sc-shst--quick';
+}
 if ( $yes( 'full_width', 'yes' ) ) {
 	$classes[] = 'sc-shst--full';
 }
@@ -174,7 +177,7 @@ $aria      = $label ? $label : wp_strip_all_tags( $title );
 		$left = function_exists( 'mb_substr' ) ? mb_substr( $mark, 0, $cut ) : substr( $mark, 0, $cut );
 		$rest = function_exists( 'mb_substr' ) ? mb_substr( $mark, $cut ) : substr( $mark, $cut );
 		?>
-	<div class="sc-shst__veil" aria-hidden="true" style="<?php echo esc_attr( implode( ';', $veil ) ); ?>">
+	<div class="sc-shst__veil<?php echo in_array( 'sc-shst--quick', $classes, true ) ? ' sc-shst__veil--quick' : ''; ?>" aria-hidden="true" style="<?php echo esc_attr( implode( ';', $veil ) ); ?>">
 	<div class="sc-shst__loader">
 		<?php if ( '' !== $mark ) : ?><div class="sc-shst__mark"><?php echo esc_html( $mark ); ?></div><?php endif; ?>
 		<div class="sc-shst__count"><span>0</span>%</div>

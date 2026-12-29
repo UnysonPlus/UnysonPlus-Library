@@ -107,6 +107,16 @@ $options = array(
 					'doors'  => __( 'Doors: a count, then glass doors slide apart', 'fw' ),
 				),
 			),
+			'speed'       => array(
+				'type'    => 'select',
+				'label'   => __( 'Opening speed', 'fw' ),
+				'desc'    => __( 'Quick: the whole opening is over about a second after the first photo is ready (the doors slide and the words arrive faster), so the first screen settles sooner. That helps the page\'s speed score.', 'fw' ),
+				'value'   => 'normal',
+				'choices' => array(
+					'normal' => __( 'Normal', 'fw' ),
+					'quick'  => __( 'Quick', 'fw' ),
+				),
+			),
 			'brand'       => $text( __( 'Brand word', 'fw' ), __( 'Doors only. On the loading screen, and etched across the two doors (split in half).', 'fw' ), __( 'SHOWROOM', 'fw' ) ),
 			'loader_bg'   => $colour( __( 'Loading screen colour', 'fw' ), __( 'Doors only.', 'fw' ), '#e7ddcd' ),
 			'loader_ink'  => $colour( __( 'Loading screen text', 'fw' ), __( 'Doors only.', 'fw' ), '#141416' ),

@@ -203,10 +203,11 @@
 			el.classList.add('is-ready');
 			show(start);
 			// The rest once the stage has opened and the first photo is drawn.
-			setTimeout(function () { shots.forEach(function (s, k) { load(k); }); }, 1700);
+			setTimeout(function () { shots.forEach(function (s, k) { load(k); }); }, quick ? 1100 : 1700);
 		}
 
 		var doors = el.classList.contains('sc-shst--doors');
+		var quick = el.classList.contains('sc-shst--quick');
 		var settle = el.classList.contains('sc-shst--settle');
 		var veil = el.__veil || el.querySelector('.sc-shst__veil');
 		function open() {
@@ -214,7 +215,7 @@
 			el.classList.remove('is-wait');
 			if (veil) {
 				veil.classList.add('is-open');
-				setTimeout(function () { veil.classList.add('is-gone'); }, 1650);
+				setTimeout(function () { veil.classList.add('is-gone'); }, quick ? 900 : 1650);
 			}
 		}
 
@@ -237,7 +238,7 @@
 					return;
 				}
 				var goal = ready ? 100 : Math.min(90, (now - t0) / 18);
-				shown += (goal - shown) * (ready ? 0.3 : 0.08);
+				shown += (goal - shown) * (ready ? (quick ? 0.6 : 0.3) : 0.08);
 				var v = Math.min(100, Math.round(shown + (ready && goal - shown < 0.6 ? 1 : 0)));
 				if (count) { count.textContent = v; }
 				if (bar) { bar.style.transform = 'scaleX(' + v / 100 + ')'; }
