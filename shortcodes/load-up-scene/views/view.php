@@ -164,7 +164,7 @@ foreach ( array( 'climb' => 4.3, 'drive' => 6.2, 'end' => 2.8 ) as $k => $d ) {
 	if ( '' === $parts[ $k ] ) { continue; }
 	$s    = '.upw-loadup-on [id="' . $parts[ $k ] . '"]';
 	$css .= $s . '{height:' . round( 100 * max( 1.5, min( 15, (float) $get( $k . '_length', $d ) ) ) ) . 'vh;min-height:0;padding-top:0!important;padding-bottom:0!important;overflow:visible!important}'
-		. $s . '>:not(.fs-background-container):not(.sc-shape-divider){position:sticky;top:0;align-self:flex-start;height:100vh;height:100svh;min-height:0}';
+		. $s . '>:not(.fs-background-container):not(.sc-shape-divider){position:sticky;top:0;align-self:flex-start;box-sizing:border-box;height:100vh;height:100svh;min-height:0}';
 }
 
 $poster = $file( $get( 'poster', array() ) );

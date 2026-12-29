@@ -348,7 +348,7 @@
       "title": "Load-up Scene",
       "description": "A 3D driveway behind the page. Visitors pick things up, throw them in the trailer and watch the price add up; scrolling loads the rest, drives past your towns and ends on an empty driveway. For removals, moving, storage and hire.",
       "category": "Animation Engine",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -362,8 +362,8 @@
       "icon": "load-up-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M4 0h6v3h-6zM5 4h2v1h-2zM2 5h8v1h-8zM4 6h4v1h-4zM5 7h2v1h-2zM0 8h1v3h-1zM14 8h1v3h-1zM0 11h16v2h-16zM3 13h2v1h-2zM10 13h2v1h-2zM2 14h4v1h-4zM9 14h4v1h-4zM3 15h2v1h-2zM10 15h2v1h-2z\"/></svg>",
       "payload": "load-up-scene/load-up-scene.zip",
-      "sha256": "668f593630fe7d17f81a1d33ef7e7e97a33820db5c09af9f0325cf017b1ac249",
-      "bytes": 5401603
+      "sha256": "a6992d1a5be7489b5b15db69db794e259c02b031d8ee462bfecde383f1ca17c3",
+      "bytes": 5402311
     },
     "loan-calculator": {
       "slug": "loan-calculator",

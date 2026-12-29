@@ -168,11 +168,30 @@
 		ui();
 		el.upwLoadUp = { state: S, act: act, sum: function () { return sum(S.picked); } };
 
+		// ---- room at the top: a followed part's own section padding (cleared so the part can be followed) moves onto
+		// the content that stays on screen, so its heading keeps clear of the site header. Content that has its
+		// own padding keeps it.
+		function kids(p) { return Array.prototype.filter.call(p.children, function (c) { return !c.classList.contains('fs-background-container') && !c.classList.contains('sc-shape-divider'); }); }
+		function room() {
+			var f = ['climb', 'drive', 'end'].filter(function (k) { return parts[k]; }), seen = [];
+			if (!f.length || !html.classList.contains('upw-loadup-on')) { return; }
+			f.forEach(function (k) { kids(parts[k]).forEach(function (c) { if (c.__luPad) { c.style.paddingTop = ''; c.style.paddingBottom = ''; } }); });
+			html.classList.remove('upw-loadup-on');
+			f.forEach(function (k) { var st = getComputedStyle(parts[k]); seen.push([st.paddingTop, st.paddingBottom]); });
+			html.classList.add('upw-loadup-on');
+			f.forEach(function (k, i) {
+				kids(parts[k]).forEach(function (c) {
+					var cs = getComputedStyle(c);
+					c.__luPad = parseFloat(cs.paddingTop) === 0 && parseFloat(cs.paddingBottom) === 0;
+					if (c.__luPad) { c.style.paddingTop = seen[i][0]; c.style.paddingBottom = seen[i][1]; }
+				});
+			});
+		}
 		// ---- the still picture instead of 3D
 		function plain(e) {
 			if (e) { window.console && console.warn('Load-up Scene: showing the still picture.', e); }
 			html.classList.remove('upw-loadup-on', 'upw-loadup-live', 'upw-loadup-ready', 'upw-loadup-end');
-			Object.keys(parts).forEach(function (k) { if (parts[k]) { parts[k].classList.remove('upw-loadup-part', 'upw-loadup-wait'); parts[k].style.removeProperty('--loadup-words'); parts[k].style.removeProperty('--loadup-buttons'); } });
+			Object.keys(parts).forEach(function (k) { if (parts[k]) { kids(parts[k]).forEach(function (c) { if (c.__luPad) { c.__luPad = false; c.style.paddingTop = ''; c.style.paddingBottom = ''; } }); parts[k].classList.remove('upw-loadup-part', 'upw-loadup-wait'); parts[k].style.removeProperty('--loadup-words'); parts[k].style.removeProperty('--loadup-buttons'); } });
 			act.toggle = function (k) { if (S.picked.indexOf(k) < 0) { S.add(k); } else { S.drop(k); } };
 			act.all = function () { cfg.things.forEach(function (t) { S.add(t.k); }); };
 			act.none = function () { S.picked = []; ui(); };
@@ -180,6 +199,7 @@
 		}
 		if (editing || !html.classList.contains('upw-loadup-on')) { plain(); return; }
 		climb(cfg.things.map(function (t) { return t.k; }), 0, 0);
+		room(); window.addEventListener('resize', function () { clearTimeout(room.t); room.t = setTimeout(room, 200); });
 
 		// The scene lies behind the page: the parts it follows let the pointer through, except to what can be used.
 		Object.keys(parts).forEach(function (k) {
