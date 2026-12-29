@@ -6,10 +6,13 @@
 .sc-rnf .sc-rnf__entry { position: relative; margin: 0; padding: 0; }
 .sc-rnf .sc-rnf__entry::before { content: none; }
 .sc-rnf .sc-rnf__card { display: block; color: inherit; text-decoration: none; border-radius: 10px; transition: background .2s, box-shadow .2s, transform .2s; }
-.sc-rnf a.sc-rnf__card:hover, .sc-rnf a.sc-rnf__card:focus-visible { color: inherit; text-decoration: none; }
+/* Theme link rules (up to .entry-content a:not(..):not(..)) must not colour the cards or the link under the list. */
+.sc-rnf.sc-rnf a.sc-rnf__card.sc-rnf__card, .sc-rnf.sc-rnf a.sc-rnf__card.sc-rnf__card:hover, .sc-rnf.sc-rnf a.sc-rnf__card.sc-rnf__card:focus-visible { color: inherit; text-decoration: none; }
 .sc-rnf a.sc-rnf__card:focus-visible { outline: 2px solid var(--rnf-acc, #2563eb); outline-offset: 2px; }
 .sc-rnf__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; }
 .sc-rnf__tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; --t: var(--rnf-acc, #2563eb); color: var(--t); background: color-mix(in srgb, var(--t) 12%, transparent); }
+/* With a Text colour set (e.g. light text on a dark band), the tag colours lean toward it so they stay readable. */
+.sc-rnf--text .sc-rnf__tag { color: color-mix(in srgb, var(--t) 62%, var(--rnf-text)); background: color-mix(in srgb, var(--t) 22%, transparent); }
 .sc-rnf__tag--improved { --t: #7c3aed; }
 .sc-rnf__tag--fixed { --t: #059669; }
 .sc-rnf__tag--security { --t: #c2410c; }
@@ -19,8 +22,8 @@
 .sc-rnf__text { display: block; margin-top: 4px; opacity: .78; }
 .sc-rnf a.sc-rnf__card .sc-rnf__title::after { content: " →"; opacity: 0; transition: opacity .2s; }
 .sc-rnf a.sc-rnf__card:hover .sc-rnf__title::after, .sc-rnf a.sc-rnf__card:focus-visible .sc-rnf__title::after { opacity: .7; }
-.sc-rnf .sc-rnf__all { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--rnf-acc, #2563eb); text-decoration: none; }
-.sc-rnf .sc-rnf__all:hover { text-decoration: underline; }
+.sc-rnf.sc-rnf a.sc-rnf__all.sc-rnf__all { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 600; color: var(--rnf-acc, #2563eb); text-decoration: none; }
+.sc-rnf.sc-rnf a.sc-rnf__all.sc-rnf__all:hover { color: var(--rnf-acc, #2563eb); text-decoration: underline; }
 
 /* Timeline: dots on a line. */
 .sc-rnf--timeline .sc-rnf__list { padding-left: 30px; }

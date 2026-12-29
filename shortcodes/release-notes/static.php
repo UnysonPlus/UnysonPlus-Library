@@ -27,7 +27,7 @@ wp_add_inline_script( 'fw-shortcode-release-notes', 'window.upwRnfCfg=' . wp_jso
 add_filter(
 	'fw:ext:asset-optimizer:protected_classes',
 	function ( $classes ) {
-		foreach ( array( 'sc-rnf', 'is-js', 'is-in', 'is-done' ) as $c ) {
+		foreach ( array( 'sc-rnf', 'sc-rnf--text', 'is-js', 'is-in' ) as $c ) {
 			$classes[] = $c;
 		}
 		return $classes;

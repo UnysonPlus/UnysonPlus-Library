@@ -79,7 +79,8 @@ $style = array(
 );
 $tc = $css( $atts['text'] ?? '', '' );
 if ( '' !== $tc ) {
-	$style[] = '--rnf-text:' . $tc;
+	$style[]   = '--rnf-text:' . $tc;
+	$classes[] = 'sc-rnf--text';
 }
 ?>
 <div class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" style="<?php echo esc_attr( implode( ';', $style ) ); ?>">
