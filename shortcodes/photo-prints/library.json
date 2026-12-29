@@ -2,7 +2,7 @@
   "title": "Photo Prints",
   "description": "Photos as paper prints scattered over the page, with a list of names. Each print turns over to show a note and a link. The first photo can open the page full screen.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

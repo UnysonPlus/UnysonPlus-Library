@@ -106,3 +106,7 @@ section:has(.sc-prints--opening) { padding-top: 0 !important; padding-bottom: 0 
 @media (prefers-reduced-motion: reduce) {
 	.sc-prints * { transition-duration: .01s !important; transition-delay: 0s !important; }
 }
+
+/* Keep the element's own text colours under a theme's paragraph and link colours (.entry-content p / a). */
+.sc-prints .sc-prints__title.sc-prints__title p { color: inherit; }
+.sc-prints .sc-prints__link.sc-prints__link:not(.btn) { color: inherit; }

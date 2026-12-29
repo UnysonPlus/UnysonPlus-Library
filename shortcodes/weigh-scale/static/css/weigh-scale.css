@@ -107,3 +107,6 @@
 	.sc-wsc__dish, .sc-wsc__pile-in, .sc-wsc__pick { transition: none; }
 	.sc-wsc__dish.is-drop, .sc-wsc__scale.is-thud { animation: none; }
 }
+
+/* Keep the element's own text colours under a theme's paragraph and link colours (.entry-content p / a). */
+.sc-wsc__pile .sc-wsc__empty.sc-wsc__empty { color: inherit; }

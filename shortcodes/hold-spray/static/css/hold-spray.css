@@ -60,3 +60,6 @@
 @media (prefers-reduced-motion: reduce) {
 	.sc-hspray.is-hs-down .sc-hspray__hold i { animation: none; transform: scaleX(1); }
 }
+
+/* Keep the element's own text colours under a theme's paragraph and link colours (.entry-content p / a). */
+.sc-hspray .sc-hspray__line.sc-hspray__line { color: inherit; }

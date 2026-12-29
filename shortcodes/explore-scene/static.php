@@ -10,13 +10,13 @@ if ( ! $ext ) {
 $base    = upw_anim_element_uri( __DIR__ );
 $version = $ext->manifest->get_version();
 
-$js_path  = __DIR__ . '/static/js/explore-scene.js';
-$css_path = __DIR__ . '/static/css/explore-scene.css';
+$js_path  = __DIR__ . '/static/js/explore-scene' . ( file_exists( __DIR__ . '/static/js/explore-scene.min.js' ) ? '.min' : '' ) . '.js';
+$css_path = __DIR__ . '/static/css/explore-scene' . ( file_exists( __DIR__ . '/static/css/explore-scene.min.css' ) ? '.min' : '' ) . '.css';
 $js_ver   = file_exists( $js_path ) ? ( $version . '.' . filemtime( $js_path ) ) : $version;
 $css_ver  = file_exists( $css_path ) ? ( $version . '.' . filemtime( $css_path ) ) : $version;
 
-wp_enqueue_style( 'fw-shortcode-explore-scene', $base . '/static/css/explore-scene.css', array(), $css_ver );
-wp_enqueue_script( 'fw-shortcode-explore-scene', $base . '/static/js/explore-scene.js', array(), $js_ver, true );
+wp_enqueue_style( 'fw-shortcode-explore-scene', $base . '/static/css/' . basename( $css_path ), array(), $css_ver );
+wp_enqueue_script( 'fw-shortcode-explore-scene', $base . '/static/js/' . basename( $js_path ), array(), $js_ver, true );
 
 // three.js (with its glTF and Draco loaders) is fetched by the script only when a scene comes near the screen, so a
 // page pays for it only where a scene is actually seen. Draco models use the decoder Model Viewer already ships.

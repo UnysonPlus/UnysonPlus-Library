@@ -156,3 +156,8 @@
 	.sc-pst__gar { width: calc(var(--w) * .6); }
 	.sc-pst__glow, .sc-pst--under .sc-pst__glow, .sc-pst--left .sc-pst__glow { background: radial-gradient(ellipse 70% 40% at 50% 28%, var(--pst-c) 0%, var(--pst-deep2) 45%, var(--pst-bg) 85%); }
 }
+
+/* Keep the element's own text colours under a theme's paragraph and link colours (.entry-content p / a). */
+.sc-pst .sc-pst__over.sc-pst__over,
+.sc-pst .sc-pst__text.sc-pst__text,
+.sc-pst .sc-pst__count.sc-pst__count { color: var(--pst-ink2); }

@@ -51,7 +51,7 @@
       "title": "Brush Stroke",
       "description": "A brush travels along a path and leaves real ink behind it: a circle round your words, an underline, a flourish or a shape of your own.",
       "category": "Animation Engine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -64,15 +64,15 @@
       "icon": "brush-stroke/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M13 1h2v2h-1v1h-1v1h-1v1h-1v1h-2v-2h1v-1h1v-1h1v-1h1zM8 8h2v1h-1v1h-2v-1h1zM1 12h3v-1h4v-1h2v1h-1v1h-3v1h-2v1h-3z\"/></svg>",
       "payload": "brush-stroke/brush-stroke.zip",
-      "sha256": "4553406d5853036a1ca17cad77981320beb65c152bde56da1e46d9dd97786f18",
-      "bytes": 21230
+      "sha256": "8952805fead71d9ec85b447877bf1a4ce5374c553a9d114796dbcf7763093bb5",
+      "bytes": 21267
     },
     "burn-reveal": {
       "slug": "burn-reveal",
       "title": "Burn Reveal",
       "description": "Full-screen photos that catch fire and burn away into the next one as visitors scroll. Moving the pointer burns a hole to the photo underneath.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -86,8 +86,8 @@
       "icon": "burn-reveal/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 1h14v1h-14zM1 2h1v12h-1zM14 2h1v6h-1zM8 3h1v1h-1zM8 4h2v1h-2zM7 5h3v1h-3zM6 6h4v1h-4zM11 6h1v1h-1zM5 7h5v1h-5zM11 7h2v1h-2zM4 8h10v2h-10zM3 10h11v1h-11zM3 11h4v1h-4zM9 11h5v1h-5zM3 12h3v1h-3zM10 12h4v1h-4zM4 13h2v1h-2zM10 13h3v1h-3zM1 14h2v1h-2zM5 14h2v1h-2zM9 14h3v1h-3z\"/></svg>",
       "payload": "burn-reveal/burn-reveal.zip",
-      "sha256": "4c77e4008a4c54b0c0a8081f8f2054adbf637c7cdd1c386b0bdd33262a4d98b6",
-      "bytes": 25397
+      "sha256": "94a5e909ab6f4526b636fb4fb0b281cbfb9a0e62ca5d6940999584e1cf28a6ae",
+      "bytes": 25449
     },
     "code-tabs": {
       "slug": "code-tabs",
@@ -136,7 +136,7 @@
       "title": "Explorable Scene",
       "description": "A room or place modelled in Blender that visitors move through: the camera flies between its named cameras, clicking an object shows its view, a card or a link, and a video can play on a screen in it. Lighting baked in Blender keeps it smooth on phones.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -149,15 +149,15 @@
       "icon": "explore-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M7 0h2v1h-2zM5 1h2v1h-2zM9 1h2v1h-2zM3 2h2v1h-2zM11 2h2v1h-2zM1 3h2v1h-2zM13 3h2v1h-2zM1 4h3v1h-3zM12 4h3v1h-3zM1 5h1v6h-1zM4 5h2v1h-2zM10 5h2v1h-2zM14 5h1v6h-1zM6 6h4v1h-4zM7 7h2v6h-2zM1 11h2v1h-2zM13 11h2v1h-2zM3 12h2v1h-2zM11 12h2v1h-2zM5 13h6v1h-6zM7 14h2v1h-2z\"/></svg>",
       "payload": "explore-scene/explore-scene.zip",
-      "sha256": "bd7a53efb8b595f40344da3a6976b88a2bba1438c8ed4b18b0f3a9f98a502dd8",
-      "bytes": 238260
+      "sha256": "d344efe8d3ac612b892c1c680561b7dc2d250ba31be52c425a015b96e25f3aa0",
+      "bytes": 238295
     },
     "hanging-badge": {
       "slug": "hanging-badge",
       "title": "Hanging Badge",
       "description": "A two-sided pass on a printed strap. It drops in, swings as visitors scroll, can be pulled and thrown, and turns over to show its back.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -171,8 +171,8 @@
       "icon": "hanging-badge/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M3 0h2v1h-2zM11 0h2v1h-2zM4 1h2v1h-2zM10 1h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM6 3h4v1h-4zM3 4h10v1h-10zM3 5h1v9h-1zM7 5h2v1h-2zM12 5h1v9h-1zM7 7h2v1h-2zM6 8h4v1h-4zM7 9h2v1h-2zM6 10h4v1h-4zM5 11h6v1h-6zM5 13h6v1h-6zM3 14h10v1h-10z\"/></svg>",
       "payload": "hanging-badge/hanging-badge.zip",
-      "sha256": "d7ad3f264923d5df3a250763e747a4bb63ebeb7765ad6c6eb770499c09f0dc94",
-      "bytes": 29372
+      "sha256": "d845194d0935350b15d81496b2be88ce7f6fb89188b4933119ca147f8ae2c4c7",
+      "bytes": 29499
     },
     "hanging-passes": {
       "slug": "hanging-passes",
@@ -204,7 +204,7 @@
       "title": "Hold to spray",
       "description": "A button the visitor holds: mist comes out of the product at them, the picture shows the button going down, a number counts the presses down and the glass empties. Goes over the last picture of a Scrollytelling film, or over a still picture.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -217,8 +217,8 @@
       "icon": "hold-spray/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M7 1h2v2h-2zM6 3h4v2h-4zM4 6h8v9h-8zM5 7v7h6v-7zM6 10h4v3h-4zM11 1h1v1h-1zM13 2h1v1h-1zM12 4h2v1h-2z\"/></svg>",
       "payload": "hold-spray/hold-spray.zip",
-      "sha256": "4c97593b045db8267fec1317357c6880c298c1134dda1a905bf7dcf0df572cd8",
-      "bytes": 22250
+      "sha256": "9f4fa3b737ff7749d727217ec5c07f981ebc103fb41dd049cf2d370159e5a25b",
+      "bytes": 22350
     },
     "instagram": {
       "slug": "instagram",
@@ -327,7 +327,7 @@
       "title": "Load-up Scene",
       "description": "A 3D driveway behind the page. Visitors pick things up, throw them in the trailer and watch the price add up; scrolling loads the rest, drives past your towns and ends on an empty driveway. For removals, moving, storage and hire.",
       "category": "Animation Engine",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -341,8 +341,8 @@
       "icon": "load-up-scene/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M4 0h6v3h-6zM5 4h2v1h-2zM2 5h8v1h-8zM4 6h4v1h-4zM5 7h2v1h-2zM0 8h1v3h-1zM14 8h1v3h-1zM0 11h16v2h-16zM3 13h2v1h-2zM10 13h2v1h-2zM2 14h4v1h-4zM9 14h4v1h-4zM3 15h2v1h-2zM10 15h2v1h-2z\"/></svg>",
       "payload": "load-up-scene/load-up-scene.zip",
-      "sha256": "cd2013d961c25745d78d7e16ef6001adac539a95ed75e6e9a1fb0b0c0d915f2f",
-      "bytes": 5401565
+      "sha256": "668f593630fe7d17f81a1d33ef7e7e97a33820db5c09af9f0325cf017b1ac249",
+      "bytes": 5401603
     },
     "loan-calculator": {
       "slug": "loan-calculator",
@@ -366,7 +366,7 @@
       "title": "Loose Pieces",
       "description": "Beans, petals, crisps: pieces that burst outwards when the page opens, then drift slowly and keep clear of the words.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -380,15 +380,15 @@
       "icon": "loose-pieces/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 0h4v1h-4zM1 1h6v3h-6zM12 1h2v1h-2zM11 2h4v1h-4zM12 3h2v1h-2zM2 4h4v1h-4zM9 6h2v1h-2zM8 7h4v1h-4zM2 8h2v1h-2zM7 8h6v2h-6zM1 9h4v2h-4zM8 10h4v1h-4zM2 11h2v1h-2zM9 11h2v1h-2zM13 12h2v1h-2zM12 13h4v2h-4zM5 14h2v2h-2zM13 15h2v1h-2z\"/></svg>",
       "payload": "loose-pieces/loose-pieces.zip",
-      "sha256": "a1bf03dc7556b4b1bde4580de4ff43976a6e663726ae74abb4eb48fadd3f53f5",
-      "bytes": 18620
+      "sha256": "947fe3f564e8d5887e28f0b8ae142376fd0b9410d25eb8e64a0cc9369a82a117",
+      "bytes": 18653
     },
     "menu-book": {
       "slug": "menu-book",
       "title": "Menu Book",
       "description": "Shop products as an open menu book: the categories are tabs and each one turns a page. The left page lists the category's products with their weight, price and an Add button that stamps the line; the right page shows the photo of the dish you point at.",
       "category": "Animation Engine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -402,15 +402,15 @@
       "icon": "menu-book/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 3h6v1h1v-1h7v11h-7v-1h-1v1h-6zM2 4v9h5v-9zM9 4v9h5v-9zM3 6h3v1h-3zM3 8h3v1h-3zM3 10h3v1h-3zM10 6h3v4h-3z\"/></svg>",
       "payload": "menu-book/menu-book.zip",
-      "sha256": "51af4a43bd5f52ea798858f8c14d1564d5dbca40013594a863e2737e2ff2e1dd",
-      "bytes": 20049
+      "sha256": "cb625cf5cb70d94a3af8aa1eac8e2225624668e3510ecb1436af807446312835",
+      "bytes": 20150
     },
     "photo-prints": {
       "slug": "photo-prints",
       "title": "Photo Prints",
       "description": "Photos as paper prints scattered over the page, with a list of names. Each print turns over to show a note and a link. The first photo can open the page full screen.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -424,15 +424,15 @@
       "icon": "photo-prints/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M6 1h10v1h-10zM6 2h1v2h-1zM15 2h1v8h-1zM0 4h10v1h-10zM0 5h1v8h-1zM9 5h1v5h-1zM7 6h1v1h-1zM6 7h2v1h-2zM2 8h1v1h-1zM5 8h3v1h-3zM2 9h6v2h-6zM9 10h7v1h-7zM9 11h1v2h-1zM0 13h10v1h-10z\"/></svg>",
       "payload": "photo-prints/photo-prints.zip",
-      "sha256": "f31154c393b0e24276ed9c3b4fc715a1cbdd8f97b507889426ede74608ab8f11",
-      "bytes": 23644
+      "sha256": "257e17cb961bcd7ca399f74d2e98c1da8dcdc027e2424feb8b681894e7faf28f",
+      "bytes": 23797
     },
     "picture-light": {
       "slug": "picture-light",
       "title": "Light on a Picture",
       "description": "Moving water light or sun rays over a photo, only where you want them: below a waterline, through a window, across a wall.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -445,15 +445,15 @@
       "icon": "picture-light/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM3 4h2v2h-2zM6 5h1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1zM4 7h1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1zM9 4h1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1zM3 11h3v1h-3zM8 12h2v-1h3v1h-3v0z\"/></svg>",
       "payload": "picture-light/picture-light.zip",
-      "sha256": "4ff2c9dfa175083acc1783b04ccb826465c957cb5571e09ae93b357d3d5b041a",
-      "bytes": 18782
+      "sha256": "9289d60042ad3bce51c1cd739d47a9c312d15812c9b8fe0aa793e51bd87718f7",
+      "bytes": 18818
     },
     "product-arc": {
       "slug": "product-arc",
       "title": "Product Arc",
       "description": "Shop products on a big turning board: the middle one large, the others smaller towards the sides. Turn it with arrows, a drag or the keys; the panel underneath shows the middle product's options and price and adds it to the cart.",
       "category": "Animation Engine",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -467,15 +467,15 @@
       "icon": "product-arc/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 10h3v3h-3zM6 6h4v4h-4zM11 10h3v3h-3zM1 4h2v1h-2zM13 4h2v1h-2zM3 3h2v1h-2zM11 3h2v1h-2zM5 2h6v1h-6zM6 12h4v1h-4zM7 13h2v1h-2z\"/></svg>",
       "payload": "product-arc/product-arc.zip",
-      "sha256": "07bb77e2d407a18e1749da852058bf2e0bd33bbc02073de96640da25802948ee",
-      "bytes": 27255
+      "sha256": "c0a9eedbacdf25a8fdf78500e0e7842f7cd9c4fe9c76485977659319b159c62e",
+      "bytes": 27399
     },
     "product-builder": {
       "slug": "product-builder",
       "title": "Product Builder",
       "description": "Visitors build a product by clicking its parts: each one drops into place and stacks up, a list keeps the total, and a last button closes the box and adds it to the cart or a form.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -488,15 +488,15 @@
       "icon": "product-builder/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M7 1h2v2h-2zM5 3h6v1h-6zM6 4h4v1h-4zM7 5h2v1h-2zM1 7h14v2h-14zM3 10h10v2h-10zM1 13h14v2h-14z\"/></svg>",
       "payload": "product-builder/product-builder.zip",
-      "sha256": "ba161763b9595b9fee1a8ba3307c6abfbbb520c3ff42d32836ff9202847e0594",
-      "bytes": 29192
+      "sha256": "619ed9f8546d480d195a9dd6da123e3d9c3b22bdcef502d7cfc07c74cc52440a",
+      "bytes": 29341
     },
     "product-stage": {
       "slug": "product-stage",
       "title": "Product Stage",
       "description": "A first screen for a product line: one big cut-out product on a stage, a huge faint word sliding behind it, and a pick for each product. Picking one swaps the product, the backdrop colour, the word, the words and price, and the garnish floating round it. Works with the Shop: the button adds the product to the cart.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -509,15 +509,15 @@
       "icon": "product-stage/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M6 1h2v2h-2zM5 3h4v10h-4zM6 6h2v2h-2zM1 13h11v1h-11zM12 2h3v3h-3zM12 6h3v3h-3zM12 10h3v3h-3zM13 3h1v1h-1zM2 5h1v1h-1zM10 4h1v1h-1zM2 9h1v1h-1z\"/></svg>",
       "payload": "product-stage/product-stage.zip",
-      "sha256": "a73563faa33b5f08c1b4433a773cca010b178ffeac606e11c9728e210ae58625",
-      "bytes": 29799
+      "sha256": "b5fbe9adce8ca0d9b428fd70537a75a79c23a80be24ecb7259d19bec3a97947e",
+      "bytes": 29892
     },
     "product-wall": {
       "slug": "product-wall",
       "title": "Product Wall",
       "description": "A wall of your Shop products, one picture each, edge to edge. Click one and its picture flies up to fill the screen, with a panel beside it: the name, the price, a short spec, the sizes or colours and Add to cart. Arrows step through the others; Back flies it home into the wall.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -531,15 +531,15 @@
       "icon": "product-wall/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h4v3h-4zM6 2h4v3h-4zM11 2h4v3h-4zM1 6h4v3h-4zM11 6h4v3h-4zM1 10h4v3h-4zM6 10h4v3h-4zM11 10h4v3h-4zM6 6h4v3h-4zM7 7h2v1h-2z\"/></svg>",
       "payload": "product-wall/product-wall.zip",
-      "sha256": "d8dfa17a45b05f9a6968d0465e25ed1f869a7dbd7e9399fb32fc2ae587b88b15",
-      "bytes": 30995
+      "sha256": "c20c1311260051975b059e81a66ec5d6644f10c563ce3c6f433efaeb09266f1c",
+      "bytes": 31096
     },
     "scroll-counter": {
       "slug": "scroll-counter",
       "title": "Scroll Counter",
       "description": "A number or a clock that counts as visitors scroll, in step with a film, a story or the page.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -553,8 +553,8 @@
       "icon": "scroll-counter/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M2 2h2v1h-2zM7 2h6v2h-6zM15 2h1v11h-1zM1 3h3v1h-3zM0 4h4v1h-4zM11 4h2v1h-2zM2 5h2v6h-2zM10 5h2v2h-2zM9 7h2v2h-2zM8 9h2v4h-2zM0 11h6v2h-6z\"/></svg>",
       "payload": "scroll-counter/scroll-counter.zip",
-      "sha256": "acfe34869d2a095d62aa746e6970c4fde291d2f75c20d36e605d53b9dc6205ec",
-      "bytes": 13258
+      "sha256": "8576541edd26b3c56424e38fc29be6fcc89d38f483b5387a5946cbe141b5523a",
+      "bytes": 13286
     },
     "seat-map": {
       "slug": "seat-map",
@@ -583,7 +583,7 @@
       "title": "Shade Picker",
       "description": "Show one product photo in every colour it comes in. Visitors pick a shade and the new colour spreads across the photo, with an optional second picture (a close-up, the product in use).",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -597,15 +597,15 @@
       "icon": "shade-picker/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M7 0h2v1h-2zM6 1h4v2h-4zM5 3h6v1h-6zM5 4h2v1h-2zM9 4h2v1h-2zM4 5h2v3h-2zM10 5h2v3h-2zM4 8h8v1h-8zM5 9h6v1h-6zM6 10h4v1h-4zM1 12h3v3h-3zM6 12h3v3h-3zM11 12h3v3h-3z\"/></svg>",
       "payload": "shade-picker/shade-picker.zip",
-      "sha256": "62d8bf2da6917ffa6db126ea86bf74abe999ec420ce4460e617db532d7606bf9",
-      "bytes": 35111
+      "sha256": "c2f68257adc77462ece595f87bb13aeb96a4e12e82ad1d1e8bb52b0553743894",
+      "bytes": 35166
     },
     "sports-court": {
       "slug": "sports-court",
       "title": "Sports Court",
       "description": "A padel, tennis, pickleball or five-a-side court seen from above. The camera drops into it, a ball is served, bounces and lands on the page as the heading's full stop.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -618,15 +618,15 @@
       "icon": "sports-court/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><path fill=\"#b3b3b3\" fill-rule=\"evenodd\" d=\"M2 1h12v14H2zM3 2v5h10V2zM3 9v5h10V9zM1 7h14v2H1zM7 2h2v1H7zM7 13h2v1H7z\"/><path fill=\"#b3b3b3\" d=\"M11 3h2v2h-2z\"/></svg>",
       "payload": "sports-court/sports-court.zip",
-      "sha256": "f28d69f1a9d92138b3ece56de64bf144ef292faf00665d6c00bc8b055690b3ec",
-      "bytes": 20817
+      "sha256": "7f53567f3df86895c55315b9d255a5d6e5bafd3fd2f2fcafcba36160d055e6d9",
+      "bytes": 20853
     },
     "strike-headline": {
       "slug": "strike-headline",
       "title": "Strike to Headline",
       "description": "A dense passage is struck out word by word as visitors scroll. The few words you keep stay, then grow into the heading.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -640,15 +640,15 @@
       "icon": "strike-headline/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v1h-14zM1 4h5v1h-5zM8 4h7v1h-7zM1 6h14v1h-14zM1 8h7v5h-7zM10 9h5v1h-5zM10 11h5v1h-5z\"/></svg>",
       "payload": "strike-headline/strike-headline.zip",
-      "sha256": "c05a7e67c0cb20af8e2763dc541fff6ca967e9ea078bbdb4eeb2886fd4d56439",
-      "bytes": 17808
+      "sha256": "37649a0b1cc1f3ba476ad18118b2616fc8fed5cafecfb943a998b5fdc743f7f8",
+      "bytes": 17844
     },
     "travelling-picture": {
       "slug": "travelling-picture",
       "title": "Travelling Picture",
       "description": "One picture that stays on screen down the whole page: it moves, grows and turns from section to section as visitors scroll.",
       "category": "Animation Engine",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -662,15 +662,15 @@
       "icon": "travelling-picture/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 0h6v1h-6zM1 1h1v4h-1zM6 1h1v4h-1zM9 1h5v1h-5zM13 2h1v2h-1zM11 4h5v1h-5zM1 5h6v1h-6zM12 5h3v1h-3zM13 6h1v1h-1zM7 8h8v7h-8zM2 10h1v2h-1zM2 12h3v1h-3z\"/></svg>",
       "payload": "travelling-picture/travelling-picture.zip",
-      "sha256": "cc9661a6a34a5b54aefe4c7c7ca73e5350f094e3ad9496c457137bc1035a61e1",
-      "bytes": 17876
+      "sha256": "78bf8fde1e8cce6e54114c07292595fa9a95c20b14b29477d46901ba72972173",
+      "bytes": 17911
     },
     "weigh-scale": {
       "slug": "weigh-scale",
       "title": "Weigh Scale",
       "description": "Shop products as buttons beside an old kitchen scale: each tap drops the dish onto the scale, the needle swings to the new weight and the grams and price count up. One button puts the whole pile in the cart.",
       "category": "Animation Engine",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -684,15 +684,15 @@
       "icon": "weigh-scale/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M3 1h10v1h-10zM7 2h2v2h-2zM2 4h12v10h-12zM4 6h8v6h-8zM7 8h2v3h-2zM9 7h1v1h-1z\"/></svg>",
       "payload": "weigh-scale/weigh-scale.zip",
-      "sha256": "e4a5b4337753d1587a97d217f3025797192f46595381a9c402b4d44eddeed003",
-      "bytes": 23534
+      "sha256": "813d413a1a8a3c66fc3fc815c17a2361f7583de5ab40a3a1d27a2b6ebdae0e5f",
+      "bytes": 23612
     },
     "wipe-reveal": {
       "slug": "wipe-reveal",
       "title": "Wipe to Reveal",
       "description": "Dirt over a picture that visitors wipe away with the pointer or a finger: dust, grease, steam or your own picture. Past a set amount the rest clears by itself, with an optional meter and a button that cleans it.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -705,15 +705,15 @@
       "icon": "wipe-reveal/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM3 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM10 8h3v2h-3zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1z\"/></svg>",
       "payload": "wipe-reveal/wipe-reveal.zip",
-      "sha256": "33a689c2c68a898ee91feebf3d88dc520cfe6b89c957733e89692ec9cbe31e3a",
-      "bytes": 1064780
+      "sha256": "cb0cc78346ab81db0e26d206f2714dfec30f01b9fbe5fe8df0ca150f3cccf11f",
+      "bytes": 1064817
     },
     "xray-hover": {
       "slug": "xray-hover",
       "title": "X-ray Hover",
       "description": "A window follows the pointer over a picture and shows a second picture lined up underneath: the inside of a machine, the frame behind a wall, the sketch under the finished work.",
       "category": "Animation Engine",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "min_core": "",
       "requires": {
         "extensions": {
@@ -726,8 +726,8 @@
       "icon": "xray-hover/static/img/page_builder.svg",
       "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" fill-rule=\"evenodd\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 2h14v12h-14zM2 3v10h12v-10zM8 5h3v1h-3zM7 6h1v1h-1zM11 6h1v1h-1zM6 7h1v3h-1zM12 7h1v3h-1zM7 10h1v1h-1zM11 10h1v1h-1zM8 11h3v1h-3zM9 7h1v3h-1zM3 4h2v2h-2zM3 11h2v1h-2z\"/></svg>",
       "payload": "xray-hover/xray-hover.zip",
-      "sha256": "d4b5b32b52407d1d6b3ca459cb47a563e4780a76c3c869c2c7f07b49a5b7667b",
-      "bytes": 13851
+      "sha256": "81a97bef4201175fa530f1d19b887353a39541d9ff9614848b126f97aa033eb3",
+      "bytes": 13887
     }
   }
 }

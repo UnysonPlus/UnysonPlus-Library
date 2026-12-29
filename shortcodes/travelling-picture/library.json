@@ -2,7 +2,7 @@
   "title": "Travelling Picture",
   "description": "One picture that stays on screen down the whole page: it moves, grows and turns from section to section as visitors scroll.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

@@ -2,7 +2,7 @@
   "title": "Scroll Counter",
   "description": "A number or a clock that counts as visitors scroll, in step with a film, a story or the page.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

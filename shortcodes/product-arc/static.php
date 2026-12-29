@@ -10,15 +10,15 @@ if ( ! $ext ) {
 $base    = upw_anim_element_uri( __DIR__ );
 $version = $ext->manifest->get_version();
 
-$js_path  = __DIR__ . '/static/js/product-arc.js';
-$css_path = __DIR__ . '/static/css/product-arc.css';
+$js_path  = __DIR__ . '/static/js/product-arc' . ( file_exists( __DIR__ . '/static/js/product-arc.min.js' ) ? '.min' : '' ) . '.js';
+$css_path = __DIR__ . '/static/css/product-arc' . ( file_exists( __DIR__ . '/static/css/product-arc.min.css' ) ? '.min' : '' ) . '.css';
 $js_ver   = file_exists( $js_path ) ? ( $version . '.' . filemtime( $js_path ) ) : $version;
 $css_ver  = file_exists( $css_path ) ? ( $version . '.' . filemtime( $css_path ) ) : $version;
 
-wp_enqueue_style( 'fw-shortcode-product-arc', $base . '/static/css/product-arc.css', array(), $css_ver );
+wp_enqueue_style( 'fw-shortcode-product-arc', $base . '/static/css/' . basename( $css_path ), array(), $css_ver );
 // Rides the shared frame scheduler (window.upwAnimRaf, upwInView, upwReduceMotion).
 $raf_dep = function_exists( 'upw_anim_raf_handle' ) ? array( upw_anim_raf_handle() ) : array();
-wp_enqueue_script( 'fw-shortcode-product-arc', $base . '/static/js/product-arc.js', $raf_dep, $js_ver, true );
+wp_enqueue_script( 'fw-shortcode-product-arc', $base . '/static/js/' . basename( $js_path ), $raf_dep, $js_ver, true );
 
 $cfg = array(
 	'reducedMotion' => ( ! function_exists( 'upw_anim_engine_setting' ) || upw_anim_engine_setting( 'respect_reduced_motion', 'yes' ) !== 'no' ),

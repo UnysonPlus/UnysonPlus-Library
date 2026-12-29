@@ -100,3 +100,8 @@
 .sc-parc__fly { position: fixed; z-index: 99999; pointer-events: none; border-radius: 50%; margin: 0; max-width: none; }
 .sc-parc-bump { animation: sc-parc-bump .3s ease; }
 @keyframes sc-parc-bump { 50% { transform: scale(1.18); } }
+
+/* Keep the element's own text colours under a theme's paragraph and link colours (.entry-content p / a). */
+.sc-parc .sc-parc__panel .sc-parc__name a:not(.btn) { color: inherit; }
+.sc-parc .sc-parc__text.sc-parc__text,
+.sc-parc .sc-parc__price.sc-parc__price { color: inherit; }

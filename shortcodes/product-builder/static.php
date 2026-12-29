@@ -9,13 +9,13 @@ if ( ! $ext ) {
 
 $base    = upw_anim_element_uri( __DIR__ );
 $version = $ext->manifest->get_version();
-$js_path  = __DIR__ . '/static/js/product-builder.js';
-$css_path = __DIR__ . '/static/css/product-builder.css';
+$js_path  = __DIR__ . '/static/js/product-builder' . ( file_exists( __DIR__ . '/static/js/product-builder.min.js' ) ? '.min' : '' ) . '.js';
+$css_path = __DIR__ . '/static/css/product-builder' . ( file_exists( __DIR__ . '/static/css/product-builder.min.css' ) ? '.min' : '' ) . '.css';
 $js_ver   = file_exists( $js_path ) ? ( $version . '.' . filemtime( $js_path ) ) : $version;
 $css_ver  = file_exists( $css_path ) ? ( $version . '.' . filemtime( $css_path ) ) : $version;
 
-wp_enqueue_style( 'fw-shortcode-product-builder', $base . '/static/css/product-builder.css', array(), $css_ver );
-wp_enqueue_script( 'fw-shortcode-product-builder', $base . '/static/js/product-builder.js', array(), $js_ver, true );
+wp_enqueue_style( 'fw-shortcode-product-builder', $base . '/static/css/' . basename( $css_path ), array(), $css_ver );
+wp_enqueue_script( 'fw-shortcode-product-builder', $base . '/static/js/' . basename( $js_path ), array(), $js_ver, true );
 
 $cfg = array(
 	'reducedMotion' => ( ! function_exists( 'upw_anim_engine_setting' ) || upw_anim_engine_setting( 'respect_reduced_motion', 'yes' ) !== 'no' ),

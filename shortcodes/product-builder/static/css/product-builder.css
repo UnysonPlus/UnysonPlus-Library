@@ -233,3 +233,7 @@
 	color: #5c4400;
 	font-size: .85rem;
 }
+
+/* Keep the element's own text colours under a theme's paragraph and link colours (.entry-content p / a). */
+.sc-pbuild .sc-pbuild__title.sc-pbuild__title,
+.sc-pbuild .sc-pbuild__total.sc-pbuild__total { color: inherit; }

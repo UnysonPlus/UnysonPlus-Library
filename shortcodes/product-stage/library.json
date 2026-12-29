@@ -2,7 +2,7 @@
   "title": "Product Stage",
   "description": "A first screen for a product line: one big cut-out product on a stage, a huge faint word sliding behind it, and a pick for each product. Picking one swaps the product, the backdrop colour, the word, the words and price, and the garnish floating round it. Works with the Shop: the button adds the product to the cart.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

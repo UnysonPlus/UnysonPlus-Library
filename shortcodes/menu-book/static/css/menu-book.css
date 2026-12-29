@@ -108,3 +108,6 @@
 	.sc-mbk__stamp.is-on { animation: none; opacity: .9; }
 	.sc-mbk__photo, .sc-mbk__tab, .sc-mbk__add { transition: none; }
 }
+
+/* Keep the element's own text colours under a theme's paragraph and link colours (.entry-content p / a). */
+.sc-mbk .sc-mbk__name .sc-mbk__link:not(.btn) { color: inherit; }

@@ -10,16 +10,16 @@ if ( ! $ext ) {
 $base    = upw_anim_element_uri( __DIR__ );
 $version = $ext->manifest->get_version();
 
-$js_path  = __DIR__ . '/static/js/strike-headline.js';
-$css_path = __DIR__ . '/static/css/strike-headline.css';
+$js_path  = __DIR__ . '/static/js/strike-headline' . ( file_exists( __DIR__ . '/static/js/strike-headline.min.js' ) ? '.min' : '' ) . '.js';
+$css_path = __DIR__ . '/static/css/strike-headline' . ( file_exists( __DIR__ . '/static/css/strike-headline.min.css' ) ? '.min' : '' ) . '.css';
 $js_ver   = file_exists( $js_path ) ? ( $version . '.' . filemtime( $js_path ) ) : $version;
 $css_ver  = file_exists( $css_path ) ? ( $version . '.' . filemtime( $css_path ) ) : $version;
 
-wp_enqueue_style( 'fw-shortcode-strike-headline', $base . '/static/css/strike-headline.css', array(), $css_ver );
+wp_enqueue_style( 'fw-shortcode-strike-headline', $base . '/static/css/' . basename( $css_path ), array(), $css_ver );
 // Depend on the shared frame scheduler (window.upwAnimRaf + upwScrollProgress + upwReduceMotion): the
 // runtime rides the one ordered tick and reads scroll progress through the shared helper.
 $raf_dep = function_exists( 'upw_anim_raf_handle' ) ? array( upw_anim_raf_handle() ) : array();
-wp_enqueue_script( 'fw-shortcode-strike-headline', $base . '/static/js/strike-headline.js', $raf_dep, $js_ver, true );
+wp_enqueue_script( 'fw-shortcode-strike-headline', $base . '/static/js/' . basename( $js_path ), $raf_dep, $js_ver, true );
 
 $cfg = array(
 	'reducedMotion' => ( ! function_exists( 'upw_anim_engine_setting' ) || upw_anim_engine_setting( 'respect_reduced_motion', 'yes' ) !== 'no' ),

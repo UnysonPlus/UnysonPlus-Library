@@ -140,3 +140,7 @@ html.sc-pwall-locked, html.sc-pwall-locked body { overflow: hidden; }
 	.sc-pwall__count { display: none; }
 	.sc-pwall__add { min-width: 0; flex: 1; }
 }
+
+/* Keep the element's own text colours under a theme's paragraph and link colours (.entry-content p / a). */
+.sc-pwall .sc-pwall__tile.sc-pwall__tile:not(.btn) { color: inherit; }
+.sc-pwall .sc-pwall__hint.sc-pwall__hint { color: rgba(239, 233, 223, .7); }

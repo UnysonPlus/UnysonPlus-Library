@@ -10,15 +10,15 @@ if ( ! $ext ) {
 $base    = upw_anim_element_uri( __DIR__ );
 $version = $ext->manifest->get_version();
 
-$js_path  = __DIR__ . '/static/js/wipe-reveal.js';
-$css_path = __DIR__ . '/static/css/wipe-reveal.css';
+$js_path  = __DIR__ . '/static/js/wipe-reveal' . ( file_exists( __DIR__ . '/static/js/wipe-reveal.min.js' ) ? '.min' : '' ) . '.js';
+$css_path = __DIR__ . '/static/css/wipe-reveal' . ( file_exists( __DIR__ . '/static/css/wipe-reveal.min.css' ) ? '.min' : '' ) . '.css';
 $js_ver   = file_exists( $js_path ) ? ( $version . '.' . filemtime( $js_path ) ) : $version;
 $css_ver  = file_exists( $css_path ) ? ( $version . '.' . filemtime( $css_path ) ) : $version;
 
-wp_enqueue_style( 'fw-shortcode-wipe-reveal', $base . '/static/css/wipe-reveal.css', array(), $css_ver );
+wp_enqueue_style( 'fw-shortcode-wipe-reveal', $base . '/static/css/' . basename( $css_path ), array(), $css_ver );
 // Rides the shared frame scheduler (window.upwAnimRaf, upwInView, upwReduceMotion).
 $raf_dep = function_exists( 'upw_anim_raf_handle' ) ? array( upw_anim_raf_handle() ) : array();
-wp_enqueue_script( 'fw-shortcode-wipe-reveal', $base . '/static/js/wipe-reveal.js', $raf_dep, $js_ver, true );
+wp_enqueue_script( 'fw-shortcode-wipe-reveal', $base . '/static/js/' . basename( $js_path ), $raf_dep, $js_ver, true );
 
 $cfg = array(
 	'reducedMotion' => ( ! function_exists( 'upw_anim_engine_setting' ) || upw_anim_engine_setting( 'respect_reduced_motion', 'yes' ) !== 'no' ),

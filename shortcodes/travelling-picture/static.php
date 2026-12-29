@@ -10,16 +10,16 @@ if ( ! $ext ) {
 $base    = upw_anim_element_uri( __DIR__ );
 $version = $ext->manifest->get_version();
 
-$js_path  = __DIR__ . '/static/js/travelling-picture.js';
-$css_path = __DIR__ . '/static/css/travelling-picture.css';
+$js_path  = __DIR__ . '/static/js/travelling-picture' . ( file_exists( __DIR__ . '/static/js/travelling-picture.min.js' ) ? '.min' : '' ) . '.js';
+$css_path = __DIR__ . '/static/css/travelling-picture' . ( file_exists( __DIR__ . '/static/css/travelling-picture.min.css' ) ? '.min' : '' ) . '.css';
 $js_ver   = file_exists( $js_path ) ? ( $version . '.' . filemtime( $js_path ) ) : $version;
 $css_ver  = file_exists( $css_path ) ? ( $version . '.' . filemtime( $css_path ) ) : $version;
 
-wp_enqueue_style( 'fw-shortcode-travelling-picture', $base . '/static/css/travelling-picture.css', array(), $css_ver );
+wp_enqueue_style( 'fw-shortcode-travelling-picture', $base . '/static/css/' . basename( $css_path ), array(), $css_ver );
 // The shared frame scheduler, and the picture loader with the one starting shot for what plays on arrival.
 $raf_dep = function_exists( 'upw_anim_raf_handle' ) ? array( upw_anim_raf_handle() ) : array();
 $raf_dep[] = upw_anim_frames_handle();
-wp_enqueue_script( 'fw-shortcode-travelling-picture', $base . '/static/js/travelling-picture.js', $raf_dep, $js_ver, true );
+wp_enqueue_script( 'fw-shortcode-travelling-picture', $base . '/static/js/' . basename( $js_path ), $raf_dep, $js_ver, true );
 
 // The layers are made by the script, so the Asset Optimizer never sees their classes: without this its
 // unused-CSS purge drops their rules.

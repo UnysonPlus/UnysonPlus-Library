@@ -2,7 +2,7 @@
   "title": "Hanging Badge",
   "description": "A two-sided pass on a printed strap. It drops in, swings as visitors scroll, can be pulled and thrown, and turns over to show its back.",
   "category": "Animation Engine",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "min_core": "",
   "requires": {
     "extensions": {

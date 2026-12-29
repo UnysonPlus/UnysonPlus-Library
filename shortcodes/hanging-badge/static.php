@@ -11,12 +11,12 @@ if ( ! $ext ) {
 $base    = upw_anim_element_uri( __DIR__ );
 $version = $ext->manifest->get_version();
 
-$js_path  = __DIR__ . '/static/js/hanging-badge.js';
-$css_path = __DIR__ . '/static/css/hanging-badge.css';
+$js_path  = __DIR__ . '/static/js/hanging-badge' . ( file_exists( __DIR__ . '/static/js/hanging-badge.min.js' ) ? '.min' : '' ) . '.js';
+$css_path = __DIR__ . '/static/css/hanging-badge' . ( file_exists( __DIR__ . '/static/css/hanging-badge.min.css' ) ? '.min' : '' ) . '.css';
 
-wp_enqueue_style( 'fw-shortcode-hanging-badge', $base . '/static/css/hanging-badge.css', array(), $version . '.' . filemtime( $css_path ) );
+wp_enqueue_style( 'fw-shortcode-hanging-badge', $base . '/static/css/' . basename( $css_path ), array(), $version . '.' . filemtime( $css_path ) );
 $raf_dep = function_exists( 'upw_anim_raf_handle' ) ? array( upw_anim_raf_handle() ) : array();
-wp_enqueue_script( 'fw-shortcode-hanging-badge', $base . '/static/js/hanging-badge.js', $raf_dep, $version . '.' . filemtime( $js_path ), true );
+wp_enqueue_script( 'fw-shortcode-hanging-badge', $base . '/static/js/' . basename( $js_path ), $raf_dep, $version . '.' . filemtime( $js_path ), true );
 
 if ( ! defined( 'UPW_HANGING_READY' ) ) {
 	define( 'UPW_HANGING_READY', true );

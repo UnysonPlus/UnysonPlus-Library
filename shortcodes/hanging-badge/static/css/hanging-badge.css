@@ -112,3 +112,9 @@
 @media print {
 	.sc-hang__straps, .sc-hang__turn { display: none !important; }
 }
+
+/* Keep the element's own text colours under a theme's paragraph and link colours (.entry-content p / a). */
+.sc-hang .sc-hang__info.sc-hang__info p,
+.sc-hang .sc-hang__info.sc-hang__info dl,
+.sc-hang .sc-hang__info.sc-hang__info dt,
+.sc-hang .sc-hang__info.sc-hang__info dd { color: inherit; }
