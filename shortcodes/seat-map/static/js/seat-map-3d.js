@@ -746,11 +746,14 @@
 		this.lampG = new T.SphereGeometry(0.12, 12, 8);
 		this.lampM = new T.MeshBasicMaterial({ color: lk.lamp, toneMapped: false });
 
+		// From the back of the house the camera rises above the walls: run the side walls up past it, or the black
+		// outside the room shows in the top corners. (The ceiling faces down, so from above it is not drawn.)
+		var wallH = this.o.view === 'house' ? height * 2.5 : height;
 		var R = this.rich ? this.richMats() : null, sideM = wallM;
 		if (R) {
 			// Carpet (boards in the hall), silk walls, a dark ceiling; the arch and stage get their own below.
 			floorM = this.tiled(look === 'hall' ? R.boards : R.carpet, half * 2 + 4, depth + 14, look === 'hall' ? 2.4 : 1.4);
-			sideM = this.tiled(R.wall, depth + 14, height, 1.6);
+			sideM = this.tiled(R.wall, depth + 14, wallH, 1.6);
 			wallM = this.tiled(R.wall, half * 2 + 4, height, 1.6);
 			trim = R.gilt;
 			this.trimM = trim;
@@ -761,9 +764,9 @@
 		floor.receiveShadow = !!R;
 		g.add(floor);
 		[-1, 1].forEach(function (sgn) {
-			var w = new T.Mesh(new T.PlaneGeometry(depth + 14, height), sideM);
+			var w = new T.Mesh(new T.PlaneGeometry(depth + 14, wallH), sideM);
 			w.receiveShadow = !!R;
-			w.position.set(sgn * (half + 1.5), height / 2, depth / 2 - 6);
+			w.position.set(sgn * (half + 1.5), wallH / 2, depth / 2 - 6);
 			w.rotation.y = -sgn * Math.PI / 2;
 			g.add(w);
 			if (look === 'hall') { return; }
