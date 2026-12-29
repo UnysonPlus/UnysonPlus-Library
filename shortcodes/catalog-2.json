@@ -110,6 +110,27 @@
       "sha256": "1594e162dd055bfffacbfe8771b3f9ba459d324d407ab8260f050767aaf63bed",
       "bytes": 22999
     },
+    "cover-reveal": {
+      "slug": "cover-reveal",
+      "title": "Cover Reveal",
+      "description": "A product under a cover, with a pulsing button: \"Click to lift the cover\". One click and the cover lifts up and away (or slides off, or fades) while the product brightens and settles, then a caption appears. Two photos taken from the same place, covered and uncovered. For a launch, a new model or a limited edition. A real button, read out by screen readers; a plain crossfade for visitors who ask for less motion.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "cover-reveal/thumb.svg",
+      "icon": "cover-reveal/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 3h14v12h-14zM2 4v10h12v-10z\" fill-rule=\"evenodd\"/><path d=\"M3 10h10v3h-10zM4 9h8v1h-8zM6 8h4v1h-4zM7 5h2v2h-2z\"/></svg>",
+      "payload": "cover-reveal/cover-reveal.zip",
+      "sha256": "7191d931df039b906f7207f66bef34c25f8eda4afe74a0ebd91a105f098eeb8f",
+      "bytes": 11756
+    },
     "dot-crowd": {
       "slug": "dot-crowd",
       "title": "Dot Crowd",
@@ -599,6 +620,27 @@
       "payload": "shade-picker/shade-picker.zip",
       "sha256": "c2f68257adc77462ece595f87bb13aeb96a4e12e82ad1d1e8bb52b0553743894",
       "bytes": 35166
+    },
+    "showroom-stage": {
+      "slug": "showroom-stage",
+      "title": "Showroom Stage",
+      "description": "A first screen for a showroom: one room photographed with a different product in it each time, shown one at a time and changed from a frosted bar of named picks that moves on by itself until the visitor chooses. A muted clip can play for any pick, the page heading sits over the photo, and the page can open with a count to 100% and two glass doors sliding apart. For cars, boats, furniture, bikes, pianos: anything shown in a room.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "showroom-stage/thumb.svg",
+      "icon": "showroom-stage/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 1h14v14h-14zM2 2v8h12v-8zM2 12v2h12v-2z\" fill-rule=\"evenodd\"/><path d=\"M4 8h8v1h-8zM5 6h6v2h-6zM3 12h3v1h-3z\"/></svg>",
+      "payload": "showroom-stage/showroom-stage.zip",
+      "sha256": "8291c2310c9f16e13153c06bcf6cd7ea996fd2d2893bf5a5e6a607287c5b5302",
+      "bytes": 20484
     },
     "sports-court": {
       "slug": "sports-court",
