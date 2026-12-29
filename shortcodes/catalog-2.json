@@ -3,6 +3,27 @@
   "base_url": "https://raw.githubusercontent.com/UnysonPlus/UnysonPlus-Library/master/shortcodes/",
   "generated": "",
   "shortcodes": {
+    "app-card": {
+      "slug": "app-card",
+      "title": "App Card",
+      "description": "A feature card with a small working picture of a product that plays when it comes into view: an A/B test whose bars grow and result counts up, a settings list where a switch flips on, a week grid where one slot lights up, or an activity log whose lines arrive one by one. For app and SaaS feature grids. Every picture reads without the script.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "app-card/thumb.svg",
+      "icon": "app-card/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"#b3b3b3\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path d=\"M1 1h14v14h-14zM2 2v6h12v-6zM3 10h7v1h-7zM3 12h5v1h-5z\" fill-rule=\"evenodd\"/><path d=\"M3 6h2v1h-2zM6 4h2v3h-2zM9 5h2v2h-2zM12 3h1v4h-1z\"/></svg>",
+      "payload": "app-card/app-card.zip",
+      "sha256": "439189ab2fed187799131018351a64a306faf5d18f79c62996725c6e1740980e",
+      "bytes": 16881
+    },
     "book-shelf": {
       "slug": "book-shelf",
       "title": "Book Shelf",
