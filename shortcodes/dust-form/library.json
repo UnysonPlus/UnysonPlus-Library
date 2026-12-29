@@ -2,7 +2,7 @@
   "title": "Dust to Form",
   "description": "A pinned 3D scroll scene: as the page scrolls, a cloud of pigment flies onto the surfaces of a model and turns to stone, leftover pigment settles as a ribbon of ink on the floor, the solid lit model fades in with soft shadows and fog, and the camera moves in, under up to three captions. A built-in stone colonnade, or your own .glb model. Fewer particles on phones, no swirl for reduced motion, and plain captions without the script.",
   "category": "Animation Engine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_core": "",
   "requires": {
     "extensions": {

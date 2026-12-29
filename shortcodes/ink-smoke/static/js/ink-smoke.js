@@ -44,7 +44,8 @@
 		box.insertBefore(cv, box.firstChild);
 
 		var small = innerWidth < 800, SIM = small ? 96 : 128, DYE = small ? 512 : 1024;
-		var bx = small ? o.px : o.x, by = 1 - (small ? o.py : o.y), k = small ? o.pk : o.k;
+		var bx, by, k;
+		function place() { var ph = innerWidth < 800; bx = ph ? o.px : o.x; by = 1 - (ph ? o.py : o.y); k = ph ? o.pk : o.k; }
 		var A = rgb(o.dense, '#141ab8'), B = rgb(o.thin, '#3847ff');
 
 		var VS = '#version 300 es\nin vec2 p;out vec2 v,vL,vR,vT,vB;uniform vec2 tx;void main(){v=p*.5+.5;vL=v-vec2(tx.x,0.);vR=v+vec2(tx.x,0.);vT=v+vec2(0.,tx.y);vB=v-vec2(0.,tx.y);gl_Position=vec4(p,0.,1.);}';
@@ -125,6 +126,7 @@
 			gl.disable(gl.BLEND);
 		}
 		function bloom(n, f) {
+			place();
 			for (var i = 0; i < n; i++) {
 				var a = i / n * 6.283 + Math.random() * 0.5, rr = 0.02 + Math.random() * 0.05;
 				splat(bx + Math.cos(a) * rr * k, by + Math.sin(a) * rr * asp * k, Math.cos(a + 1.2) * f * k, Math.sin(a + 1.2) * f * k, 1.4 * k, (0.35 + Math.random() * 0.3) * k);
