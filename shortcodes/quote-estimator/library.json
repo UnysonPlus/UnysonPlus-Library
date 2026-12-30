@@ -1,0 +1,13 @@
+{
+  "title": "Quote Estimator",
+  "description": "A price guide for a service business: visitors pick a service, then a size (rooms, square metres, hours) and any extras, and the estimate counts up as they go, as a range such as $180 to $240. Each service and extra has its own price or price per unit; extras can apply to some services only, and a minimum charge and rounding keep the figures sensible. A button carries the choices and the estimate into your own quote form. Shows the starting estimate before any script runs.",
+  "category": "Animation Engine",
+  "version": "1.0.0",
+  "min_core": "",
+  "requires": {
+    "extensions": {
+      "animation-engine": "1.6.24"
+    }
+  },
+  "author": "UnysonPlus"
+}

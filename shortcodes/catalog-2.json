@@ -681,6 +681,27 @@
       "sha256": "52cb29769eb54e47419596299b38ee60828a6e20a32b4dbb3ef647ea3575ef28",
       "bytes": 29299
     },
+    "quote-estimator": {
+      "slug": "quote-estimator",
+      "title": "Quote Estimator",
+      "description": "A price guide for a service business: visitors pick a service, then a size (rooms, square metres, hours) and any extras, and the estimate counts up as they go, as a range such as $180 to $240. Each service and extra has its own price or price per unit; extras can apply to some services only, and a minimum charge and rounding keep the figures sensible. A button carries the choices and the estimate into your own quote form. Shows the starting estimate before any script runs.",
+      "category": "Animation Engine",
+      "version": "1.0.0",
+      "min_core": "",
+      "requires": {
+        "extensions": {
+          "animation-engine": "1.6.24"
+        }
+      },
+      "tab": "Animation Engine",
+      "author": "UnysonPlus",
+      "thumb": "quote-estimator/thumb.svg",
+      "icon": "quote-estimator/static/img/page_builder.svg",
+      "icon_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"#b3b3b3\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"1.5\" width=\"12\" height=\"13\" rx=\"1.6\"/><path d=\"M4.5 4.5h7M4.5 7h4\"/><path d=\"M4.5 10.5h2.5M9 10.5h2.5\"/><path d=\"M4.5 12.8h7\" stroke-width=\"1.6\"/></svg>",
+      "payload": "quote-estimator/quote-estimator.zip",
+      "sha256": "0756319cb6f2cdf23498f19926316230f1033e9236696358a8a42572365b061f",
+      "bytes": 22298
+    },
     "release-notes": {
       "slug": "release-notes",
       "title": "Release Notes Feed",

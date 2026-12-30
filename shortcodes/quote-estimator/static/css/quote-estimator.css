@@ -1,0 +1,253 @@
+/* Quote Estimator (Unyson+ Animation Engine download).
+   The card states its own ink: a theme's paragraph, label and link colours would otherwise reach in, so the text
+   rules use doubled selectors (0,2,0 and up) to stay ahead of the child theme's content colours. */
+
+.sc-qe {
+	--qe-acc: var(--bs-primary, #2563eb);
+	--qe-text: #1f2633;
+	--qe-card: #ffffff;
+	--qe-panel: color-mix(in srgb, var(--qe-acc) 7%, var(--qe-card));
+	--qe-line: color-mix(in srgb, var(--qe-text) 13%, transparent);
+	--qe-soft: color-mix(in srgb, var(--qe-text) 62%, var(--qe-card));
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--qe-w, 1040px);
+	margin-inline: auto;
+	padding: clamp(1.1rem, 3vw, 2.25rem);
+	border-radius: 18px;
+	background: var(--qe-card);
+	box-shadow: 0 24px 50px -24px rgba(15, 23, 42, .32), 0 2px 6px rgba(15, 23, 42, .06);
+	container-type: inline-size;
+	text-align: left;
+}
+.sc-qe *,
+.sc-qe *::before,
+.sc-qe *::after { box-sizing: border-box; }
+.sc-qe.sc-qe,
+.sc-qe.sc-qe p,
+.sc-qe.sc-qe label,
+.sc-qe.sc-qe legend,
+.sc-qe.sc-qe li,
+.sc-qe.sc-qe output,
+.sc-qe.sc-qe .sc-qe__title { color: var(--qe-text); }
+
+/* ---- heading ---- */
+.sc-qe__head { margin: 0 0 1.5rem; }
+.sc-qe .sc-qe__title { margin: 0; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); line-height: 1.2; }
+.sc-qe.sc-qe .sc-qe__intro { margin: .45rem 0 0; color: var(--qe-soft); font-size: 1rem; line-height: 1.5; }
+
+/* ---- layout ---- */
+.sc-qe__body { display: grid; gap: 1.5rem; }
+@container (min-width: 720px) {
+	.sc-qe--side .sc-qe__body { grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); align-items: start; gap: 2rem; }
+	.sc-qe--side .sc-qe__result { position: sticky; top: calc(var(--upw-header-h, 0px) + 24px); }
+}
+.sc-qe__ask { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
+
+/* ---- a question ---- */
+.sc-qe__step { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sc-qe__step[hidden] { display: none; }
+.sc-qe .sc-qe__q {
+	display: flex;
+	align-items: center;
+	gap: .6rem;
+	margin: 0 0 .8rem;
+	padding: 0;
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+.sc-qe__n {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	width: 1.6rem;
+	height: 1.6rem;
+	border-radius: 50%;
+	background: var(--qe-acc);
+	color: #fff;
+	font-size: .8rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---- service cards ---- */
+.sc-qe__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: .75rem; }
+.sc-qe .sc-qe__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: .3rem;
+	margin: 0;
+	padding: 1rem 1rem .9rem;
+	border: 1.5px solid var(--qe-line);
+	border-radius: 14px;
+	background: var(--qe-card);
+	cursor: pointer;
+	transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease, transform .2s ease;
+}
+.sc-qe .sc-qe__card:hover { border-color: color-mix(in srgb, var(--qe-acc) 55%, var(--qe-line)); transform: translateY(-2px); }
+.sc-qe .sc-qe__card:has(:checked) {
+	border-color: var(--qe-acc);
+	background: color-mix(in srgb, var(--qe-acc) 6%, var(--qe-card));
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--qe-acc) 18%, transparent);
+}
+.sc-qe .sc-qe__card:has(:focus-visible) { outline: 3px solid color-mix(in srgb, var(--qe-acc) 55%, transparent); outline-offset: 3px; }
+.sc-qe__radio { position: absolute; top: .95rem; right: .95rem; width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--qe-acc); }
+.sc-qe .sc-qe__card-name { padding-right: 1.6rem; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+.sc-qe.sc-qe .sc-qe__card-text { color: var(--qe-soft); font-size: .88rem; line-height: 1.4; }
+.sc-qe.sc-qe .sc-qe__card-from { margin-top: auto; padding-top: .35rem; color: var(--qe-acc); font-size: .85rem; font-weight: 700; }
+
+/* ---- the size slider ---- */
+.sc-qe__size-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .2rem; }
+.sc-qe__size-head .sc-qe__q { margin: 0; }
+.sc-qe .sc-qe__size-val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sc-qe__range {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 30px;
+	margin: .3rem 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: linear-gradient(to right, var(--qe-acc) 0 var(--qe-fill, 0%), color-mix(in srgb, var(--qe-text) 13%, transparent) var(--qe-fill, 0%) 100%) center / 100% 6px no-repeat;
+	cursor: pointer;
+}
+.sc-qe__range::-webkit-slider-runnable-track { height: 6px; background: transparent; }
+.sc-qe__range::-moz-range-track { height: 6px; background: transparent; }
+.sc-qe__range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 24px;
+	height: 24px;
+	margin-top: -9px;
+	border-radius: 50%;
+	background: #fff;
+	border: 4px solid var(--qe-acc);
+	box-shadow: 0 2px 6px rgba(15, 23, 42, .25);
+	transition: transform .15s ease;
+}
+.sc-qe__range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid var(--qe-acc); box-shadow: 0 2px 6px rgba(15, 23, 42, .25); }
+.sc-qe__range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.sc-qe .sc-qe__range.sc-qe__range:focus-visible { outline: 3px solid color-mix(in srgb, var(--qe-acc) 50%, transparent); outline-offset: 4px; }
+
+/* ---- extras ---- */
+.sc-qe__ticks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .6rem; }
+.sc-qe .sc-qe__tick {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	column-gap: .65rem;
+	row-gap: .1rem;
+	margin: 0;
+	padding: .7rem .85rem;
+	border: 1.5px solid var(--qe-line);
+	border-radius: 12px;
+	cursor: pointer;
+	transition: border-color .2s ease, background-color .2s ease;
+}
+.sc-qe .sc-qe__tick[hidden] { display: none; }
+.sc-qe .sc-qe__tick:has(:checked) { border-color: var(--qe-acc); background: color-mix(in srgb, var(--qe-acc) 6%, var(--qe-card)); }
+.sc-qe .sc-qe__tick:has(:focus-visible) { outline: 3px solid color-mix(in srgb, var(--qe-acc) 55%, transparent); outline-offset: 2px; }
+.sc-qe__box { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.sc-qe__mark {
+	grid-row: span 2;
+	position: relative;
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 2px solid color-mix(in srgb, var(--qe-text) 35%, transparent);
+	border-radius: 6px;
+	transition: background-color .18s ease, border-color .18s ease;
+}
+.sc-qe__mark::after {
+	content: "";
+	position: absolute;
+	left: 5px;
+	top: 1px;
+	width: 5px;
+	height: 10px;
+	border: solid #fff;
+	border-width: 0 2.5px 2.5px 0;
+	transform: rotate(45deg) scale(0);
+	transition: transform .18s cubic-bezier(.3, 1.6, .5, 1);
+}
+.sc-qe__box:checked + .sc-qe__mark { background: var(--qe-acc); border-color: var(--qe-acc); }
+.sc-qe__box:checked + .sc-qe__mark::after { transform: rotate(45deg) scale(1); }
+.sc-qe .sc-qe__tick-name { font-weight: 600; font-size: .95rem; line-height: 1.3; }
+.sc-qe.sc-qe .sc-qe__tick-price { grid-column: 2; color: var(--qe-soft); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---- the phone peek: on a narrow layout the estimate sits under the questions, so a small bar keeps the figure
+   in sight at the bottom of the screen while they scroll past (sticky inside the questions, so it stops above the
+   real estimate) ---- */
+.sc-qe__peek { display: none; }
+@container (max-width: 719px) {
+	/* A zero-height sticky anchor: the bar hangs above it, so it takes no room in the layout and leaves no gap. */
+	.sc-qe .sc-qe__peek { display: block; position: sticky; bottom: 12px; z-index: 2; height: 0; margin-top: -1.6rem; }
+	.sc-qe .sc-qe__peek-bar {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: .7rem 1rem;
+		border-radius: 12px;
+		background: var(--qe-acc);
+		color: #fff;
+		box-shadow: 0 10px 24px -10px rgba(15, 23, 42, .45);
+		font-size: .8rem;
+		font-weight: 700;
+		letter-spacing: .04em;
+		text-transform: uppercase;
+		transition: opacity .25s ease, transform .25s ease;
+	}
+	.sc-qe.is-near .sc-qe__peek-bar { opacity: 0; transform: translateY(8px); pointer-events: none; }
+	.sc-qe .sc-qe__peek b { font-size: 1.15rem; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+}
+@container (min-width: 720px) {
+	.sc-qe--stacked .sc-qe__peek { display: none; }
+}
+
+/* ---- the estimate ---- */
+.sc-qe__panel {
+	padding: clamp(1.1rem, 2.5vw, 1.6rem);
+	border-radius: 16px;
+	background: var(--qe-panel);
+}
+.sc-qe.sc-qe .sc-qe__est-label { margin: 0; color: var(--qe-soft); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sc-qe.sc-qe .sc-qe__est {
+	margin: .3rem 0 0;
+	color: var(--qe-acc);
+	font-size: clamp(1.9rem, 1.4rem + 2.2cqi, 2.6rem);
+	font-weight: 800;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -.01em;
+}
+.sc-qe__to[hidden] { display: none; }
+.sc-qe__dash { font-weight: 600; opacity: .7; }
+.sc-qe__est.is-tick { animation: sc-qe-tick .35s ease; }
+@keyframes sc-qe-tick { 40% { transform: scale(1.04); } }
+.sc-qe__est { transform-origin: left center; }
+.sc-qe__lines { margin: 1rem 0 0; padding: .9rem 0 0; border-top: 1px solid var(--qe-line); list-style: none; display: flex; flex-direction: column; gap: .45rem; }
+.sc-qe.sc-qe .sc-qe__lines li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 0; font-size: .9rem; line-height: 1.35; }
+.sc-qe.sc-qe .sc-qe__lines li span:last-child { color: var(--qe-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sc-qe__btn.btn { display: flex; justify-content: center; width: 100%; margin-top: 1.2rem; text-align: center; }
+.sc-qe.sc-qe .sc-qe__note { margin: .8rem 0 0; color: var(--qe-soft); font-size: .8rem; line-height: 1.45; }
+.sc-qe__live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- arrival (the script adds is-js, then is-in when it comes into view) ---- */
+.sc-qe--arrive.is-js:not(.is-in) .sc-qe__card { opacity: 0; transform: translateY(16px); }
+.sc-qe--arrive.is-js .sc-qe__card { transition: opacity .5s ease calc(var(--i, 0) * 90ms), transform .55s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 90ms), border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+.sc-qe--arrive.is-js.is-in .sc-qe__card:hover { transition-delay: 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+	.sc-qe .sc-qe__card,
+	.sc-qe--arrive.is-js .sc-qe__card { transition: none; transform: none; opacity: 1; }
+	.sc-qe__est.is-tick { animation: none; }
+}
